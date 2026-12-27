@@ -1,0 +1,42 @@
+/* ---------- 可游玩设施标记 ---------- */
+.legend-item .li-play {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff8a7a, #d94f6a);
+  color: #fff8ea;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+.legend-item.playable .li-en {
+  max-width: 62px;
+}
+.detail-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ff8a7a, #d94f6a);
+  color: #fff8ea;
+  font-size: 11px;
+  font-weight: 700;
+}
+.detail-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 6px solid #fff8ea;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}

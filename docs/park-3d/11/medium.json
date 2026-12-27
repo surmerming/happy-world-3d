@@ -1,0 +1,27 @@
+{
+  "mode": "medium",
+  "readyMs": 550,
+  "mapBytes": 5099947,
+  "map": {
+    "medianMs": 17,
+    "maxMs": 17,
+    "dpr": 1,
+    "triangles": 2497512
+  },
+  "heapMB": [
+    9.54,
+    11.01,
+    11.21,
+    11.31,
+    11.42
+  ],
+  "errors": [],
+  "polar": {
+    "medianMs": 17,
+    "maxMs": 17,
+    "dpr": 1,
+    "triangles": 697864
+  },
+  "withPolarBytes": 10070339,
+  "totalBytes": 10074839
+}

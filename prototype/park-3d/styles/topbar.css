@@ -1,0 +1,222 @@
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 24;
+  pointer-events: none;
+}
+.topbar > * {
+  pointer-events: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 9px;
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: 0 6px 18px rgba(36, 58, 46, 0.12);
+  backdrop-filter: blur(8px);
+  flex: none;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #32856a, #1f5a47);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+}
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+}
+.brand-text h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--green-deep);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: #82958a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.search-wrap {
+  position: relative;
+  margin-left: auto;
+  width: clamp(180px, 27vw, 330px);
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.92);
+  box-shadow: 0 6px 18px rgba(36, 58, 46, 0.12);
+  backdrop-filter: blur(8px);
+}
+.search-box svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #2f443a;
+}
+.search-box input::placeholder {
+  color: #97a39a;
+}
+.search-box kbd {
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 700;
+  color: #8a968d;
+  background: #f1ecdd;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--cream);
+  box-shadow: 0 14px 34px rgba(28, 46, 36, 0.22);
+  max-height: 330px;
+  overflow: auto;
+  z-index: 30;
+}
+.search-results[hidden] {
+  display: none;
+}
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.search-item:hover {
+  background: #f5f0e2;
+}
+.search-item .si-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cat, #ff7a6b);
+  flex: none;
+}
+.search-item .si-name b {
+  display: block;
+  font-size: 12.5px;
+  color: #2b4337;
+  font-weight: 700;
+}
+.search-item .si-name i {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: #93a097;
+  font-weight: 700;
+}
+.search-item .si-sum {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: #88958c;
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-empty {
+  padding: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: #8a968e;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-left: auto;
+}
+.train-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ef6a58, #d9483b);
+  color: #fff8ea;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(200, 70, 55, 0.34);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.2s ease;
+}
+.train-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.train-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(200, 70, 55, 0.4);
+}
+.train-btn.riding {
+  background: linear-gradient(145deg, #3f8a70, #2b6a53);
+  box-shadow: 0 6px 16px rgba(35, 95, 75, 0.34);
+}
+.view-toggle {
+  padding: 10px 14px;
+  border: 1.5px solid rgba(36, 82, 63, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.94);
+  color: var(--green-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(28, 46, 36, 0.1);
+  transition: background 0.15s ease;
+}
+.view-toggle:hover {
+  background: #fff;
+}
+.view-toggle[hidden] {
+  display: none;
+}
+

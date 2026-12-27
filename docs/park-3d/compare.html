@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>欢乐天地 · 场馆改造对比</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f3e9;
+      color: #123d38;
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: clamp(12px, 3vw, 36px);
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      margin: 0 auto 0 0;
+    }
+    button,
+    select,
+    a {
+      border: 1px solid #d5ddd1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: inherit;
+      font: inherit;
+      background: white;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    select {
+      flex: 1;
+    }
+    a {
+      background: #126b60;
+      color: white;
+    }
+    button:hover,
+    select:hover {
+      border-color: #126b60;
+    }
+    figure {
+      margin: 18px 0 8px;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #a1bab3;
+      aspect-ratio: 1100/710;
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #after {
+      clip-path: inset(0 0 0 var(--split));
+    }
+    b {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      border-radius: 10px;
+      padding: 4px 12px;
+      color: white;
+      background: #15332bdf;
+    }
+    b:last-of-type {
+      left: auto;
+      right: 12px;
+      background: #126b60;
+    }
+    i {
+      position: absolute;
+      inset: 0 auto 0 var(--split);
+      width: 3px;
+      background: white;
+      box-shadow: 0 0 5px #0006;
+    }
+    input {
+      width: 100%;
+      accent-color: #126b60;
+      cursor: ew-resize;
+      height: 32px;
+    }
+    small {
+      color: #527068;
+    }
+    p {
+      margin: 10px 0 18px;
+    }
+    @media (max-width: 560px) {
+      nav {
+        gap: 4px;
+      }
+      button,
+      select {
+        padding: 9px 6px;
+        font-size: 14px;
+      }
+      b {
+        font-size: 12px;
+        bottom: 6px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>欢乐天地 · 场馆改造对比</h1>
+      <a href="../../prototype/park-3d.html">进入乐园 ↗</a>
+    </header>
+    <p>拖动滑块，查看 23 个场馆的入场画面和 10 组近景。左边是改造前，右边是改造后。</p>
+    <nav>
+      <button id="prev">上一张</button
+      ><select id="venue" aria-label="选择场馆">
+        <option value="gate">01　入口广场</option>
+        <option value="center_lake">02　中心湖演艺</option>
+        <option value="polar_world" data-after="25/polar_world">03　极地世界</option>
+        <option value="ocean_wonder">04　海洋奇遇之旅</option>
+        <option value="beluga_theater" data-after="25/beluga_theater">05　白鲸剧场</option>
+        <option value="dolphin_theater" data-after="25/dolphin_theater">06　海豚剧场</option>
+        <option value="whale_shark">07　鲸鲨馆</option>
+        <option value="sea_lion_theater" data-after="25/sea_lion_theater">08　海狮剧场</option>
+        <option value="bird_paradise">09　百鸟园</option>
+        <option value="river_rafting">10　雨林峡谷漂流</option>
+        <option value="underwater_restaurant" data-before="22/underwater_restaurant" data-after="28/underwater_restaurant">11　海底观察餐厅</option>
+        <option value="forest" data-before="22/forest" data-after="26/forest">12　森林乐园</option>
+        <option value="petting_zoo" data-after="25/petting_zoo">13　萌宠互动牧场</option>
+        <option value="coaster">14　丛林飞龙过山车</option>
+        <option value="drop_tower">15　高空蹦极塔</option>
+        <option value="carousel">16　旋转木马</option>
+        <option value="polar_teacups">17　极地转转杯</option>
+        <option value="cinema_5d">18　5D 影院</option>
+        <option value="splash_pad" data-before="22/splash_pad" data-after="27/splash_pad">19　欢乐戏水广场</option>
+        <option value="cheer_playland">20　儿童欢乐天地</option>
+        <option value="kids_driving_school">21　儿童迷你驾校</option>
+        <option value="fossil_dig">22　恐龙考古沙地</option>
+        <option value="family_service">23　亲子服务中心</option>
+        <optgroup label="动物、栖息地与演出">
+          <option value="goat" data-before="23-before-motion/goat-1.2" data-after="23-motion/goat-1.2">山羊</option>
+          <option value="pony" data-before="23-before-motion/pony-1.2" data-after="23-motion/pony-1.2">小马</option>
+          <option value="sheep" data-before="23-before-motion/sheep-5.3" data-after="23-motion/sheep-5.3">绵羊</option>
+          <option value="alpaca" data-before="23-before-motion/alpaca-3.65" data-after="23-motion/alpaca-3.65">羊驼</option>
+          <option value="ice_cave" data-before="23-before-motion/ice_cave-1.2" data-after="24-motion/ice_cave-1.2">冰洞</option>
+          <option value="igloo" data-before="23-before-motion/igloo-1.2" data-after="24-motion/igloo-1.2">冰屋</option>
+          <option value="bear" data-before="23-before-motion/bear-1.2" data-after="24-motion/bear-1.2">北极熊栖息地</option>
+          <option value="dolphin-show" data-before="22-stage/dolphin_theater" data-after="25-stage/dolphin_theater">
+            海豚穿环
+          </option>
+          <option value="sea_lion-show" data-before="22-stage/sea_lion_theater" data-after="25-stage/sea_lion_theater">
+            海狮穿环
+          </option>
+          <option value="beluga-show" data-before="22-stage/beluga_theater" data-after="25-stage/beluga_theater">
+            白鲸同步跃水
+          </option>
+        </optgroup></select
+      ><button id="next">下一张</button>
+    </nav>
+    <figure style="--split: 40%">
+      <img id="before" alt="改造前" /><img id="after" alt="改造后" /><b>改造前</b><b>改造后</b><i></i>
+    </figure>
+    <input type="range" aria-label="改造前画面占比" min="0" max="100" value="40" />
+    <small>截图取自浏览器实际运行画面。部分场馆调整了镜头角度，动画和导览进度也可能不同。</small>
+  </main>
+  <script>
+    const venue = document.querySelector("select"),
+      slider = document.querySelector("input");
+    function show() {
+      const { before, after } = venue.selectedOptions[0].dataset;
+      document.querySelector("#before").src = (before || "21-before/" + venue.value) + ".jpg";
+      document.querySelector("#after").src = (after || "22/" + venue.value) + ".jpg";
+      history.replaceState(null, "", "#" + venue.value);
+    }
+    function step(n) {
+      venue.selectedIndex = (venue.selectedIndex + n + venue.length) % venue.length;
+      show();
+    }
+    document.querySelector("#next").onclick = () => step(1);
+    document.querySelector("#prev").onclick = () => step(-1);
+    slider.oninput = () => document.querySelector("figure").style.setProperty("--split", slider.value + "%");
+    venue.onchange = show;
+    venue.value = location.hash.slice(1);
+    if (!venue.value) venue.value = "whale_shark";
+    show();
+  </script>
+</html>

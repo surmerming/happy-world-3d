@@ -1,0 +1,918 @@
+{
+  "park": {
+    "name": "欢乐天地",
+    "nameEn": "HAPPY WORLD",
+    "subtitle": "HAPPY WORLD · 3D GUIDE MAP",
+    "searchPlaceholder": "搜索动物、设施或表演…",
+    "rideLabel": "坐小火车游园"
+  },
+  "assets": {
+    "exterior": "park_exterior.glb",
+    "draco": "draco/",
+    "interiors": {
+      "cinema_5d": "interiors/cinema_5d.glb",
+      "carousel": "interiors/carousel.glb",
+      "coaster": "interiors/coaster.glb",
+      "dolphin_theater": "interiors/dolphin_theater.glb",
+      "sea_lion_theater": "interiors/sea_lion_theater.glb",
+      "whale_shark": "interiors/whale_shark.glb",
+      "bird_paradise": "interiors/bird_paradise.glb",
+      "beluga_theater": "interiors/beluga_theater.glb",
+      "river_rafting": "interiors/river_rafting.glb",
+      "petting_zoo": "interiors/petting_zoo.glb",
+      "polar_teacups": "interiors/polar_teacups.glb",
+      "drop_tower": "interiors/drop_tower.glb",
+      "kids_driving_school": "interiors/kids_driving_school.glb",
+      "ocean_wonder": "interiors/ocean_wonder.glb",
+      "polar_world": "interiors/polar_world.glb",
+      "gate": "interiors/gate.glb",
+      "center_lake": "interiors/center_lake.glb",
+      "underwater_restaurant": "interiors/underwater_restaurant.glb",
+      "forest": "interiors/forest.glb",
+      "splash_pad": "interiors/splash_pad.glb",
+      "cheer_playland": "interiors/cheer_playland.glb",
+      "fossil_dig": "interiors/fossil_dig.glb",
+      "family_service": "interiors/family_service.glb"
+    }
+  },
+  "categories": {
+    "landmark": { "name": "地标演艺", "color": "#ff7a6b" },
+    "ocean": { "name": "海洋极地", "color": "#3f8fe8" },
+    "ride": { "name": "游乐设施", "color": "#ff9f43" },
+    "family": { "name": "亲子互动", "color": "#35b99a" },
+    "nature": { "name": "自然探索", "color": "#5fae5a" },
+    "service": { "name": "餐饮服务", "color": "#9a7bff" }
+  },
+  "facilities": [
+    {
+      "id": "gate", "name": "入口广场", "nameEn": "ENTRANCE PLAZA", "category": "landmark",
+      "summary": "彩塔与彩虹拱门组成的南大门，进园第一站。",
+      "desc": "两座糖果色迎宾塔托起彩虹拱门，拱顶太阳徽章是全园打卡点。广场两侧设售票亭与气球摊，穿过大门就是笔直的中心大街，直达中心湖演艺。",
+      "highlights": ["彩虹迎宾拱门", "太阳徽章打卡点", "售票与寄存"],
+      "tags": ["入口", "打卡", "拍照"], "viewDistance": 78,
+      "interior": "gate"
+    },
+    {
+      "id": "center_lake", "name": "中心湖演艺", "nameEn": "CENTRAL LAKE", "category": "landmark",
+      "summary": "全园中心的演艺湖，湖心水舞台配环绕音乐喷泉。",
+      "desc": "演出湖占据园区正中，湖心是贝壳背景的圆形水舞台，四周由环形步道与彩灯环绕。白天整点上演水上巡游，傍晚有音乐喷泉灯光秀，湖岸小火车与中心大街的人流在这里交汇。",
+      "highlights": ["音乐喷泉（整点）", "湖心水舞台", "环湖彩灯步道"],
+      "tags": ["演出", "喷泉", "中心湖", "夜景"], "viewDistance": 92,
+      "interior": "center_lake"
+    },
+    {
+      "id": "polar_world", "name": "极地世界", "nameEn": "POLAR WORLD", "category": "ocean",
+      "summary": "趴在冰蓝穹顶上的巨型喷水鲸鱼，全园地标建筑。",
+      "desc": "蓝色鲸鱼从极地冰原穹顶上探出身躯，头顶喷出高高的水柱，是欢乐天地最醒目的标志。馆内以极地海洋生物为主角，入口在鲸鱼南侧，正对中心湖。",
+      "highlights": ["第一视角逛极地馆", "企鹅冰池与白鲸池", "北极熊母子与冰屋"],
+      "tags": ["鲸鱼", "地标", "极地", "白鲸", "企鹅", "帝企鹅", "北极熊", "海豹", "斑海豹"], "viewDistance": 110,
+      "interior": "polar_world"
+    },
+    {
+      "id": "ocean_wonder", "name": "海洋奇遇之旅", "nameEn": "OCEAN WONDER", "category": "ocean",
+      "summary": "层叠海浪屋顶下的海洋主题沉浸式展馆。",
+      "desc": "三重海浪从屋顶翻卷而下，中间的玻璃地球悬在浪尖。馆内用环形路线讲述从浅海到深海的奇遇，适合作为海洋主题的第一站。",
+      "highlights": ["第一视角逛海洋馆", "玻璃地球深海生物", "浅海珊瑚礁展区"],
+      "tags": ["海洋", "展馆", "亲子", "玻璃地球"], "viewDistance": 74,
+      "interior": "ocean_wonder"
+    },
+    {
+      "id": "beluga_theater", "name": "白鲸剧场", "nameEn": "BELUGA THEATER", "category": "ocean",
+      "summary": "新月形背景墙前的白鲸跃水表演。",
+      "desc": "白色新月形背景墙环抱表演池，白鲸明星会在池中跃出水面完成弧线跳跃。弧形顶棚与彩旗看台环绕全场，每场演出约 20 分钟。",
+      "highlights": ["入座看白鲸表演", "同步跃水与喷水绝技", "新月背景墙"],
+      "tags": ["白鲸", "剧场", "表演"], "viewDistance": 78,
+      "interior": "beluga_theater"
+    },
+    {
+      "id": "dolphin_theater", "name": "海豚剧场", "nameEn": "DOLPHIN THEATER", "category": "ocean",
+      "summary": "蓝色大穹顶下的海豚表演场。",
+      "desc": "海豚剧场以蓝色穹顶和白色浪纹为顶，前方表演池里海豚会同时跃出水面穿过彩球。看台正对中心湖方向，是园内人气最高的演出之一。",
+      "highlights": ["入座看海豚表演", "凌空跃环与顶球绝技", "蓝色大穹顶看台"],
+      "tags": ["海豚", "剧场", "表演", "海豚表演"], "viewDistance": 82,
+      "interior": "dolphin_theater"
+    },
+    {
+      "id": "aquarium", "name": "鲸鲨馆", "nameEn": "WHALE SHARK PAVILION", "category": "ocean",
+      "summary": "走进海底隧道，和巨大的鲸鲨面对面。",
+      "desc": "戴上小小探险家的眼光，沿玻璃海底隧道慢慢走：巨大的鲸鲨从头顶游过，蝠鲼像飞毯一样滑翔，绿海龟和成群的鱼儿在珊瑚礁间穿梭。隧道两侧有讲解点，点一点就能认识它们。",
+      "highlights": ["海底观光隧道", "鲸鲨与蝠鲼", "第一视角自由游览"],
+      "tags": ["鲸鲨", "海洋馆", "海底隧道", "蝠鲼", "珊瑚"], "viewDistance": 76,
+      "interior": "whale_shark"
+    },
+    {
+      "id": "sea_lion_theater", "name": "海狮剧场", "nameEn": "SEA LION THEATER", "category": "ocean",
+      "summary": "假山舞台与彩拱顶棚下的海狮互动秀。",
+      "desc": "海狮们住在表演池中央的假山上，会顶球、鼓掌和与观众互动。阶梯看台分成蓝、青、奶油三层，粉色拱架在阳光下特别出片。入座后可以看海狮顶球、跃环和转圈舞。",
+      "highlights": ["入座看海狮表演", "顶球绝技与转圈舞", "彩色阶梯看台"],
+      "tags": ["海狮", "剧场", "互动", "海狮表演"], "viewDistance": 68,
+      "interior": "sea_lion_theater"
+    },
+    {
+      "id": "wetlands", "name": "百鸟园", "nameEn": "BIRD PARADISE", "category": "nature",
+      "summary": "沿着浅塘找黑天鹅，看看白鹈鹕和双角犀鸟的嘴有什么不同。",
+      "desc": "先在水边找找黑天鹅的红嘴，再看看白鹈鹕嘴巴下面的袋子。双角犀鸟的“头盔”长在哪里？抬头找找巨嘴鸟、彩虹吸蜜鹦鹉和太阳锥尾鹦鹉。",
+      "highlights": ["沿栈道观鸟", "比较三种鸟的嘴", "寻找飞过头顶的鹦鹉"],
+      "tags": ["百鸟园", "鸟类", "观鸟", "黑天鹅", "白鹈鹕", "双角犀鸟", "巨嘴鸟", "彩虹吸蜜鹦鹉", "太阳锥尾鹦鹉"], "viewDistance": 66,
+      "interior": "bird_paradise"
+    },
+    {
+      "id": "river_rafting", "name": "雨林峡谷漂流", "nameEn": "RIVER RAFTING", "category": "ride",
+      "summary": "黄皮筏穿过三座木桥，绕过雨林中的岩壁和瀑布。",
+      "desc": "坐上黄色圆艇，顺着弯曲的水道绕过岩壁。桥下有水光，崖边有瀑布，转弯时记得找找前面的漂流艇。",
+      "highlights": ["第一视角乘船漂流", "木桥与瀑布", "圆形漂流艇"],
+      "tags": ["漂流", "水上游乐", "雨林", "刺激"], "viewDistance": 82,
+      "interior": "river_rafting"
+    },
+    {
+      "id": "underwater_restaurant", "name": "海底观察餐厅", "nameEn": "UNDERWATER RESTAURANT", "category": "service",
+      "summary": "玻璃穹顶下的海底餐厅，鲨鱼鳍招牌与遮阳伞餐位。",
+      "desc": "餐厅像一颗落在湖西岸的蓝色气泡，透过穹顶可以边用餐边看鱼群。门口两把珊瑚色遮阳伞是午后休息的好位置，主打海鲜轻食与儿童套餐。",
+      "highlights": ["玻璃穹顶餐区", "穹顶观鱼", "户外遮阳餐位"],
+      "tags": ["餐厅", "美食", "休息"], "viewDistance": 64,
+      "interior": "underwater_restaurant"
+    },
+    {
+      "id": "forest", "name": "森林乐园", "nameEn": "FOREST", "category": "nature",
+      "summary": "巨树树屋与林间小景组成的森林游乐区。",
+      "desc": "一棵巨型古树撑起整个乐园，树屋、滑梯与原木拱门藏在树荫里，蘑菇和萤火灯笼散落林间。林下步道连接丛林过山车与极地世界后区。",
+      "highlights": ["巨树树屋", "林间灯笼", "原木入口"],
+      "tags": ["森林", "树屋", "亲子"], "viewDistance": 72,
+      "interior": "forest"
+    },
+    {
+      "id": "petting_zoo", "name": "萌宠互动牧场", "nameEn": "PETTING ZOO", "category": "family",
+      "summary": "红谷仓、筒仓和围栏牧场里的小羊与羊驼。",
+      "desc": "红色谷仓和奶油色筒仓是牧场的标志，围栏里住着绵羊、羊驼和一大堆草垛。这里可以近距离投喂小动物，也是小朋友最喜欢的互动区之一。",
+      "highlights": ["第一视角逛牧场", "羊驼与小羊投喂", "红谷仓与鸭子池塘"],
+      "tags": ["萌宠", "投喂", "亲子", "动物互动"], "viewDistance": 74,
+      "interior": "petting_zoo"
+    },
+    {
+      "id": "jungle_coaster", "name": "丛林飞龙过山车", "nameEn": "JUNGLE COASTER", "category": "ride",
+      "summary": "在丛林中盘旋起伏的红色轨道过山车。",
+      "desc": "过山车轨道在东北角森林上空盘旋出两个高坡与连续弯道，站台小屋藏在轨道下方。红色轨道穿过绿树时像一条飞龙掠过树梢，是全园最刺激的项目。",
+      "highlights": ["第一视角乘坐", "双高坡冲刺", "丛林盘旋弯道"],
+      "tags": ["过山车", "刺激", "游乐设施", "乘坐"], "viewDistance": 88,
+      "interior": "coaster"
+    },
+    {
+      "id": "drop_tower", "name": "高空蹦极塔", "nameEn": "DROP TOWER", "category": "ride",
+      "summary": "彩色分段的细高塔，座舱停在半空随时冲刺下落。",
+      "desc": "蹦极塔是全园最高点，彩色环带一节节升向天空，环形座舱悬在 22 米高处。升到塔顶后座舱会突然释放自由下落，尖叫声能传遍半个园区。",
+      "highlights": ["第一视角高空升降", "22 米自由下落", "高空环形座舱"],
+      "tags": ["蹦极塔", "跳楼机", "高空", "刺激"], "viewDistance": 94,
+      "interior": "drop_tower"
+    },
+    {
+      "id": "carousel", "name": "旋转木马", "nameEn": "MERRY-GO-ROUND", "category": "ride",
+      "summary": "条纹锥顶下的彩色木马转盘。",
+      "desc": "十匹糖果色小马绕着彩灯中柱上下起伏，条纹顶棚在阳光下像一块奶油蛋糕。入口的蝴蝶结拱门就在中心湖东南侧步道旁。",
+      "highlights": ["坐上彩绘木马", "第一视角旋转", "条纹圆顶"],
+      "tags": ["旋转木马", "亲子", "浪漫", "乘坐"], "viewDistance": 60,
+      "interior": "carousel"
+    },
+    {
+      "id": "polar_teacups", "name": "极地转转杯", "nameEn": "POLAR TEACUPS", "category": "family",
+      "summary": "围着雪人王旋转的六只彩色茶杯。",
+      "desc": "六只不同颜色的茶杯围绕戴礼帽的雪人王公转，坐进杯子还能自己转动方向盘。冰蓝色地面上印着雪花，是极地主题的亲子旋转项目。",
+      "highlights": ["坐上自转茶杯", "雪人王中轴", "冰蓝雪花地面"],
+      "tags": ["转转杯", "亲子", "旋转"], "viewDistance": 58,
+      "interior": "polar_teacups"
+    },
+    {
+      "id": "cinema_5d", "name": "5D 影院", "nameEn": "5D CINEMA", "category": "ride",
+      "summary": "能“走进银幕”的 5D 动感影院，放映《深海奇遇》。",
+      "desc": "影院坐落在中心大街东侧，霓虹灯牌和胶片盘屋顶非常显眼。内部设有动感座椅与环绕灯带，银幕会实时放映深海动画：鲸鱼跃起时座椅震动、水雾喷出，闪电时全场灯光闪烁。",
+      "highlights": ["真实银幕 VideoTexture", "动感座椅 + 水雾", "5D 时间轴同步特效"],
+      "tags": ["5D", "影院", "电影", "深海奇遇"], "viewDistance": 66,
+      "interior": "cinema_5d"
+    },
+    {
+      "id": "splash_pad", "name": "欢乐戏水广场", "nameEn": "SPLASH PAD", "category": "family",
+      "summary": "彩砖水广场上的喷水拱环与地面小水柱。",
+      "desc": "四块糖果色软垫拼成的戏水区，中间的喷泉球和拱形喷水门会不定时喷出水雾。旁边有遮阳伞和休息椅，记得给小朋友带替换衣服。",
+      "highlights": ["喷泉球", "双色喷水拱环", "地面小水柱"],
+      "tags": ["戏水", "玩水", "亲子", "夏天"], "viewDistance": 58,
+      "interior": "splash_pad"
+    },
+    {
+      "id": "cheer_playland", "name": "儿童欢乐天地", "nameEn": "CHEER PLAYLAND", "category": "family",
+      "summary": "攀爬塔、滑梯、球池和秋千组成的无动力乐园。",
+      "desc": "四色软垫铺成的儿童乐园，中央是带条纹尖顶的攀爬塔，橙黄色滑梯一路滑进球池旁边。粉色星星拱门内还有小秋千，适合 3 到 10 岁的小朋友。",
+      "highlights": ["攀爬塔滑梯", "彩色球池", "星星拱门"],
+      "tags": ["儿童", "滑梯", "球池", "亲子"], "viewDistance": 62,
+      "interior": "cheer_playland"
+    },
+    {
+      "id": "kids_driving_school", "name": "儿童迷你驾校", "nameEn": "KIDS DRIVING SCHOOL", "category": "family",
+      "summary": "迷你柏油环路上的四辆电动小车。",
+      "desc": "小朋友可以在环形迷你马路上驾驶电动小车，沿路有虚线车道线、红绿灯和金色拱门。旁边的管理小屋负责发车和颁发“小驾照”。",
+      "highlights": ["第一视角迷你驾驶", "环形柏油小路", "金色拱门与红绿灯"],
+      "tags": ["驾校", "小车", "儿童", "亲子"], "viewDistance": 58,
+      "interior": "kids_driving_school"
+    },
+    {
+      "id": "fossil_dig", "name": "恐龙考古沙地", "nameEn": "FOSSIL DIG & SAND PIT", "category": "family",
+      "summary": "红色遮阳棚下的恐龙骨架沙坑。",
+      "desc": "白色恐龙骨架半埋在沙坑里，小朋友可以领小刷子和铲子在沙地里“考古”。棚下不晒，旁边还有告示牌和工具桶，是亲子行程里最好的动手环节。",
+      "highlights": ["恐龙骨架化石", "沙坑挖掘", "遮阳棚"],
+      "tags": ["恐龙", "考古", "沙地", "亲子"], "viewDistance": 56,
+      "interior": "fossil_dig"
+    },
+    {
+      "id": "family_service", "name": "亲子服务中心", "nameEn": "FAMILY SERVICE CENTER", "category": "service",
+      "summary": "带红心十字标识的亲子服务中心，可租童车、休息。",
+      "desc": "园区东侧的粉色屋顶小屋，提供童车租借、母婴室、走失广播和急救服务。屋顶的发光十字白球很远就能看到，带娃家庭可以在这里集合。",
+      "highlights": ["童车租借", "母婴室", "急救与广播"],
+      "tags": ["服务", "母婴", "休息", "童车"], "viewDistance": 54,
+      "interior": "family_service"
+    }
+  ],
+  "stations": [
+    { "id": "gate", "name": "入口广场站", "nameEn": "ENTRANCE PLAZA", "facility": "gate" },
+    { "id": "cinema_5d", "name": "5D影院站", "nameEn": "5D CINEMA", "facility": "cinema_5d" },
+    { "id": "family_zone", "name": "亲子乐园站", "nameEn": "FAMILY ZONE", "facility": "fossil_dig" },
+    { "id": "petting_zoo", "name": "萌宠牧场站", "nameEn": "PETTING ZOO", "facility": "petting_zoo" },
+    { "id": "jungle_coaster", "name": "丛林过山车站", "nameEn": "JUNGLE COASTER", "facility": "jungle_coaster" },
+    { "id": "polar_world", "name": "极地世界站", "nameEn": "POLAR WORLD", "facility": "polar_world" },
+    { "id": "dolphin_theater", "name": "海豚剧场站", "nameEn": "DOLPHIN THEATER", "facility": "dolphin_theater" },
+    { "id": "river_rafting", "name": "雨林漂流站", "nameEn": "RIVER RAFTING", "facility": "river_rafting" }
+  ],
+  "interiors": {
+    "cinema_5d": {
+      "kind": "cinema",
+      "glb": "interiors/cinema_5d.glb",
+      "badge": "5D",
+      "title": "5D 影院",
+      "titleEn": "DEEP SEA ADVENTURE",
+      "enterLabel": "进入 5D 影院",
+      "lighting": "cinema",
+      "screen": "SCREEN__main",
+      "motion": "SEATS__motion",
+      "cameras": {
+        "entry": "CAM__cinema_5d__entry",
+        "seat": "CAM__cinema_5d__seat",
+        "overview": "CAM__cinema_5d__overview"
+      },
+      "mistAnchor": "anchor_mist",
+      "media": "media/cinema-demo.mp4",
+      "film": { "title": "深海奇遇", "titleEn": "THE DEEP SEA ADVENTURE", "duration": 12 },
+      "timeline": [
+        { "at": 3.0, "type": "shake", "duration": 1.0, "intensity": 0.55 },
+        { "at": 3.2, "type": "mist", "duration": 1.8 },
+        { "at": 5.5, "type": "flash", "duration": 0.6, "color": "#9fe8ff" },
+        { "at": 6.2, "type": "shake", "duration": 1.4, "intensity": 0.9 },
+        { "at": 6.4, "type": "mist", "duration": 2.0 },
+        { "at": 9.4, "type": "flash", "duration": 0.9, "color": "#ffe066" },
+        { "at": 9.6, "type": "shake", "duration": 1.2, "intensity": 0.65 }
+      ]
+    },
+    "carousel": {
+      "kind": "ride",
+      "glb": "interiors/carousel.glb",
+      "badge": "RIDE",
+      "title": "旋转木马",
+      "titleEn": "MERRY-GO-ROUND",
+      "enterLabel": "去坐旋转木马",
+      "lighting": "day",
+      "cameras": {
+        "entry": "CAM__carousel__entry",
+        "overview": "CAM__carousel__overview",
+        "seat": "SEAT__carousel"
+      },
+      "ride": {
+        "type": "spin",
+        "seat": "SEAT__carousel",
+        "rotor": "RIDE__carousel_rotor",
+        "ponyPrefix": "PONY__",
+        "spinSpeed": 0.62,
+        "bobAmp": 0.32,
+        "bobSpeed": 2.1,
+        "overview": "CAM__carousel__overview",
+        "target": [0, 2.8, 0]
+      }
+    },
+    "coaster": {
+      "kind": "ride",
+      "glb": "interiors/coaster.glb",
+      "badge": "RIDE",
+      "title": "丛林飞龙过山车",
+      "titleEn": "JUNGLE COASTER",
+      "enterLabel": "去坐过山车",
+      "lighting": "day",
+      "cameras": {
+        "entry": "CAM__coaster__entry",
+        "overview": "CAM__coaster__overview",
+        "seat": "SEAT__coaster"
+      },
+      "ride": {
+        "type": "coaster",
+        "seat": "SEAT__coaster",
+        "track": "TRACK__coaster",
+        "carPrefix": "CAR__coaster_",
+        "carSpacing": 3.4,
+        "overview": "CAM__coaster__overview",
+        "target": [0, 5.5, 0]
+      }
+    },
+    "dolphin_theater": {
+      "kind": "show",
+      "glb": "interiors/dolphin_theater.glb",
+      "badge": "SHOW",
+      "title": "海豚剧场",
+      "titleEn": "DOLPHIN THEATER",
+      "enterLabel": "看海豚表演",
+      "lighting": "day",
+      "intro": "坐进蓝色穹顶看台，看海豚跃出海面穿过彩环，还有旋转跳与顶球绝技。",
+      "cameras": {
+        "seat": "CAM__dolphin_theater__seat",
+        "overview": "CAM__dolphin_theater__overview"
+      },
+      "show": {
+        "type": "dolphin",
+        "seat": "CAM__dolphin_theater__seat",
+        "overview": "CAM__dolphin_theater__overview",
+        "duration": 36,
+        "waterY": 0.2,
+        "pool": [0, -4.5, 10, 6.8],
+        "lookAt": [0, 2.0, -5.2],
+        "acts": [
+          { "at": 0, "name": "海豚出场" },
+          { "at": 6.0, "name": "凌空跃环" },
+          { "at": 12.6, "name": "旋转跳" },
+          { "at": 18.6, "name": "顶球绝技" },
+          { "at": 22.4, "name": "互动巡游" },
+          { "at": 26.4, "name": "全员谢幕" }
+        ]
+      }
+    },
+    "sea_lion_theater": {
+      "kind": "show",
+      "glb": "interiors/sea_lion_theater.glb",
+      "badge": "SHOW",
+      "title": "海狮剧场",
+      "titleEn": "SEA LION THEATER",
+      "enterLabel": "看海狮表演",
+      "lighting": "day",
+      "intro": "海狮明星会登台亮相、用鼻子顶球，还会跃过彩环、立在水面转圈跳舞。",
+      "cameras": {
+        "seat": "CAM__sea_lion_theater__seat",
+        "overview": "CAM__sea_lion_theater__overview"
+      },
+      "show": {
+        "type": "sealion",
+        "seat": "CAM__sea_lion_theater__seat",
+        "overview": "CAM__sea_lion_theater__overview",
+        "duration": 34,
+        "waterY": 0.2,
+        "pool": [0, -4.0, 9.2, 6.3],
+        "lookAt": [0, 2.3, -5.0],
+        "acts": [
+          { "at": 0, "name": "海狮登场" },
+          { "at": 7.5, "name": "顶球绝技" },
+          { "at": 14.2, "name": "凌空跃环" },
+          { "at": 19.5, "name": "转圈舞" },
+          { "at": 24.8, "name": "全员谢幕" }
+        ]
+      }
+    },
+    "whale_shark": {
+      "kind": "walk",
+      "glb": "interiors/whale_shark.glb",
+      "badge": "WALK",
+      "title": "鲸鲨馆",
+      "titleEn": "WHALE SHARK PAVILION",
+      "enterLabel": "游览鲸鲨馆",
+      "lighting": "ocean",
+      "cameras": { "entry": "CAM__whale_shark__entry" },
+      "walk": { "theme": "aquarium", "speed": 3.4, "tourInset": 0.95 },
+      "hotspots": [
+        { "id": "whale_shark", "title": "鲸鲨", "desc": "海洋里最大的鱼，体长可达十几米。它只吃浮游生物和小鱼，背上的白色斑点像星空，每条鲸鲨的花纹都不重复。" },
+        { "id": "manta", "title": "蝠鲼", "desc": "两侧宽大的胸鳍像一对翅膀，在海里扇动滑翔，因此被称作“海洋里的飞毯”。" },
+        { "id": "turtle", "title": "绿海龟", "desc": "海龟用桨状的四肢划水，寿命很长。它们会洄游回出生的沙滩产卵。" },
+        { "id": "coral", "title": "珊瑚礁", "desc": "珊瑚其实是很多小珊瑚虫组成的动物群落，为小鱼提供躲藏和觅食的家。" },
+        { "id": "school", "title": "鱼群", "desc": "成群结队的小鱼朝同一个方向游动，团成一大团可以迷惑天敌，这就是鱼群的“集体防御”。" }
+      ]
+    },
+    "bird_paradise": {
+      "kind": "walk",
+      "glb": "interiors/bird_paradise.glb",
+      "badge": "WALK",
+      "title": "百鸟园",
+      "titleEn": "BIRD PARADISE",
+      "enterLabel": "逛百鸟园",
+      "lighting": "day",
+      "cameras": { "entry": "CAM__bird_paradise__entry" },
+      "walk": { "theme": "aviary", "speed": 4.0, "boundsCircle": [0, -1.5, 21.5], "avoid": [0, -1.5, 6.5, 4.7] },
+      "hotspots": [
+        { "id": "swan", "title": "黑天鹅", "at": [-1.9, 1.75, -2.0], "desc": "黑天鹅来自澳大利亚，全身墨黑、喙是鲜红色。天鹅夫妇一旦结对就长期相伴，还会轮流孵蛋、一起把小天鹅护在中间。" },
+        { "id": "pelican", "title": "白鹈鹕", "at": [-7.8, 1.7, -4.3], "desc": "鹈鹕的喙下面挂着一个能装好几升水的大喉囊，像自带渔网：扑进水里连鱼带水一起兜住，再把水挤出去、把鱼咽下。" },
+        { "id": "hornbill", "title": "双角犀鸟", "at": [7.8, 1.7, 5.7], "desc": "犀鸟头上顶着一只空心“头盔”，叫盔突，里面是蜂窝状结构，又轻又硬。飞行时翅膀扇得很响，几百米外都能听见。" },
+        { "id": "toucan", "title": "巨嘴鸟", "at": [-2.0, 4.0, -1.0], "desc": "巨嘴鸟的大嘴其实很轻，里面是蜂窝状的骨头，能帮它够到高处的果子，还能当散热片调节体温。" },
+        { "id": "conure", "title": "太阳锥尾鹦鹉", "at": [8.2, 4.8, 2.6], "desc": "看它明亮的橙黄色羽毛，找一找翅膀上的绿色。" },
+        { "id": "lorikeet", "title": "彩虹吸蜜鹦鹉", "at": [1.5, 3.2, -3.5], "desc": "吸蜜鹦鹉的舌头前端有一撮小刷毛，专门用来舔食花蜜和果汁。它们成群飞过头顶时会一直叽叽喳喳地互相打招呼。" }
+      ]
+    },
+    "beluga_theater": {
+      "kind": "show",
+      "glb": "interiors/beluga_theater.glb",
+      "badge": "SHOW",
+      "title": "白鲸剧场",
+      "titleEn": "BELUGA THEATER",
+      "enterLabel": "看白鲸表演",
+      "lighting": "day",
+      "intro": "坐进弧形彩旗看台，白鲸明星会在白色新月背景墙前跃出水面、喷水转圈，还会两两同步共舞。",
+      "cameras": {
+        "seat": "CAM__beluga_theater__seat",
+        "overview": "CAM__beluga_theater__overview"
+      },
+      "show": {
+        "type": "beluga",
+        "seat": "CAM__beluga_theater__seat",
+        "overview": "CAM__beluga_theater__overview",
+        "duration": 40,
+        "waterY": 0.2,
+        "pool": [0, -4.5, 10, 6.8],
+        "lookAt": [0, 2.2, -5.2],
+        "acts": [
+          { "at": 0, "name": "白鲸登场" },
+          { "at": 5.4, "name": "同步跃水" },
+          { "at": 11.6, "name": "喷水绝技" },
+          { "at": 17.6, "name": "高空触环" },
+          { "at": 23.6, "name": "双鲸共舞" },
+          { "at": 30.0, "name": "挥手谢幕" }
+        ]
+      }
+    },
+    "river_rafting": {
+      "kind": "ride",
+      "glb": "interiors/river_rafting.glb",
+      "badge": "RIDE",
+      "title": "雨林峡谷漂流",
+      "titleEn": "RIVER RAFTING",
+      "enterLabel": "去坐雨林漂流",
+      "lighting": "day",
+      "intro": "坐上黄色圆艇，沿着全景地图里的河道穿过三座木桥。转过岩壁，看看瀑布从哪一边落下来。",
+      "cameras": {
+        "entry": "CAM__river_rafting__entry",
+        "overview": "CAM__river_rafting__overview",
+        "seat": "SEAT__raft"
+      },
+      "ride": {
+        "type": "raft",
+        "seat": "SEAT__raft",
+        "track": "TRACK__raft",
+        "carPrefix": "CAR__raft_",
+        "speed": 7.3,
+        "overview": "CAM__river_rafting__overview",
+        "target": [0, 3.2, 0]
+      }
+    },
+    "petting_zoo": {
+      "kind": "walk",
+      "glb": "interiors/petting_zoo.glb",
+      "badge": "WALK",
+      "title": "萌宠互动牧场",
+      "titleEn": "PETTING ZOO",
+      "enterLabel": "逛萌宠牧场",
+      "lighting": "day",
+      "cameras": { "entry": "CAM__petting_zoo__entry" },
+      "walk": {
+        "theme": "farm",
+        "speed": 3.2,
+        "boundsCircle": [0, -1, 21.5],
+        "avoids": [
+          [-7, -11, 6.4, 4.6],
+          [2.6, -12.4, 2.8, 2.8],
+          [8.5, 10, 3.9, 3.0],
+          [-8, 10, 2.8, 1.8]
+        ]
+      },
+      "hotspots": [
+        { "id": "alpaca", "title": "羊驼", "desc": "羊驼来自南美洲的安第斯山脉，一身厚厚的卷毛能挡住高原的寒风。它们其实胆子很小，生气时会喷口水，所以要轻声靠近、温柔投喂。" },
+        { "id": "sheep", "title": "绵羊", "desc": "绵羊的瞳孔是横着的长方形，能看到更宽的视野，方便及时发现危险。它们的羊毛一年剪一次，可以做成暖和的毛衣。" },
+        { "id": "pony", "title": "小马", "desc": "小马是马的迷你亲戚，性格温顺又好奇，最爱吃干草和苹果。走路时蹄子会“哒哒哒”地响，跑起来鬃毛一甩一甩。" },
+        { "id": "goat", "title": "山羊", "at": [9.2,1.6,-2.6], "desc": "找找山羊头顶上的角。" },
+        { "id": "rabbit", "title": "兔子", "desc": "兔子的长耳朵能灵活转动，可以听清很远的声音。它们开心的时候会原地跳起来扭一扭，这个动作叫做“binky”。" },
+        { "id": "duck", "title": "小鸭", "desc": "小鸭的脚趾之间有蹼，像小船桨一样划水。它们的羽毛上有一层油脂，湿了也能保持蓬松不进水。" }
+      ]
+    },
+    "polar_teacups": {
+      "kind": "ride",
+      "glb": "interiors/polar_teacups.glb",
+      "badge": "RIDE",
+      "title": "极地转转杯",
+      "titleEn": "POLAR TEACUPS",
+      "enterLabel": "去坐极地转转杯",
+      "lighting": "day",
+      "intro": "坐进彩色茶杯，围着戴礼帽的雪人王转圈，还能自己转动方向盘让茶杯打转。",
+      "cameras": {
+        "entry": "CAM__polar_teacups__entry",
+        "overview": "CAM__polar_teacups__overview",
+        "seat": "SEAT__teacups"
+      },
+      "ride": {
+        "type": "spin",
+        "seat": "SEAT__teacups",
+        "rotor": "RIDE__teacups_rotor",
+        "cupPrefix": "CUP__",
+        "cupSpin": 0.55,
+        "spinSpeed": 0.56,
+        "kicker": "POLAR TEACUPS · SELF SPIN",
+        "startLabel": "坐进茶杯",
+        "statusLabel": "极地转转杯 · 正在旋转",
+        "overview": "CAM__polar_teacups__overview",
+        "target": [0, 2.4, 0]
+      }
+    },
+    "drop_tower": {
+      "kind": "ride",
+      "glb": "interiors/drop_tower.glb",
+      "badge": "DROP",
+      "title": "高空蹦极塔",
+      "titleEn": "DROP TOWER",
+      "enterLabel": "去挑战蹦极塔",
+      "lighting": "day",
+      "intro": "坐进环形座舱慢慢升到 22 米高空，在塔顶悬停后突然自由下落，再回弹缓冲稳稳落地。",
+      "cameras": {
+        "entry": "CAM__drop_tower__entry",
+        "overview": "CAM__drop_tower__overview",
+        "seat": "SEAT__tower"
+      },
+      "ride": {
+        "type": "tower",
+        "seat": "SEAT__tower",
+        "carriage": "RIDE__tower_carriage",
+        "topHeight": 22.5,
+        "liftDur": 5.2,
+        "holdDur": 1.6,
+        "dropDur": 0.85,
+        "bounceHeight": 2.2,
+        "kicker": "DROP TOWER · 22 M",
+        "startLabel": "登上座舱",
+        "overview": "CAM__drop_tower__overview",
+        "target": [0, 14, 0]
+      }
+    },
+    "kids_driving_school": {
+      "kind": "ride",
+      "glb": "interiors/kids_driving_school.glb",
+      "badge": "DRIVE",
+      "title": "儿童迷你驾校",
+      "titleEn": "KIDS DRIVING SCHOOL",
+      "enterLabel": "去开迷你小车",
+      "lighting": "day",
+      "intro": "坐进敞篷迷你电动车，沿着环形柏油小路穿过金色拱门与红绿灯，当一回小小驾驶员。",
+      "cameras": {
+        "entry": "CAM__kids_driving_school__entry",
+        "overview": "CAM__kids_driving_school__overview",
+        "seat": "SEAT__drive"
+      },
+      "ride": {
+        "type": "drive",
+        "seat": "SEAT__drive",
+        "track": "TRACK__drive",
+        "carPrefix": "CAR__drive_",
+        "carSpacing": 4.6,
+        "speed": 4.2,
+        "kicker": "KIDS DRIVING SCHOOL · FIRST PERSON",
+        "startLabel": "上车出发",
+        "overview": "CAM__kids_driving_school__overview",
+        "target": [0, 1.0, 0]
+      }
+    },
+    "ocean_wonder": {
+      "kind": "walk",
+      "glb": "interiors/ocean_wonder.glb",
+      "badge": "WALK",
+      "title": "海洋奇遇之旅",
+      "titleEn": "OCEAN WONDER",
+      "enterLabel": "逛海洋奇遇馆",
+      "lighting": "ocean",
+      "cameras": { "entry": "CAM__ocean_wonder__entry" },
+      "walk": {
+        "theme": "ocean",
+        "speed": 3.4,
+        "boundsCircle": [0, 0, 20.2],
+        "avoids": [
+          [0, 0.5, 6.3, 6.3],
+          [-13.2, 5.6, 4.6, 3.2]
+        ]
+      },
+      "hotspots": [
+        { "id": "earth", "title": "玻璃地球", "desc": "这颗巨大的玻璃地球里装着一整片海：蝠鲼、海龟、礁鲨和鱼群在里面自由巡游，就像把海洋装进了水晶球。" },
+        { "id": "manta", "title": "蝠鲼", "desc": "蝠鲼的胸鳍像一对大翅膀，在海里扇动滑翔。它们性情温和，喜欢成群绕着珊瑚礁转圈。" },
+        { "id": "jelly", "title": "水母", "desc": "水母身体里百分之九十五都是水，没有骨头也没有心脏，靠伞盖一伸一缩在海里漂浮。" },
+        { "id": "shark", "title": "礁鲨", "desc": "礁鲨是海洋里的游泳健将，能不断换牙：前排牙齿掉了，后面的新牙马上补上。" },
+        { "id": "coral", "title": "珊瑚礁", "desc": "珊瑚礁被叫作“海洋雨林”，虽然面积不大，却养育了四分之一的海洋生物。" }
+      ]
+    },
+    "polar_world": {
+      "kind": "walk",
+      "glb": "interiors/polar_world.glb",
+      "badge": "WALK",
+      "title": "极地世界",
+      "titleEn": "POLAR WORLD",
+      "enterLabel": "逛极地世界",
+      "lighting": "day",
+      "cameras": { "entry": "CAM__polar_world__entry" },
+      "walk": {
+        "theme": "polar",
+        "speed": 3.3,
+        "boundsCircle": [0, 0, 21.5],
+        "avoids": [
+          [-7.5, 0, 7.3, 5.5],
+          [8.0, -1.0, 6.7, 5.3],
+          [0.5, -13.8, 7.6, 5.6],
+          [14.8, -10.2, 3.5, 3.5],
+          [-15.5, -10.6, 3.6, 2.6]
+        ]
+      },
+      "hotspots": [
+        { "id": "penguin", "title": "企鹅", "desc": "帝企鹅是南极的游泳高手，翅膀变成了船桨一样的鳍。它们在冰面上摇摇摆摆，一跳进水里就变得飞快。" },
+        { "id": "beluga", "title": "白鲸", "desc": "白鲸额头有一块圆鼓鼓的“额隆”，能发出各种声音，还会用不同的叫声和同伴聊天，被称为“海洋金丝雀”。" },
+        { "id": "seal", "at": [11.5, 1.55, -3.2], "title": "海豹", "desc": "看看浮冰上的海豹。沿着圆圆的鼻尖往两边找，你能看见它细细的胡须吗？再看看身体两侧，找找它的前鳍。" },
+        { "id": "bear", "title": "北极熊", "desc": "北极熊的毛发其实是透明的，看起来白是因为光线散射；厚厚的脂肪和密密的绒毛帮它在冰天雪地里保暖。" },
+        { "id": "igloo", "title": "雪屋", "desc": "因纽特人用压实的雪块砌成圆顶雪屋，雪块之间的空气能挡住寒风，屋里比外面暖和得多。" },
+        { "id": "ice_cave", "title": "发光冰洞", "desc": "冰洞里的蓝色来自冰层对光线的散射：红光被吸收掉了，剩下的蓝光透出来，看上去像会发光的宝石。" }
+      ]
+    },
+    "gate": {
+      "kind": "walk",
+      "glb": "interiors/gate.glb",
+      "badge": "WALK",
+      "title": "入口广场",
+      "titleEn": "ENTRANCE PLAZA",
+      "enterLabel": "逛入口广场",
+      "lighting": "day",
+      "intro": "穿过彩色迎宾塔下的彩虹拱门，抬头看看会呼吸的太阳徽章，再到售票亭、气球摊和彩虹相框前拍照打卡。",
+      "cameras": { "entry": "CAM__gate__entry" },
+      "walk": {
+        "theme": "gate",
+        "speed": 3.3,
+        "boundsCircle": [0, 0, 21.6],
+        "avoids": [
+          [-8.3, -3, 3.9, 4.1],
+          [8.3, -3, 3.9, 4.1],
+          [-7.8, 12, 2.5, 2.5],
+          [7.8, 12, 2.5, 2.5],
+          [8.8, -8.2, 2.2, 2.2],
+          [5.4, 4.2, 2.0, 1.2],
+          [-15.4, 6.4, 0.9, 0.9],
+          [15.4, 6.4, 0.9, 0.9],
+          [-5.9, -3.9, 0.8, 0.8],
+          [5.9, -3.9, 0.8, 0.8]
+        ]
+      },
+      "hotspots": [
+        { "id": "rainbow", "title": "彩虹迎宾拱门", "desc": "两座糖果色迎宾塔托起彩虹拱门，红、黄、青三色彩虹从塔顶跨过中心大街，是进园第一张合影。" },
+        { "id": "sun", "title": "太阳徽章", "desc": "拱顶的太阳徽章会缓缓呼吸发光，像在向每位游客问好，也是全园最醒目的打卡坐标。" },
+        { "id": "welcome", "title": "欢迎牌", "desc": "欢迎牌上五颗彩色圆灯代表欢乐天地的五大主题区：地标、海洋、游乐、亲子与自然。" },
+        { "id": "ticket", "title": "售票亭", "desc": "左右两座圆顶售票亭可以买票、领地图和寄存行李，圆窗里亮着暖暖的灯。" },
+        { "id": "balloon", "title": "气球摊", "desc": "气球摊的彩色气球随风摆动，红、黄、蓝、绿、粉五色气球是小朋友的最爱。" },
+        { "id": "photo", "title": "彩虹打卡相框", "desc": "站到彩虹相框后面拍一张，把远处的大拱门和太阳徽章一起框进照片里。" }
+      ]
+    },
+    "center_lake": {
+      "kind": "show",
+      "glb": "interiors/center_lake.glb",
+      "badge": "SHOW",
+      "title": "中心湖演艺",
+      "titleEn": "CENTRAL LAKE",
+      "enterLabel": "入座看中心湖演出",
+      "lighting": "day",
+      "intro": "湖心贝壳水舞台与环形音乐喷泉已经就位，花船即将启航，找好位置看一场水、灯与音乐的大秀。",
+      "cameras": {
+        "seat": "CAM__center_lake__seat",
+        "overview": "CAM__center_lake__overview"
+      },
+      "show": {
+        "type": "lake",
+        "seat": "CAM__center_lake__seat",
+        "overview": "CAM__center_lake__overview",
+        "duration": 40,
+        "waterY": 0.46,
+        "pool": [0, -2, 18.2, 16],
+        "lookAt": [0, 4.2, -2],
+        "acts": [
+          { "at": 0, "name": "喷泉迎宾" },
+          { "at": 5.5, "name": "巡游船启航" },
+          { "at": 12, "name": "水幕高喷" },
+          { "at": 18.5, "name": "彩灯环舞" },
+          { "at": 25, "name": "音乐喷泉高潮" },
+          { "at": 32.5, "name": "星光谢幕" }
+        ]
+      }
+    },
+    "underwater_restaurant": {
+      "kind": "walk",
+      "glb": "interiors/underwater_restaurant.glb",
+      "badge": "WALK",
+      "title": "海底观察餐厅",
+      "titleEn": "UNDERWATER RESTAURANT",
+      "enterLabel": "逛海底观察餐厅",
+      "lighting": "ocean",
+      "intro": "走进湖边的玻璃气泡餐厅：白色肋架穹顶外是游过的蝠鲼、海龟和鱼群，圆桌、吊灯与海鲜吧台都已备好。",
+      "cameras": { "entry": "CAM__underwater_restaurant__entry" },
+      "walk": {
+        "theme": "restaurant",
+        "speed": 3.2,
+        "boundsCircle": [0, 0, 14.0],
+        "avoids": [
+          [0, -4.45, 2.5, 2.5],
+          [-4.7, -2.6, 2.4, 2.4],
+          [4.7, -2.6, 2.4, 2.4],
+          [-4.3, 2.2, 2.3, 2.3],
+          [4.3, 2.2, 2.3, 2.3],
+          [-11, -1.2, 2, 2],
+          [11, -1.2, 2, 2],
+          [-8, 7, 2, 2],
+          [8, 7, 2, 2],
+          [0, -10.2, 5.6, 2.7]
+        ]
+      },
+      "hotspots": [
+        { "id": "dome", "title": "玻璃穹顶", "desc": "整座餐厅罩在白色肋架玻璃穹顶里，像一颗落在湖边的蓝色气泡。抬头看，顶部还有一圈发光的光环和珍珠灯。" },
+        { "id": "fish", "title": "穹顶观鱼", "desc": "玻璃穹顶外就是中心湖的湖水，蝠鲼像飞毯一样滑过，绿海龟慢悠悠划水，鱼群呼啦一下转向，边用餐边看鱼群最惬意。" },
+        { "id": "chef", "title": "招牌海鲜", "desc": "吧台后的鲨鱼鳍招牌是餐厅的标志，主打海鲜轻食与儿童套餐，鲜榨果汁和小鱼饼干最受小朋友欢迎。" },
+        { "id": "patio", "title": "户外遮阳餐位", "desc": "转个身看看南侧门口：两把珊瑚色遮阳伞下摆着圆桌和座椅，午后在这里吹湖风、吃甜点正舒服。" },
+        { "id": "lamps", "title": "珊瑚吊灯", "desc": "穹顶下垂着五盏珊瑚色吊灯，灯罩颜色各不相同，风一吹就会轻轻摇晃，把餐区照得暖暖的。" }
+      ]
+    },
+    "forest": {
+      "kind": "walk",
+      "glb": "interiors/forest.glb",
+      "badge": "WALK",
+      "title": "森林乐园",
+      "titleEn": "FOREST",
+      "enterLabel": "逛森林乐园",
+      "lighting": "day",
+      "intro": "沿着林间小路走进树荫：巨树树屋、弯弯的滑梯、蘑菇家族和萤火灯笼都藏在森林里，还有蝴蝶在花丛间飞舞。",
+      "cameras": { "entry": "CAM__forest__entry" },
+      "walk": {
+        "theme": "forest",
+        "speed": 3.3,
+        "boundsCircle": [0, 0, 20],
+        "avoids": [
+          [0, -4, 5.2, 5.0],
+          [8.5, 3.8, 2.8, 2.6],
+          [7.0, 1.2, 1.8, 2.2],
+          [-8.6, 2.4, 1.8, 1.5],
+          [-10.4, -9.2, 1.8, 1.5],
+          [-2.9, 13.4, 0.9, 0.9],
+          [2.9, 13.4, 0.9, 0.9]
+        ]
+      },
+      "hotspots": [
+        { "id": "tree", "title": "千年古树", "desc": "这棵巨型古树撑起了整座森林乐园，粗壮的树根像八爪鱼一样抓进泥土。树冠能给小动物遮阳挡雨，也是好多小鸟的家。" },
+        { "id": "treehouse", "title": "树屋", "desc": "树屋搭在古树的枝干上，用木梯爬上去，能从高高的圆窗俯瞰整片森林。木屋还特意留了通风口，夏天也很凉快。" },
+        { "id": "slide", "title": "森林滑梯", "desc": "黄橙相间的滑梯从树屋一路绕到沙地，转弯时慢一点、扶好两边扶手，滑到底就可以去树下乘凉啦。" },
+        { "id": "lantern", "title": "萤火灯笼", "desc": "林间挂着六盏萤火灯笼，天暗下来就会亮起暖黄的光。萤火虫喜欢潮湿安静的草丛，所以看它们时要轻声哦。" },
+        { "id": "butterfly", "title": "林间蝴蝶", "at": [-4.2,2,8.4], "desc": "看蝴蝶两侧的翅膀一起扇动。" },
+        { "id": "mushroom", "title": "蘑菇家族", "desc": "红伞伞、白点点的是蘑菇家族。野外的蘑菇可能有毒，看看拍照就好，千万不要随便采来吃。" }
+      ]
+    },
+    "splash_pad": {
+      "kind": "walk",
+      "glb": "interiors/splash_pad.glb",
+      "badge": "WALK",
+      "title": "欢乐戏水广场",
+      "titleEn": "SPLASH PAD",
+      "enterLabel": "逛欢乐戏水广场",
+      "lighting": "day",
+      "intro": "四块糖果色软垫拼成的戏水广场：中央喷泉球不停洒水，两道喷水拱环和间歇的地面小水柱等着你来踩水花。",
+      "cameras": { "entry": "CAM__splash_pad__entry" },
+      "walk": {
+        "theme": "splash",
+        "speed": 3.2,
+        "boundsCircle": [0, 0, 13.2],
+        "avoids": [
+          [0, 0, 3.9, 3.9],
+          [-9.8, -2.4, 1.1, 1.1],
+          [9.8, -2.4, 1.1, 1.1],
+          [-3.8, -2.4, 1.0, 1.0],
+          [3.8, -2.4, 1.0, 1.0],
+          [-11.0, 6.6, 2.1, 2.1],
+          [11.0, -6.6, 2.1, 2.1],
+          [-2.5, 11.6, 0.8, 0.8],
+          [2.5, 11.6, 0.8, 0.8],
+          [-8.8, -1.2, 1.0, 1.0],
+          [9.2, -1.0, 1.0, 1.0],
+          [-9, 8.2, 1, 1],
+          [-12, -7, 1.35, 1.35],
+          [-5, -11, 1.35, 1.35],
+          [3, -11.5, 1.35, 1.35],
+          [13, -1, 1.35, 1.35],
+          [12, 8, 1.35, 1.35],
+          [-13, 1.6, 1.35, 1.35]
+        ]
+      },
+      "hotspots": [
+        { "id": "ball", "title": "喷泉球", "desc": "广场中央的蓝色喷泉球会从六个喷头同时喷出弧形水柱，水珠在阳光下亮晶晶的，是戏水区最受欢迎的打卡点。" },
+        { "id": "arch", "title": "喷水拱环", "desc": "珊瑚色和青绿色的两道喷水拱环从拱顶向两侧洒下水帘，像两道彩虹水门，跑过去就能体验穿越水帘的清凉。" },
+        { "id": "jets", "title": "地面小水柱", "desc": "地面藏着四个小水柱喷头，会间歇地突然冲起水花。看看哪里在冒泡泡，猜一猜下一个喷发的是哪一个？" },
+        { "id": "shade", "title": "遮阳休息区", "desc": "两把遮阳伞下摆着圆桌和座椅，玩累了可以在这里休息、喝水、晒干毛巾，家长也能安心看娃。" },
+        { "id": "pads", "title": "彩色软垫", "desc": "粉、蓝、绿、黄四块软垫拼成戏水区，软软的防滑垫能保护小朋友的小脚丫，踩上去也不会滑倒。" }
+      ]
+    },
+    "cheer_playland": {
+      "kind": "walk",
+      "glb": "interiors/cheer_playland.glb",
+      "badge": "WALK",
+      "title": "儿童欢乐天地",
+      "titleEn": "CHEER PLAYLAND",
+      "enterLabel": "逛儿童欢乐天地",
+      "lighting": "day",
+      "intro": "四色软垫上的无动力乐园：条纹尖顶攀爬塔、黄橙彩虹滑梯、会蹦跳的彩球池、两架小秋千，还有粉色星星拱门。",
+      "cameras": { "entry": "CAM__cheer_playland__entry" },
+      "walk": {
+        "theme": "playland",
+        "speed": 3.2,
+        "boundsCircle": [0, 0, 13.2],
+        "avoids": [
+          [-6, -3, 4.8, 4.6],
+          [6.4, 4.6, 5.2, 5.2],
+          [7.0, -6.4, 3.4, 1.9],
+          [-4.0, 11.4, 0.9, 0.9],
+          [4.0, 11.4, 0.9, 0.9],
+          [-10.8, -8.6, 1.4, 1.4],
+          [11.4, -1.4, 1.4, 1.4],
+          [-9.3, 6.6, 1.7, 1.4]
+        ]
+      },
+      "hotspots": [
+        { "id": "tower", "title": "攀爬塔", "desc": "带条纹尖顶的攀爬塔有好几层平台，从侧面的小梯子爬上去，能摸到塔顶的彩色灯。爬的时候要手脚并用、抓稳扶手。" },
+        { "id": "slide", "title": "彩虹滑梯", "desc": "黄橙相间的滑梯从攀爬塔一路滑到彩球池边，滑梯两边有高高的护栏，滑下来时记得坐好、不要推挤。" },
+        { "id": "ballpit", "title": "彩球池", "desc": "圆圆的池子里藏着一大堆彩色小球，踩进去会陷到脚踝。小球轻轻一蹦就会跳起来，和朋友一起玩球最开心。" },
+        { "id": "swing", "title": "小秋千", "desc": "两架小秋千挂在金色的支架上，一前一后荡起来像飞一样。荡秋千时要坐稳抓牢，等秋千停稳再下来。" },
+        { "id": "star", "title": "星星拱门", "desc": "粉色星星拱门是儿童欢乐天地的入口，拱门上挂着一串彩色小星星，晚上会亮起暖暖的灯。" }
+      ]
+    },
+    "fossil_dig": {
+      "kind": "walk",
+      "glb": "interiors/fossil_dig.glb",
+      "badge": "WALK",
+      "title": "恐龙考古沙地",
+      "titleEn": "FOSSIL DIG & SAND PIT",
+      "enterLabel": "去恐龙考古沙地",
+      "lighting": "day",
+      "intro": "钻进红色大遮阳棚下的考古沙坑：白色恐龙骨架半埋在沙里，拿起小刷子轻轻刷一刷，再到沙坑角落找一找隐藏的小化石。",
+      "cameras": { "entry": "CAM__fossil_dig__entry" },
+      "walk": {
+        "theme": "fossil",
+        "speed": 3.2,
+        "boundsCircle": [0, 0, 15.6],
+        "avoids": [
+          [0, -1.0, 9.8, 3.5],
+          [9.8, 5.8, 2.1, 1.9],
+          [-10.6, 5.6, 1.4, 1.4],
+          [-10.4, -5.8, 2.5, 1.3],
+          [-8.8, 4.4, 2.0, 1.6]
+        ]
+      },
+      "hotspots": [
+        { "id": "skeleton", "title": "恐龙骨架", "desc": "这具恐龙骨架有一间教室那么长：弧形的脊椎、一排排肋骨和粗壮的腿骨都半埋在沙里。它可能是一只吃植物的蜥脚类恐龙。" },
+        { "id": "skull", "title": "恐龙头骨", "desc": "恐龙的个头骨上留着大大的眼眶和鼻孔，嘴里还排列着一颗颗小牙齿。科学家能从头骨猜出它吃什么、有多重。" },
+        { "id": "tools", "title": "考古小工具", "desc": "考古用小刷子、小铲子和放大镜都放在工具桶里。真正的考古学家也是这样一点点刷、一点点挖，急不得。" },
+        { "id": "treasure", "title": "沙坑寻宝", "desc": "沙坑角落里还藏着几块小骨头和亮晶晶的琥珀，拿起小刷子轻轻刷开沙子，看看你能找到多少宝贝。" },
+        { "id": "canopy", "title": "红色遮阳棚", "desc": "红色大遮阳棚由四根木柱撑起，棚下垂着波浪花边和彩旗，把太阳挡在外面，小朋友在沙坑里玩多久都不会晒。" }
+      ]
+    },
+    "family_service": {
+      "kind": "walk",
+      "glb": "interiors/family_service.glb",
+      "badge": "WALK",
+      "title": "亲子服务中心",
+      "titleEn": "FAMILY SERVICE CENTER",
+      "enterLabel": "逛亲子服务中心",
+      "lighting": "day",
+      "intro": "粉色屋顶的亲子服务中心：服务台、童车租借架、母婴室、急救箱与广播都在这里，带娃遇到问题随时来。",
+      "cameras": { "entry": "CAM__family_service__entry" },
+      "walk": {
+        "theme": "service",
+        "speed": 3.2,
+        "boundsCircle": [0, 0, 13.2],
+        "avoids": [
+          [0, -6.7, 4.6, 1.8],
+          [-8.6, -5.3, 3.1, 2.2],
+          [8.7, -6.3, 3.0, 2.6],
+          [-10.4, 5.2, 2.2, 1.2],
+          [10.4, 5.2, 2.2, 1.2],
+          [-10.8, -1.2, 0.8, 0.8],
+          [10.8, -1.2, 0.8, 0.8],
+          [0, -11.7, 11.8, 0.9],
+          [-4.2, 11.2, 0.8, 0.8],
+          [4.2, 11.2, 0.8, 0.8]
+        ]
+      },
+      "hotspots": [
+        { "id": "reception", "title": "爱心服务台", "desc": "粉色服务台可以提供咨询、走失广播和爱心帮助。台上有服务铃和广播麦克风，遇到任何问题都可以来这里找工作人员。" },
+        { "id": "stroller", "title": "童车租借", "desc": "童车租借架停着三辆轻便童车，适合带小宝宝的家庭。押金和归还都很方便，推着童车逛园区能省不少力气。" },
+        { "id": "nursing", "title": "母婴室", "desc": "母婴室里准备了尿布台、温奶器和安静的小沙发，门口挂着粉色帘子，需要使用时可以请工作人员帮忙。" },
+        { "id": "firstaid", "title": "急救与广播", "desc": "墙上挂着红十字急救箱，里面有创可贴、消毒棉和冰袋；旁边的广播喇叭可以帮走失的小朋友寻找家人。" },
+        { "id": "heart", "title": "红心十字标识", "desc": "屋顶的白色光球上是红色爱心十字，远远就能看到。它是全园的集合点，带娃家庭走散时可以约在这里碰头。" }
+      ]
+    }
+  }
+}

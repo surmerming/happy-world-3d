@@ -1,0 +1,84 @@
+/* ---------- 内部场景通用壳 ---------- */
+.interior-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.interior-content {
+  position: absolute;
+  inset: 0;
+}
+.interior-ui button {
+  pointer-events: auto;
+}
+.interior-topbar {
+  pointer-events: none;
+}
+.interior-topbar .interior-title {
+  pointer-events: auto;
+}
+.interior-topbar .interior-exit {
+  pointer-events: auto;
+}
+.interior-canvas-host canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.interior-canvas-host canvas:active {
+  cursor: grabbing;
+}
+.interior-intro {
+  pointer-events: auto;
+}
+
+.garden-venue .interior-intro {
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(440px, 92vw);
+  padding: 12px 18px;
+  color: #214b3c;
+  background: rgba(255, 252, 241, 0.94);
+  border: 1px solid #fff;
+  box-shadow: 0 8px 34px #162e2529;
+}
+.garden-venue .interior-kicker {
+  color: #91602f;
+  letter-spacing: 0.18em;
+}
+.garden-venue .interior-intro h2 {
+  font-size: 20px;
+  margin: 3px 0;
+}
+.garden-venue .interior-sub {
+  color: #486157;
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+.garden-venue .interior-intro .btn-ghost {
+  color: #255640;
+  border-color: #27584344;
+}
+.garden-venue .interior-title,
+.garden-venue .interior-exit {
+  background: #174638e6;
+}
+
+.interior-layer:has(.garden-entry) {
+  background: transparent;
+}
+.garden-entry .interior-loading {
+  background: #fff8e733;
+  color: #23513c;
+}
+.garden-entry .interior-canvas-host {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.garden-entry.rendered .interior-canvas-host {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-entry .interior-canvas-host {
+    transition: none;
+  }
+}

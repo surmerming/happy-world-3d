@@ -1,0 +1,135 @@
+/* ---------- 左下导览图例 ---------- */
+.legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 226px;
+  padding: 10px 12px 8px;
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.92);
+  box-shadow: 0 8px 22px rgba(28, 46, 36, 0.14);
+  backdrop-filter: blur(8px);
+  z-index: 12;
+  font-size: 12px;
+}
+.legend h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 2px 4px 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--green-deep);
+}
+.legend h3 button {
+  border: none;
+  background: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: #93805c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.legend h3 button:hover {
+  background: rgba(60, 80, 70, 0.07);
+}
+.legend.collapsed .legend-body {
+  display: none;
+}
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 30vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.legend-cat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px 3px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #96a299;
+}
+.legend-cat::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat, #ff7a6b);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #34493e;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.legend-item:hover {
+  background: rgba(47, 127, 99, 0.09);
+}
+.legend-item.active {
+  background: rgba(47, 127, 99, 0.14);
+  font-weight: 700;
+}
+.legend-item .li-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat, #ff7a6b);
+  flex: none;
+}
+.legend-item .li-en {
+  margin-left: auto;
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: #9aa69d;
+}
+.legend-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 8px 2px;
+}
+.legend-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  font-size: 11px;
+  color: #6f7f74;
+}
+.legend-key svg {
+  width: 26px;
+  height: 14px;
+  flex: none;
+}
+
+/* 小火车游园时隐藏左侧图例与吉祥物，保持沉浸视角 */
+#legend,
+.mascot {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+body.riding #legend,
+body.riding .mascot {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}

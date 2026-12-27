@@ -1,0 +1,40 @@
+/* 欢乐天地 · 3D 导览图（原型）样式：奶白纸感卡片 + 糖果色园区 */
+:root {
+  --green-deep: #24523f;
+  --green: #2f7f63;
+  --coral: #e05a4c;
+  --cream: #fffdf7;
+  --ink: #2b4337;
+  --muted: #7d8c82;
+  --line: rgba(50, 75, 60, 0.12);
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-num: "Avenir Next", "Nunito", "PingFang SC", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #dcefe2;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+#park-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 95% at 50% 34%, #f8fcf5 0%, #e9f3e2 48%, #d6e8d4 100%);
+}
+

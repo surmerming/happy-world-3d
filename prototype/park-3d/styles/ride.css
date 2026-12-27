@@ -1,0 +1,15 @@
+/* 乘骑 HUD */
+.ride-bar {
+  width: min(600px, 92vw);
+  gap: 10px;
+}
+.ride-bar-status {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,56 @@
+/* 乘骑速度特效：速度线画布、暗角与俯冲白闪（叠加在 3D 画面之上、UI 之下） */
+.ride-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ride-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+.ride-fx-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+  background:
+    radial-gradient(120% 90% at 50% 50%, rgba(6, 18, 30, 0) 42%, rgba(6, 18, 30, 0.42) 78%, rgba(4, 12, 22, 0.72) 100%),
+    radial-gradient(80% 60% at 50% 50%, rgba(120, 210, 255, 0) 60%, rgba(120, 210, 255, 0.18) 100%);
+}
+.ride-fx-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* 视角切换按钮（多视角循环） */
+.ride-bar .play-toggle[aria-pressed="true"] {
+  background: rgba(255, 209, 102, 0.28);
+  color: #fff3dc;
+}
+.ride-bar .play-toggle.icon-only {
+  padding: 6px 10px;
+  font-size: 11.5px;
+}
+.ride-bar .ride-view {
+  min-width: 74px;
+}
+
+/* 乘骑状态：分段显示速度/高度/圈数 */
+.ride-bar-status b {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  color: #ffd166;
+  font-weight: 800;
+}
+.ride-bar-status .sep {
+  opacity: 0.45;
+  margin: 0 5px;
+}

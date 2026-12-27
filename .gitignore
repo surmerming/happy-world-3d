@@ -1,0 +1,13 @@
+node_modules/
+.pnpm-store/
+dist/
+.DS_Store
+
+# 本地验证脚本与临时截图
+.screenshots/
+.trae-html-share-packages/
+
+# 建模源文件与母模型不进仓库：体积大，且可由 scripts/prepare-models.mjs 重新导出
+art/*.blend
+public/assets/images/*.png
+public/assets/images/*.glb

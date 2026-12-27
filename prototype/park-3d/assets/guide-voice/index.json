@@ -1,0 +1,330 @@
+{
+ "speaker": "vivian",
+ "clips": {
+  "whale_shark/whale_shark": {
+   "file": "whale_shark/whale_shark.mp3",
+   "dur": 10.56,
+   "title": "鲸鲨"
+  },
+  "whale_shark/manta": {
+   "file": "whale_shark/manta.mp3",
+   "dur": 11.55,
+   "title": "蝠鲼"
+  },
+  "whale_shark/turtle": {
+   "file": "whale_shark/turtle.mp3",
+   "dur": 5.96,
+   "title": "绿海龟"
+  },
+  "whale_shark/coral": {
+   "file": "whale_shark/coral.mp3",
+   "dur": 7.57,
+   "title": "珊瑚礁"
+  },
+  "whale_shark/school": {
+   "file": "whale_shark/school.mp3",
+   "dur": 7.62,
+   "title": "鱼群"
+  },
+  "bird_paradise/swan": {
+   "file": "bird_paradise/swan.mp3",
+   "dur": 12.63,
+   "title": "黑天鹅"
+  },
+  "bird_paradise/pelican": {
+   "file": "bird_paradise/pelican.mp3",
+   "dur": 12.05,
+   "title": "白鹈鹕"
+  },
+  "bird_paradise/hornbill": {
+   "file": "bird_paradise/hornbill.mp3",
+   "dur": 13.02,
+   "title": "双角犀鸟"
+  },
+  "bird_paradise/toucan": {
+   "file": "bird_paradise/toucan.mp3",
+   "dur": 11.99,
+   "title": "巨嘴鸟"
+  },
+  "bird_paradise/conure": {
+   "file": "bird_paradise/conure.mp3",
+   "dur": 4.63,
+   "title": "太阳锥尾鹦鹉"
+  },
+  "bird_paradise/lorikeet": {
+   "file": "bird_paradise/lorikeet.mp3",
+   "dur": 13.42,
+   "title": "彩虹吸蜜鹦鹉"
+  },
+  "petting_zoo/alpaca": {
+   "file": "petting_zoo/alpaca.mp3",
+   "dur": 11.95,
+   "title": "羊驼"
+  },
+  "petting_zoo/sheep": {
+   "file": "petting_zoo/sheep.mp3",
+   "dur": 10.71,
+   "title": "绵羊"
+  },
+  "petting_zoo/pony": {
+   "file": "petting_zoo/pony.mp3",
+   "dur": 13.68,
+   "title": "小马"
+  },
+  "petting_zoo/goat": {
+   "file": "petting_zoo/goat.mp3",
+   "dur": 3.39,
+   "title": "山羊"
+  },
+  "petting_zoo/rabbit": {
+   "file": "petting_zoo/rabbit.mp3",
+   "dur": 11.15,
+   "title": "兔子"
+  },
+  "petting_zoo/duck": {
+   "file": "petting_zoo/duck.mp3",
+   "dur": 9.94,
+   "title": "小鸭"
+  },
+  "ocean_wonder/earth": {
+   "file": "ocean_wonder/earth.mp3",
+   "dur": 12.18,
+   "title": "玻璃地球"
+  },
+  "ocean_wonder/manta": {
+   "file": "ocean_wonder/manta.mp3",
+   "dur": 8.87,
+   "title": "蝠鲼"
+  },
+  "ocean_wonder/jelly": {
+   "file": "ocean_wonder/jelly.mp3",
+   "dur": 11.06,
+   "title": "水母"
+  },
+  "ocean_wonder/shark": {
+   "file": "ocean_wonder/shark.mp3",
+   "dur": 6.16,
+   "title": "礁鲨"
+  },
+  "ocean_wonder/coral": {
+   "file": "ocean_wonder/coral.mp3",
+   "dur": 6.33,
+   "title": "珊瑚礁"
+  },
+  "polar_world/penguin": {
+   "file": "polar_world/penguin.mp3",
+   "dur": 10.1,
+   "title": "企鹅"
+  },
+  "polar_world/beluga": {
+   "file": "polar_world/beluga.mp3",
+   "dur": 10.84,
+   "title": "白鲸"
+  },
+  "polar_world/seal": {
+   "file": "polar_world/seal.mp3",
+   "dur": 10.65,
+   "title": "海豹"
+  },
+  "polar_world/bear": {
+   "file": "polar_world/bear.mp3",
+   "dur": 12.17,
+   "title": "北极熊"
+  },
+  "polar_world/igloo": {
+   "file": "polar_world/igloo.mp3",
+   "dur": 10.16,
+   "title": "雪屋"
+  },
+  "polar_world/ice_cave": {
+   "file": "polar_world/ice_cave.mp3",
+   "dur": 9.76,
+   "title": "发光冰洞"
+  },
+  "gate/rainbow": {
+   "file": "gate/rainbow.mp3",
+   "dur": 11.66,
+   "title": "彩虹迎宾拱门"
+  },
+  "gate/sun": {
+   "file": "gate/sun.mp3",
+   "dur": 10.05,
+   "title": "太阳徽章"
+  },
+  "gate/welcome": {
+   "file": "gate/welcome.mp3",
+   "dur": 8.38,
+   "title": "欢迎牌"
+  },
+  "gate/ticket": {
+   "file": "gate/ticket.mp3",
+   "dur": 7.75,
+   "title": "售票亭"
+  },
+  "gate/balloon": {
+   "file": "gate/balloon.mp3",
+   "dur": 8.58,
+   "title": "气球摊"
+  },
+  "gate/photo": {
+   "file": "gate/photo.mp3",
+   "dur": 7.92,
+   "title": "彩虹打卡相框"
+  },
+  "underwater_restaurant/dome": {
+   "file": "underwater_restaurant/dome.mp3",
+   "dur": 10.83,
+   "title": "玻璃穹顶"
+  },
+  "underwater_restaurant/fish": {
+   "file": "underwater_restaurant/fish.mp3",
+   "dur": 11.11,
+   "title": "穹顶观鱼"
+  },
+  "underwater_restaurant/chef": {
+   "file": "underwater_restaurant/chef.mp3",
+   "dur": 10.2,
+   "title": "招牌海鲜"
+  },
+  "underwater_restaurant/patio": {
+   "file": "underwater_restaurant/patio.mp3",
+   "dur": 9.65,
+   "title": "户外遮阳餐位"
+  },
+  "underwater_restaurant/lamps": {
+   "file": "underwater_restaurant/lamps.mp3",
+   "dur": 10.32,
+   "title": "珊瑚吊灯"
+  },
+  "forest/tree": {
+   "file": "forest/tree.mp3",
+   "dur": 10.31,
+   "title": "千年古树"
+  },
+  "forest/treehouse": {
+   "file": "forest/treehouse.mp3",
+   "dur": 10.58,
+   "title": "树屋"
+  },
+  "forest/slide": {
+   "file": "forest/slide.mp3",
+   "dur": 13.95,
+   "title": "森林滑梯"
+  },
+  "forest/lantern": {
+   "file": "forest/lantern.mp3",
+   "dur": 13.88,
+   "title": "萤火灯笼"
+  },
+  "forest/butterfly": {
+   "file": "forest/butterfly.mp3",
+   "dur": 4.06,
+   "title": "林间蝴蝶"
+  },
+  "forest/mushroom": {
+   "file": "forest/mushroom.mp3",
+   "dur": 9.92,
+   "title": "蘑菇家族"
+  },
+  "splash_pad/ball": {
+   "file": "splash_pad/ball.mp3",
+   "dur": 11.22,
+   "title": "喷泉球"
+  },
+  "splash_pad/arch": {
+   "file": "splash_pad/arch.mp3",
+   "dur": 10.84,
+   "title": "喷水拱环"
+  },
+  "splash_pad/jets": {
+   "file": "splash_pad/jets.mp3",
+   "dur": 12.05,
+   "title": "地面小水柱"
+  },
+  "splash_pad/shade": {
+   "file": "splash_pad/shade.mp3",
+   "dur": 10.85,
+   "title": "遮阳休息区"
+  },
+  "splash_pad/pads": {
+   "file": "splash_pad/pads.mp3",
+   "dur": 8.85,
+   "title": "彩色软垫"
+  },
+  "cheer_playland/tower": {
+   "file": "cheer_playland/tower.mp3",
+   "dur": 10.87,
+   "title": "攀爬塔"
+  },
+  "cheer_playland/slide": {
+   "file": "cheer_playland/slide.mp3",
+   "dur": 9.23,
+   "title": "彩虹滑梯"
+  },
+  "cheer_playland/ballpit": {
+   "file": "cheer_playland/ballpit.mp3",
+   "dur": 11.13,
+   "title": "彩球池"
+  },
+  "cheer_playland/swing": {
+   "file": "cheer_playland/swing.mp3",
+   "dur": 10.04,
+   "title": "小秋千"
+  },
+  "cheer_playland/star": {
+   "file": "cheer_playland/star.mp3",
+   "dur": 10.25,
+   "title": "星星拱门"
+  },
+  "fossil_dig/skeleton": {
+   "file": "fossil_dig/skeleton.mp3",
+   "dur": 12.07,
+   "title": "恐龙骨架"
+  },
+  "fossil_dig/skull": {
+   "file": "fossil_dig/skull.mp3",
+   "dur": 10.56,
+   "title": "恐龙头骨"
+  },
+  "fossil_dig/tools": {
+   "file": "fossil_dig/tools.mp3",
+   "dur": 10.72,
+   "title": "考古小工具"
+  },
+  "fossil_dig/treasure": {
+   "file": "fossil_dig/treasure.mp3",
+   "dur": 10.46,
+   "title": "沙坑寻宝"
+  },
+  "fossil_dig/canopy": {
+   "file": "fossil_dig/canopy.mp3",
+   "dur": 12.01,
+   "title": "红色遮阳棚"
+  },
+  "family_service/reception": {
+   "file": "family_service/reception.mp3",
+   "dur": 11.43,
+   "title": "爱心服务台"
+  },
+  "family_service/stroller": {
+   "file": "family_service/stroller.mp3",
+   "dur": 11.53,
+   "title": "童车租借"
+  },
+  "family_service/nursing": {
+   "file": "family_service/nursing.mp3",
+   "dur": 10.28,
+   "title": "母婴室"
+  },
+  "family_service/firstaid": {
+   "file": "family_service/firstaid.mp3",
+   "dur": 8.96,
+   "title": "急救与广播"
+  },
+  "family_service/heart": {
+   "file": "family_service/heart.mp3",
+   "dur": 10.13,
+   "title": "红心十字标识"
+  }
+ }
+}

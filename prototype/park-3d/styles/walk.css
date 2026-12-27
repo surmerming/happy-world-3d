@@ -1,0 +1,470 @@
+/* 步行游览 */
+.walk-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.walk-hotspot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 249, 234, 0.92);
+  color: #2f4038;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto !important;
+  box-shadow: 0 6px 18px rgba(12, 30, 42, 0.35);
+  transition:
+    opacity 0.25s ease,
+    filter 0.2s ease;
+}
+.walk-hotspot:hover {
+  filter: brightness(1.07) saturate(1.08);
+}
+.walk-hotspot .wh-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd166, #ff8a5c);
+  box-shadow: 0 0 0 3px rgba(255, 138, 92, 0.25);
+  flex: none;
+  animation: hotspotPulse 1.8s ease-in-out infinite;
+}
+.walk-hotspot.visited .wh-dot {
+  background: linear-gradient(145deg, #6fd3c7, #2f9f8f);
+  box-shadow: 0 0 0 3px rgba(47, 159, 143, 0.25);
+  animation: none;
+}
+.walk-hotspot.hide {
+  opacity: 0;
+  pointer-events: none !important;
+}
+@keyframes hotspotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(255, 138, 92, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 138, 92, 0.08);
+  }
+}
+.walk-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.walk-dpad {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 7px;
+  pointer-events: none;
+}
+.walk-dpad button {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(16, 32, 44, 0.66);
+  backdrop-filter: blur(8px);
+  color: #eaf7ff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.1s ease,
+    background 0.15s ease;
+}
+.walk-dpad button.active {
+  background: rgba(111, 211, 199, 0.82);
+  color: #0d2b33;
+  transform: scale(0.94);
+}
+.walk-dpad .dp-fwd {
+  grid-column: 2;
+  grid-row: 1;
+}
+.walk-dpad .dp-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.walk-dpad .dp-back {
+  grid-column: 2;
+  grid-row: 2;
+}
+.walk-dpad .dp-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.walk-reset {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  pointer-events: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(16, 32, 44, 0.66);
+  backdrop-filter: blur(8px);
+  color: #eaf7ff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.walk-reset:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.walk-card {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  width: min(540px, 88vw);
+  padding: 18px 22px 16px;
+  border-radius: 20px;
+  background: rgba(255, 252, 243, 0.96);
+  color: #2f3a34;
+  box-shadow: 0 18px 44px rgba(8, 22, 32, 0.4);
+  z-index: 8;
+  pointer-events: auto;
+}
+.walk-card[hidden] {
+  display: none;
+}
+.walk-card-kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #d9694f;
+}
+.walk-card h3 {
+  margin: 4px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.walk-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4d5a53;
+}
+.walk-card .walk-card-tip {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #8b9a92;
+}
+.walk-feed-btn {
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffb347, #ff8a5c);
+  color: #3c2418;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 138, 92, 0.32);
+  transition:
+    transform 0.12s ease,
+    filter 0.15s ease;
+}
+.walk-feed-btn[hidden] {
+  display: none;
+}
+.walk-feed-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.walk-feed-btn:disabled {
+  background: #f2e7cf;
+  color: #8a7a5c;
+  box-shadow: none;
+  cursor: default;
+}
+.walk-card-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #efe7d6;
+  color: #5a5548;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.walk-card-close:hover {
+  background: #e4d8c0;
+}
+
+@media (max-width: 820px) {
+  .interior-hint {
+    top: 82px;
+    max-width: 86vw;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .interior-playbar {
+    bottom: 12px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-radius: 18px;
+  }
+  .show-now {
+    width: 100%;
+    text-align: center;
+  }
+  .show-act-chip {
+    top: 96px;
+    font-size: 12.5px;
+    padding: 7px 14px;
+  }
+  .show-applause {
+    font-size: 17px;
+    padding: 10px 18px;
+  }
+  .walk-dpad {
+    left: 12px;
+    bottom: 14px;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(2, 46px);
+  }
+  .walk-reset {
+    right: 12px;
+    bottom: 14px;
+    padding: 9px 13px;
+  }
+  .walk-card {
+    bottom: 132px;
+    padding: 15px 17px 13px;
+  }
+  .walk-card h3 {
+    font-size: 17px;
+  }
+  .walk-card p {
+    font-size: 12.5px;
+  }
+}
+
+/* ---------- 3D 卡通向导（自动带游） ---------- */
+.walk-tour {
+  position: absolute;
+  right: 18px;
+  bottom: 68px;
+  pointer-events: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 140, 0.55);
+  background: linear-gradient(140deg, rgba(255, 186, 92, 0.92), rgba(255, 138, 92, 0.92));
+  color: #40260f;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(120, 60, 10, 0.32);
+}
+.walk-tour:hover {
+  filter: brightness(1.06);
+}
+.walk-tour[aria-pressed="false"] {
+  background: rgba(16, 32, 44, 0.66);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #eaf7ff;
+  box-shadow: none;
+}
+/* 带游时方向键淡出，跟着走就行 */
+.walk-sound {
+  position: absolute;
+  right: 18px;
+  bottom: 112px;
+  pointer-events: auto;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(16, 32, 44, 0.62);
+  color: #eaf7ff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.walk-sound[aria-pressed="true"] {
+  border-color: rgba(255, 160, 120, 0.7);
+  background: rgba(70, 26, 18, 0.72);
+  color: #ffd7c9;
+}
+.tour-mode .walk-dpad {
+  opacity: 0.28;
+  pointer-events: none !important;
+}
+.tour-mode .walk-dpad button {
+  pointer-events: none !important;
+}
+
+/* 向导头顶的讲解气泡 */
+.walk-guide-bubble {
+  max-width: 236px;
+  padding: 9px 13px 10px;
+  border-radius: 16px 16px 16px 4px;
+  background: rgba(255, 253, 247, 0.97);
+  color: #2b4038;
+  box-shadow: 0 10px 26px rgba(10, 30, 24, 0.32);
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+  pointer-events: none;
+}
+.tour-mode:has(.scenic-caption) .walk-dpad {
+  display: none;
+}
+.walk-guide-bubble.scenic-caption {
+  position: absolute;
+  left: 18px;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 3;
+}
+.walk-guide-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.walk-guide-bubble b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: #1f4a3b;
+}
+.walk-guide-bubble span {
+  display: block;
+  color: #4c5c55;
+}
+
+@media (max-width: 720px) {
+  .walk-tour {
+    right: 12px;
+    bottom: 62px;
+    padding: 9px 13px;
+  }
+  .walk-sound {
+    right: 12px;
+    bottom: 102px;
+    padding: 7px 11px;
+  }
+  .walk-guide-bubble {
+    max-width: 190px;
+    font-size: 11px;
+  }
+}
+
+/* 观察特写：底部字幕卡，右侧留出切换模式和回到入口的空间。 */
+.observation-walk.tour-mode .walk-dpad,
+.observation-walk:has(.walk-card:not([hidden])) :is(.walk-labels, .interior-hint),
+.observation-walk .walk-card-tip {
+  display: none;
+}
+.observation-walk .walk-card {
+  bottom: 20px;
+  width: min(480px, 100% - 290px);
+  padding: 13px 18px;
+  border-radius: 18px;
+  background: #fffdf6f5;
+  box-shadow: 0 6px 26px #113b562b;
+}
+.observation-walk .walk-card-kicker {
+  display: inline-block;
+  color: #116c76;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.observation-walk .walk-card h3 {
+  display: inline-block;
+  margin: 0 0 4px 10px;
+  font-size: 18px;
+}
+.observation-walk [data-card-desc] {
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .observation-walk .walk-card {
+    width: calc(100% - 24px);
+    bottom: 126px;
+    padding: 10px 14px;
+  }
+  .observation-walk.tour-mode .walk-card {
+    bottom: 68px;
+  }
+  .observation-walk.tour-mode .walk-tour {
+    bottom: 14px;
+    left: 12px;
+    right: auto;
+  }
+}
+
+.observe:not(:empty) {display:flex;gap:9px;margin-top:9px}
+.observe button {cursor:pointer;flex:1;color:white;background:#126b71;border:0;border-radius:14px;padding:10px 6px;font-size:14px;font-weight:700;min-height:40px}
+.observe button:hover,.observe button:focus-visible {background:#094750}
+.walk-card:has(.observe:not(:empty)) .walk-card-tip {display:none}
+
+.observation-walk .walk-card-close {top:4px;right:4px;width:40px;height:40px}
+.observation-walk .walk-card {padding-right:44px}
+.observation-walk .walk-card .observe {margin-right:-26px}
+.observation-walk:has(.walk-card:not([hidden])) .walk-sound {top:12px;bottom:auto;right:110px;min-height:40px;z-index:9}
+@media(max-height:500px) and (orientation:landscape) {
+  .observation-walk .walk-card, .observation-walk.tour-mode .walk-card {
+    left:auto;right:10px;bottom:61px;width:min(43vw,340px);max-height:calc(100dvh - 130px);overflow:auto;
+    transform:none;padding:12px 36px 12px 13px
+  }
+  .observation-walk .walk-card h3 {font-size:15px;margin-left:0;display:block}
+  .observation-walk .walk-card-kicker {display:none}
+  .observation-walk .walk-card [data-card-desc]{font-size:13px}
+  .observation-walk .walk-tour,.observation-walk.tour-mode .walk-tour {left:auto;right:116px;bottom:12px}
+  .observation-walk .walk-reset{bottom:12px}
+}
+@media (max-width:380px){
+ .interior-root:has(.observation-walk) .interior-title i {display:none}
+ .observation-walk:has(.walk-card:not([hidden])) .walk-sound{right:97px;padding:6px 10px}
+}
+.walk-card .listen {background:#d9eee9;color:#0a6056;font-weight:750;font-size:13px;border:0;border-radius:12px;padding:8px 12px;cursor:pointer;margin:0 5px 6px}
+.walk-card .slow {font-size:12px;color:#a75022;font-weight:700}
+.walk-card:has(.listen:not([hidden])) .walk-card-kicker {display:none}
+.observation-walk .walk-card h3 {margin-left:0;font-size:16px}
+.observation-walk .walk-card .walk-feed-btn {margin:7px 0 0}
+@media(max-width:400px) {
+ .observation-walk .walk-card h3{font-size:14px}
+ .observation-walk .walk-card .listen {margin-left:0;padding:7px}
+}
+
+/* Fixed caption space on phones keeps speech readable when the guide is near an edge. */
+@media (max-width: 720px) and (orientation: portrait) {
+  .walk-labels .walk-guide-bubble.show,
+  .walk-guide-bubble.scenic-caption.show {
+    left: 12px;
+    bottom: calc(128px + env(safe-area-inset-bottom));
+    width: calc(100% - 120px);
+    max-width: 266px;
+    font-size: 13px;
+    transform: none !important;
+    z-index: 40 !important;
+  }
+}

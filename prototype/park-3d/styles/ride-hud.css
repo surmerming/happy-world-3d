@@ -1,0 +1,81 @@
+/* ---------- 小火车 HUD ---------- */
+.ride-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 18;
+  pointer-events: none;
+}
+.ride-hud[hidden] {
+  display: none;
+}
+#trainSound {
+  pointer-events: auto;
+}
+.ride-status {
+  width: max-content;
+  max-width: 95vw;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(26, 50, 42, 0.86);
+  color: #fff8ea;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(20, 40, 32, 0.28);
+  backdrop-filter: blur(6px);
+}
+.ride-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.25);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.ride-hud.prompt .ride-dot {
+  background: #ff8a7a;
+  box-shadow: 0 0 0 4px rgba(255, 138, 122, 0.28);
+}
+.ride-prompt {
+  min-width: 286px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.97);
+  box-shadow: 0 14px 34px rgba(24, 44, 34, 0.24);
+  text-align: center;
+  pointer-events: auto;
+}
+.ride-prompt[hidden] {
+  display: none;
+}
+.ride-prompt p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #23483a;
+}
+.ride-prompt-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
