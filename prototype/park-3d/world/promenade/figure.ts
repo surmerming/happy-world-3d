@@ -22,6 +22,7 @@ export class CrowdFigures {
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.82 });
     const batch = (g: THREE.BufferGeometry, n: number) => {
       const m = new THREE.InstancedMesh(g, mat, n);
+      m.name = "PromenadeCrowd";
       m.castShadow = m.receiveShadow = true;
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 65), 47);

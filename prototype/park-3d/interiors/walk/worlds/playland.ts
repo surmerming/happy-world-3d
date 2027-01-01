@@ -1,3 +1,4 @@
+import { SwingRide } from "./swing";
 /* 儿童欢乐天地：彩球池小球轻轻起伏、秋千前后摆动、气球飘荡，一起玩球时彩球蹦跳。 */
 import * as THREE from "three";
 import { SplashSystem } from "../../common";
@@ -11,6 +12,7 @@ interface Ball {
 
 export class PlaylandWorld implements WalkThemeWorld {
   private balls: Ball[] = [];
+  ride?: SwingRide;
   private swings: { node: THREE.Object3D; phase: number }[] = [];
   private balloons: Ball[] = [];
   private sparkle: SplashSystem | null = null;
@@ -21,7 +23,8 @@ export class PlaylandWorld implements WalkThemeWorld {
     });
     rootNodes(glb, /^SWING__\d+$/).forEach((node, i) => {
       node.rotation.order = "YXZ";
-      this.swings.push({ node, phase: i * 1.35 });
+      if (node.name === "SWING__0") this.ride = new SwingRide(node);
+      else this.swings.push({ node, phase: i * 1.35 });
     });
     rootNodes(glb, /^BALLOON__\d+$/).forEach((node, i) => {
       this.balloons.push({ node, base: node.position.clone(), phase: i * 1.6 });
@@ -32,7 +35,8 @@ export class PlaylandWorld implements WalkThemeWorld {
     mat.size = 0.44;
   }
 
-  update(_dt: number, time: number, actionUntil: Map<string, number>): void {
+  update(dt: number, time: number, actionUntil: Map<string, number>): void {
+    this.ride?.update(dt);
     const acting = isActing(actionUntil, time);
     for (const b of this.balls) {
       const hop = Math.abs(Math.sin(time * (acting ? 6.4 : 1.5) + b.phase));
@@ -65,6 +69,7 @@ export class PlaylandWorld implements WalkThemeWorld {
   }
 
   dispose(): void {
+    if (this.ride?.active) this.ride.setActive(false);
     this.sparkle?.dispose();
     this.sparkle = null;
   }

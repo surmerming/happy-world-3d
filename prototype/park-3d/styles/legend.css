@@ -120,15 +120,13 @@
   flex: none;
 }
 
-/* 小火车游园时隐藏左侧图例与吉祥物，保持沉浸视角 */
-#legend,
-.mascot {
+/* 小火车游园时隐藏左侧图例，保持沉浸视角 */
+#legend {
   transition:
     opacity 0.35s ease,
     transform 0.35s ease;
 }
-body.riding #legend,
-body.riding .mascot {
+body.riding #legend {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;

@@ -1,4 +1,4 @@
-"""欢乐天地：剧场演出内部场景包（海豚剧场 dolphin_theater.glb / 海狮剧场 sea_lion_theater.glb）。"""
+"""欢乐天地：剧场演出内部场景包（海豚剧场 dolphin_theater.glb / 海狮剧场 sea_lion_theater.glb / 白鲸剧场 beluga_theater.glb）。"""
 import math
 import random
 
@@ -15,8 +15,28 @@ def _ellipse_water(rx, ry, cx=0.0, cy=4.5, z=0.14):
     return p.to_object("WATER__pool")
 
 
-def _pool_shell(p, cx, cy, rx, ry):
-    ellipse_disc(p, cx, cy, -1.5, rx - 0.1, ry - 0.1, 0.22, "#2a7fa8", top_color="#3591ba", seg=56)
+def _pool_shell(p, cx, cy, rx, ry, dome=False):
+    # A continuous deck with an open well. The former solid apron crossed
+    # every dive. Keep the inner edge underneath the rounded coping.
+    ice = dome
+    top = .01 if ice else .17
+    rings = [[], [], []]
+    for i in range(96):
+        a = tau*i/96
+        u, v = math.cos(a), math.sin(a)
+        if ice:
+            x, y = 24.2*u, 24.2*v
+        else:
+            # Sample each side separately so all four corners are present.
+            r = (18.5 if rx == 10 else 17.5)
+            x, y = r*u/max(abs(u),abs(v)), -3+(r-.5)*v/max(abs(u),abs(v))
+        for ring, pt in zip(rings, [(x,y,top), (cx+rx*u,cy+ry*v,top), (cx+rx*u,cy+ry*v,-5.3)]):
+            ring.append(p.bm.verts.new(pt))
+    for k, color in enumerate(("#447caa" if ice else "#f6ecd6", "#2a7fa8")):
+        outer, inner = rings[k:k+2]
+        for i in range(96):
+            p.paint([p.bm.faces.new((outer[i-1],outer[i],inner[i],inner[i-1]))],color)
+    p.paint([p.bm.faces.new(rings[2])],"#3591ba")
     ellipse_tube(p, cx, cy, 0.06, rx + 0.25, ry + 0.25, 0.42, "#fff6e4", seg=60, minor=8)
     ellipse_tube(p, cx, cy, 0.14, rx - 0.25, ry - 0.25, 0.15, "#7fd6e8", seg=60, minor=6)
 
@@ -50,11 +70,11 @@ def _stands(p, cx, cy, radii, colors, span_deg=138.0, segs=12, row_h=0.5, people
                     )
 
 
-def _hoop(p, x, y, z, color="#ffd166"):
-    p.torus((x, y, z), 1.15, 0.14, color, normal=(0, 1, 0), major=26, minor=6)
+def _hoop(p, x, y, z, color="#ffd166", radius=1.15):
+    p.torus((x, y, z), radius, 0.14, color, normal=(0, 1, 0), major=26, minor=6)
     for k in range(10):
         a = tau * k / 10
-        p.sphere((x + 1.25 * math.cos(a), y, z + 1.25 * math.sin(a)), 0.09, "#ff8a7a" if k % 2 else "#fff3dc", seg=6, rings=4, glow=k % 2 == 0)
+        p.sphere((x + (radius+.1) * math.cos(a), y, z + (radius+.1) * math.sin(a)), 0.09, "#ff8a7a" if k % 2 else "#fff3dc", seg=6, rings=4, glow=k % 2 == 0)
 
 
 def _rig_cable(p, y, z=9.2, half=12.5, color="#fff3dc"):
@@ -82,7 +102,6 @@ def _ball(p):
 # ---------------------------------------------------------------------------
 def build_dolphin_theater():
     shell = Part()
-    shell.box((0, -3.0, 0.02), (37.0, 36.0, 0.3), "#f6ecd6", bevel=0.2, seg=2)
     _pool_shell(shell, 0, 4.5, 10.0, 6.8)
     # 北侧浪花背景墙
     shell.sphere((0, 16.2, 1.6), 1.0, "#4f9fe8", scale=(13.5, 2.3, 7.4), seg=24, rings=12)
@@ -103,11 +122,11 @@ def build_dolphin_theater():
                 return (side*(2.5+10.7*t),13.35-.16*k,1.15+.57*k+1.67*math.sin(6*t-1.1)+1.06*t)
             pavilion.rib(shell,wave,"#ebffff" if k==3 else ["#0f6790","#209baa","#85e2d2"][k],.174 if k==3 else .296,32)
     # 舞台平台
-    shell.box((0, 10.4, 0.5), (12.0, 3.2, 1.0), "#fff6e4", bevel=0.26, seg=2)
-    shell.box((0, 10.0, 1.04), (11.2, 2.4, 0.12), "#6fd3c7", bevel=0.06, seg=1)
-    shell.box((0, 8.4, 0.35), (6.4, 1.2, 0.6), "#fff3dc", bevel=0.18, seg=2)
+    shell.box((0, 13.65, 0.5), (12.0, 3.2, 1.0), "#fff6e4", bevel=0.26, seg=2)
+    shell.box((0, 13.25, 1.04), (11.2, 2.4, 0.12), "#6fd3c7", bevel=0.06, seg=1)
+    shell.box((0, 11.65, 0.35), (6.4, 1.2, 0.6), "#fff3dc", bevel=0.18, seg=2)
     for x in (-4.6, -2.3, 0, 2.3, 4.6):
-        shell.sphere((x, 9.2, 1.22), 0.2, "#ffd166", seg=8, rings=5, glow=True)
+        shell.sphere((x, 12.45, 1.22), 0.2, "#ffd166", seg=8, rings=5, glow=True)
     # 追光灯塔
     for side in (-1, 1):
         px, py = side * 10.6, 11.2
@@ -168,11 +187,10 @@ def build_dolphin_theater():
 # ---------------------------------------------------------------------------
 def build_sea_lion_theater():
     shell = Part()
-    shell.box((0, -3.0, 0.02), (35.0, 34.0, 0.3), "#f6ecd6", bevel=0.2, seg=2)
     _pool_shell(shell, 0, 4.0, 9.2, 6.3)
     # 假山舞台与台顶
-    shell.ico((-2.6, 7.4, 0.55), 1.0, "#9aa9b6", scale=(2.8, 2.3, 1.7), subdiv=2, jitter=0.07, seed=21)
-    shell.ico((2.4, 7.6, 0.45), 1.0, "#8b9aa8", scale=(2.7, 2.1, 1.4), subdiv=2, jitter=0.06, seed=22)
+    shell.ico((-2.6, 7.4, 0.55), 1.0, "#9aa9b6", scale=(2.45, 1.64, 1.7), subdiv=2, jitter=0.07, seed=21)
+    shell.ico((2.4, 7.6, 0.45), 1.0, "#8b9aa8", scale=(2.45, 1.68, 1.4), subdiv=2, jitter=0.06, seed=22)
     shell.ico((0, 7.6, 1.0), 1.0, "#a8b3bc", scale=(2.1, 2.0, 2.0), subdiv=2, jitter=0.05, seed=23)
     shell.disc((0, 7.3, 1.95), 1.3, 0.24, "#c3ccd2", seg=24)
     ellipse_tube(shell, 0, 7.3, 2.2, 1.3, 1.3, 0.12, "#ffd166", seg=24, minor=6)
@@ -210,7 +228,7 @@ def build_sea_lion_theater():
     _ellipse_water(9.06, 6.16, 0, 4.0, 0.14)
 
     p = Part()
-    _hoop(p, -5.9, 3.84, 2.7, "#ffd166")
+    _hoop(p, -5.1, 3.0, 2.7, "#ffd166", radius=1.46)
     p.to_object("HOOP__set")
     ball = Part()
     _ball(ball)
@@ -231,89 +249,95 @@ def build_sea_lion_theater():
 # ---------------------------------------------------------------------------
 # 白鲸剧场
 # ---------------------------------------------------------------------------
-def _crescent(p, cy=16.0, cz=4.6, radius=8.2, tube=1.15, sx=1.55, arc_deg=306.0, start_deg=-63.0, color="#f7fbff", glow=False):
-    """白色新月形背景墙：从西侧地面升起、拱过北面、再落到东侧地面，环抱表演池。"""
-    p.torus(
-        (0, cy, cz), radius, tube, color, normal=(0, 1, 0), major=56, minor=9,
-        arc=math.radians(arc_deg), start=math.radians(start_deg), scale=(sx, 1.0, 1.0), glow=glow,
-    )
+def _ice_cliff(p, x, y, width, height, seed):
+    """Split the cliff into slanted blue faces and a broken snow cap."""
+    rng = random.Random(seed)
+    rings = []
+    lean = rng.uniform(-.42, .42)
+    for z, radius in ((0, 1), (.79, .82), (.9, .8), (1, .54)):
+        row = []
+        for i in range(7):
+            a = tau * i / 7
+            r = width * radius * rng.uniform(.85, 1.12)
+            row.append(p.bm.verts.new((x + lean*width*z + r*math.cos(a),
+                                       y + .78*r*math.sin(a),
+                                       height*z*(1 + .12*math.cos(a) + rng.uniform(-.04,.04)))))
+        rings.append(row)
+    for k, (lower, upper) in enumerate(zip(rings, rings[1:])):
+        for i in range(7):
+            a,b,c,d = lower[i-1], lower[i], upper[i], upper[i-1]
+            palette = (("#4169ad","#539ed3","#84d9ef","#658bd0"),
+                       ("#97e6ff","#b9f6ff"), ("#ddfbff","#f4fcff"))[k]
+            for tri in ((a,b,c),(a,c,d)):
+                p.paint([p.bm.faces.new(tri)], rng.choice(palette))
+    p.paint([p.bm.faces.new(rings[-1])], "#f6ffff")
 
 
-def _bunting(p, y, radius=14.9, z0=0.25, count=26):
-    """沿弧形看台上空悬挂的彩旗串。"""
-    cols = ["#ff8a7a", "#ffd166", "#6fd3c7", "#ff9ecb", "#8fb8ff", "#fff3dc"]
-    p.torus((0, y, z0), radius, 0.045, "#fff3dc", normal=(0, 1, 0), major=44, minor=4, arc=math.pi)
-    for k in range(count):
-        a = math.pi * (k + 0.5) / count
-        x = radius * math.cos(a)
-        z = z0 + radius * math.sin(a) - 0.34
-        p.box((x, y, z), (0.46, 0.1, 0.56), cols[k % len(cols)], rot=(0, 0, 0), bevel=0.03, seg=1)
+def _ice_dome():
+    from pavilion import rib
+    p = Part()
+    # Outside and inside have separate colours and opposite normals.
+    profile = [(24,0),(24,7),(21,13),(15,17),(8,19),(0,20)]
+    def point(i,k,inset=0):
+        r,h = profile[k]
+        a = tau*(i+.5*(k%2))/32
+        return max(0,r-inset)*math.sin(a), -max(0,r-inset)*math.cos(a), h-inset
+    for i in range(32):
+        for k in range(5):
+            for inset in (0,.24):
+                a,b,c,d = [point(j,l,inset) for j,l in ((i,k),(i+1,k),(i+1,k+1),(i,k+1))]
+                faces = [(a,b,c)] if k==4 else [(a,b,c),(a,c,d)]
+                for j,face in enumerate(faces):
+                    palette = ("#122458","#1a3266","#222e67") if inset else (
+                        ("#23689d","#369aca","#66bcdc") if k==0 else ("#c7eeff","#f9ffff","#93ceee"))
+                    verts = [p.bm.verts.new(v) for v in face]
+                    p.paint([p.bm.faces.new(verts[::-1] if inset else verts)], palette[(i+k+j)%3])
+            if i%2==0:
+                p.cyl(point(i,k,.36),point(i,k+1,.36),.12,.12,"#5473ab",seg=6)
+        for k in (1,2,3,4):
+            p.cyl(point(i,k,.4),point(i+1,k,.4),.068,.068,"#91eaff",seg=6,glow=True)
+            if k==2:
+                p.sphere(point(i,k,.55),.19,"#c2ffff",glow=True,seg=8,rings=5)
+    for r,h in ((24,7),(15,17),(8,19)):
+        p.torus((0,0,h),r,.21,"#efffff",major=64,minor=6)
+    # Glacier entrance with a breaching beluga above the doors.
+    p.box((0,-24,2.6),(10,1.2,5.2),"#16396a",bevel=.4)
+    for i in range(-3,4):
+        p.box((i*1.28,-24.66,2.32),(1.16,.12,4.45),"#60c6de",bevel=.04)
+    for side in (-1,1):
+        for j,h in enumerate((8,11,6,4)):
+            _ice_cliff(p,side*(6+2.6*j),-23+j*1.12,2.2,h,52+j+side)
+    rib(p,lambda t: (5.8*math.cos(t*math.pi),-24.9,4.6+3.4*math.sin(t*math.pi)),"#e0ffff",.44,24)
+    p.to_object("ENV__ice_dome")
+    mascot = Part()
+    beluga(mascot, 3.1)
+    whale = mascot.to_object("ENV__beluga_sculpture")
+    whale.location = (0,-24,9.4)
+    whale.rotation_euler = (.48,0,1.35)
 
 
 def build_beluga_theater():
+    _ice_dome()
     shell = Part()
-    shell.box((0, -3.0, 0.02), (37.0, 36.0, 0.3), "#f2eadf", bevel=0.2, seg=2)
-    _pool_shell(shell, 0, 4.5, 10.0, 6.8)
-    # 白色新月形背景墙 + 冰蓝发光内弧
-    _crescent(shell, cy=16.0, cz=4.6, radius=8.2, tube=1.15, sx=1.55)
-    _crescent(shell, cy=15.1, cz=4.6, radius=7.0, tube=0.24, sx=1.55, arc_deg=290.0, start_deg=-55.0, color="#8fdcff", glow=True)
-    # 月尖雪花底座与顶饰珍珠
-    for x, r in ((-9.2, 2.2), (0, 2.8), (9.2, 2.2)):
-        shell.ico((x, 15.2, 0.3), r, "#f8fcff", scale=(1.4, 0.9, 0.62), subdiv=2, jitter=0.05, seed=71 + int(x))
-    shell.sphere((0, 15.0, 13.5), 0.85, "#ffe7a8", seg=12, rings=8, glow=True)
-    shell.torus((0, 15.0, 13.5), 1.25, 0.12, "#bfe8ff", normal=(0, 1, 0), major=28, minor=5)
-    for k in range(7):
-        a = math.pi * (0.14 + k * 0.12)
-        shell.sphere((12.4 * math.cos(a), 14.8, 1.2 + 3.6 * math.sin(a)), 0.55, "#bfe8ff" if k % 2 else "#ffffff", scale=(1.2, 0.85, 1.0), seg=10, rings=6)
-    # 舞台平台
-    shell.box((0, 11.3, 0.5), (11.0, 3.0, 1.0), "#f7fbff", bevel=0.26, seg=2)
-    shell.box((0, 10.9, 1.04), (10.0, 2.2, 0.12), "#8fd8ff", bevel=0.06, seg=1)
-    shell.box((0, 9.3, 0.35), (5.8, 1.1, 0.6), "#eaf6ff", bevel=0.18, seg=2)
-    for x in (-4.2, -2.1, 0, 2.1, 4.2):
-        shell.sphere((x, 10.0, 1.24), 0.2, "#ffd166", seg=8, rings=5, glow=True)
-    # 追光灯塔
-    for side in (-1, 1):
-        px, py = side * 10.8, 11.2
-        shell.cyl((px, py, 0.2), (px, py, 8.6), 0.22, 0.16, "#f7fbff", seg=7)
-        shell.sphere((px, py, 8.9), 0.45, "#dff4ff", seg=10, rings=6, glow=True)
-        shell.torus((px, py, 8.9), 0.62, 0.1, "#8fd8ff", normal=(0, 0, 1), major=16, minor=5)
-    # 看台（冰蓝 + 奶白四层）
-    _stands(shell, 0, 4.5, [13.4, 15.9, 18.4, 20.9], ["#8fd8ff", "#dff4ff", "#fff3dc", "#bfe8ff"], seed=61)
-    # 弧形顶棚拱架与彩旗
-    for y in (-7.5, -12.5, -17.5):
-        shell.torus((0, y, 0.25), 16.6, 0.42, "#8fd8ff", normal=(0, 1, 0), major=40, minor=7, arc=math.pi)
-    for ang in (0.42, 0.86, 1.3, 1.74, 2.18, 2.62):
-        x, z = 16.6 * math.cos(ang), 0.25 + 16.6 * math.sin(ang)
-        shell.cyl((x, -7.5, z), (x, -17.5, z), 0.18, 0.18, "#dff4ff", seg=6)
-    _bunting(shell, -10.0, 14.9)
-    _bunting(shell, -15.0, 14.9)
-    # 入口门廊
-    for side in (-1, 1):
-        shell.cyl((side * 3.4, -14.8, 0.15), (side * 3.4, -14.8, 4.6), 0.3, 0.26, "#8fd8ff", seg=9)
-        shell.sphere((side * 3.4, -14.8, 4.8), 0.4, "#ffd166", seg=9, rings=6, glow=True)
-    shell.torus((0, -14.8, 4.6), 3.4, 0.3, "#8fd8ff", normal=(0, 1, 0), major=28, minor=7, arc=math.pi)
-    shell.box((0, -14.85, 5.75), (7.2, 0.5, 1.5), "#f7fbff", bevel=0.34, seg=2)
-    # 招牌上的小白鲸剪影
-    shell.sphere((-1.6, -15.14, 5.78), 0.5, "#8fd8ff", scale=(1.5, 0.35, 0.72), seg=12, rings=7)
-    shell.sphere((-0.72, -15.16, 5.9), 0.3, "#8fd8ff", scale=(0.95, 0.35, 0.85), seg=10, rings=6)
-    shell.sphere((1.7, -15.14, 5.75), 0.32, "#ffd166", scale=(1.3, 0.4, 0.85), seg=10, rings=7, glow=True)
-    shell.sphere((2.6, -15.14, 5.75), 0.26, "#6fd3c7", scale=(1.3, 0.4, 0.85), seg=10, rings=7)
-    # 吊环桁架与吊环
-    _rig_cable(shell, 4.3)
-    for hx, hz in ((-3.2, 3.1), (3.2, 3.4)):
-        shell.cyl((hx, 4.3, hz+1.15), (hx, 4.3, 9.2), 0.035, 0.035, "#fff3dc", seg=4)
-    # 看台前花坛（白 / 冰蓝 / 粉）
-    for i in range(14):
-        a = math.radians(206 + i * 9.8)
-        col = ["#ffffff", "#8fd8ff", "#ff9ecb"][i % 3]
-        shell.sphere((11.9 * math.cos(a), 4.5 + 11.9 * math.sin(a), 0.28), 0.48, col, scale=(1.2, 1.0, 0.7), seg=8, rings=5)
+    _pool_shell(shell, 0, 4.5, 10.0, 6.8, dome=True)
+    for side in (-1,1):
+        for j,(x,y,w,h) in enumerate(((16,8,4,10),(13,12,3.6,12),(10,14,3,7),
+                                      (8,14,2.4,4),(14,6,3,5),(11,9,2,3),
+                                      (18,1,3,7),(15,2,2.7,3),(6,15,2,2.6))):
+            _ice_cliff(shell,side*x,y,w,h*(1+.12*side*math.cos(j)),73+j+side*17)
+    for i in range(-4,5):
+        _ice_cliff(shell,i*1.6,15,1.6,1.5+.6*math.sin(i*4),91+i)
+    ellipse_disc(shell,0,13.7,0,6.85,2.38,.37,"#25518b",seg=48)
+    for z,w,d,col in ((.35,7,2.45,"#3973bf"),(.68,6.9,2.4,"#7feaff"),(.85,6.8,2.35,"#daf6ff")):
+        ellipse_disc(shell,0,13.7,z,w,d,.32,col,top_color=col,seg=48)
+    _stands(shell,0,4.5,[13.4,15.9,18.4,20.9,23.4,25.9],
+            ["#2862a6","#428dc2","#75c5e6"],span_deg=126,seed=61)
     shell.to_object("ENV__beluga_theater")
-
     _ellipse_water(9.86, 6.66, 0, 4.5, 0.14)
-
     p = Part()
-    _hoop(p, -3.2, 4.3, 3.1, "#8fd8ff")
-    _hoop(p, 3.2, 4.3, 3.4, "#ffd166")
+    for x,z,color in ((-3.2,3.1,"#8fd8ff"),(3.2,3.4,"#ffd166")):
+        _hoop(p,x,4.3,z,color)
+        p.cyl((x,4.3,z+1.15),(x,4.3,19),.026,.026,"#91b6d7",seg=5)
     p.to_object("HOOP__set")
 
     for i, (x, y) in enumerate([(-5.8, 2.2), (-2.0, 8.4), (3.0, 3.4), (6.6, 7.0)]):
@@ -324,7 +348,7 @@ def build_beluga_theater():
         d.rotation_euler = (0, 0, 1.1 + i * 0.8)
 
     add_empty("CAM__beluga_theater__seat", (0, -9.7, 2.55))
-    add_empty("CAM__beluga_theater__overview", (0, -24.0, 15.5))
+    add_empty("CAM__beluga_theater__overview", (0, -16.0, 11.5))
 
 
 def build_all(out_dir):

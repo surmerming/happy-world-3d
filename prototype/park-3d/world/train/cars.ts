@@ -26,6 +26,7 @@ export function placeTrainCars(
     const ahead = curve.getTangentAt((t + 3 / length) % 1);
     const turn = tangent.x * ahead.z - tangent.z * ahead.x;
     car.rotation.z = garden ? 0 : THREE.MathUtils.clamp(turn * 2.6, -0.12, 0.12);
-    car.rotation.x = 0;
+    car.rotation.order = "YXZ";
+    car.rotation.x = -Math.asin(tangent.y);
   }
 }

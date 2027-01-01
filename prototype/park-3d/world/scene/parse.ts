@@ -36,7 +36,7 @@ export function parseExterior(
       obj.castShadow = true;
       obj.userData.poiId = "forest";
       poiObjects.push(obj);
-    } else if (name === "ENV__whale" || name === "ENV__rapids" || name === "ENV__glazing") {
+    } else if (name.startsWith("ENV__tide") || name === "ENV__rapids" || name === "ENV__glazing") {
       obj.castShadow = true;
       poiObjects.push(obj);
     } else if (name.startsWith("POI__")) {

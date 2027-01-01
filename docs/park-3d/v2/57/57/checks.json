@@ -1,0 +1,74 @@
+[
+  {
+    "quality": "high",
+    "name": "route",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": true,
+    "calls": 936
+  },
+  {
+    "quality": "high",
+    "name": "outlet",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": true,
+    "calls": 988
+  },
+  {
+    "quality": "high",
+    "name": "falls",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": true,
+    "calls": 1010
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": false,
+    "calls": 1017
+  },
+  {
+    "quality": "high",
+    "name": "rain",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": false,
+    "calls": 1010
+  },
+  {
+    "quality": "high",
+    "name": "still",
+    "count": 194,
+    "low": -0.3800007402896881,
+    "high": 0.7412475347518921,
+    "blocked": [],
+    "stream": 8,
+    "falls": 8,
+    "bow": true,
+    "calls": 1008
+  }
+]

@@ -7,6 +7,7 @@ from mathutils.kdtree import KDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from park_lib import Part, catmull_rom, reset_scene, add_empty, export_glb, lin
 import garden_detail as detail
+import garden_tide
 import park_site as site
 import park_rides as rides
 import park_ocean_zone as ocean
@@ -21,6 +22,7 @@ cream, brass, slate = '#ffe2ae', '#d79842', '#25404a'
 stone = ['#766451','#91816a','#695949','#ab987a','#766e5c']
 import garden_access as access
 import rapids
+import meltwater
 river = rapids.LINE
 
 def index(points):
@@ -30,7 +32,7 @@ def index(points):
     tree.balance()
     return lambda x,y: tree.find((x,y,0))[2]
 
-stream = index(river)
+stream = index([v for v in river if v.z < 2])
 
 def radius(a):
     base = ((abs(cos(a))/204)**2.55+(abs(sin(a))/155)**2.55)**(-1/2.55) * (
@@ -46,11 +48,11 @@ def marsh(x,y):
     return hypot((x+162)*1.38,y+8)-26+2.1*sin(y*.27+x*.08)
 
 def shore(x,y):
-    return min(marsh(x,y), stream(x,y)-6.75)
+    return min(marsh(x,y), stream(x,y)-6.75-rapids.pool(Vector((x,y,0))))
 
 def relief(x,y):
     # Level platforms at the avenue and stations, rising wooded ridges elsewhere.
-    d = shore(x,y)
+    d = min(shore(x,y),meltwater.distance(x,y)-4.4)
     n = site.lake_norm(x,y)
     if -62<x<-29 and -98<y<-30:
         slope_mask=site.smoothstep(0,10,max(-53-x,-y-86))
@@ -160,39 +162,6 @@ def waterways():
         p.cyl((x+1.4,y,1.84),(x+2,y,1.7),.21,.02,brass)
     p.to_object('POI__wetlands')
 
-def whale():
-    p=Part()
-    # Curved spine and varying cross sections, pale ventral strip.
-    def loft(sections,axis,belly=False):
-        rows=[]
-        for i,(x,y,z,r,w) in enumerate(sections):
-            center=Vector((x,y,z))
-            t=Vector(sections[min(i+1,len(sections)-1)][:3])-Vector(sections[max(0,i-1)][:3])
-            b=t.cross(Vector(axis)).normalized()
-            a=b.cross(t).normalized()
-            row=[]
-            for j in range(32):
-                theta=tau*j/32
-                row.append(p.bm.verts.new(center+a*(cos(theta)*r)+b*(sin(theta)*w)))
-            if rows:
-                for j,v in enumerate(row):
-                    col='#add7e1' if belly and 13<=j<=18 else ('#4a99c5' if 9<=j<=22 else '#1e6da6')
-                    p.paint([p.bm.faces.new((rows[-1][j-1],rows[-1][j],v,row[j-1]))],col,smooth=True)
-            rows.append(row)
-        p.paint([p.bm.faces.new(rows[-1])],'#295780')
-    loft([(-10,84,26,2,2),(-12,84,33,3,3),(-12,84,40,4.4,4.3),(-10,84,48,6.1,5.5),
-          (-6,84,55,7,6),(-2,84,60,6.9,6.2),(2,84,64,6,5.8),(5,84,67,4.6,4.9),
-          (7,84,68.6,3.1,3.6),(8,84,69.5,1.8,2.3),(8.6,84,70,.25,.3)],(-1,0,0),True)
-    for s in (-1,1):
-        loft([(-4,84+s*4,55,2.9,1.2),(-8,84+s*8,52,3,1.3),(-14,84+s*12,49,2,1),
-              (-23,84+s*16,48,.3,.25)],(0,0,1))
-        p.sphere((1.5,84+s*5.8,63),.5,'#0a1f30')
-    loft([(-14,84,47,3,1.2),(-18,84,46,2,1),(-24,84,45,.12,.2)],(0,0,1))
-    # Mouth crease follows the taper of the rostrum.
-    for s in (-1,1):
-        path(p,[(2.6,84+s*5.5,62.6),(5.4,84+s*4.85,64.7),(7.6,84+s*3.8,66.8),(8.8,84+s*2.2,68.45),(8.95,84,69.3)],.115,'#123950')
-    p.to_object('ENV__whale',{'poiId':'polar_world'})
-
 def polar():
     p=Part()
     for i in range(28):
@@ -206,8 +175,13 @@ def polar():
             rock(p,x+u(-10,10),y-u(7,13),0,u(4,10),u(.22,.55)*h,x<-30)
     for i in range(22):
         x,y=u(-17,-6),u(78,89)
-        p.ico((x,y,31),u(1,3),'#8cdeef',scale=(1,1,u(1,3)),subdiv=2,jitter=.27,seed=i)
-    p.sphere((-30,65,.1),1,'#7ac6d2',scale=(40,13,.76),seg=48)
+        p.ico((x,y,22),u(1,3),'#8cdeef',scale=(1,1,u(1,3)),subdiv=2,jitter=.27,seed=i)
+    # A level shoreline reaches beneath all three lower falls.
+    first=len(p.bm.verts)
+    p.disc((-30,65,.06),1,.68,'#389faa',seg=80)
+    for v in list(p.bm.verts)[first:]:
+        v.co.x=-30+(v.co.x+30)*39
+        v.co.y=65+(v.co.y-65)*12
     for i in range(22):
         x,y=u(-65,-19),u(60,73)
         p.ico((x,y,.9),u(1,4),'#e8fafc',scale=(1,.8,.32),jitter=.23,seed=i)
@@ -216,8 +190,8 @@ def polar():
         if v.co.x<-62: v.co.x=-62+(v.co.x+62)*.24
         if v.co.y>118: v.co.y=118+(v.co.y-118)*.4
     p.to_object('POI__polar_world')
-    whale()
-    detail.gallery()
+    garden_tide.eye()
+    garden_tide.gallery()
 
 def avenue():
     p=Part()
@@ -322,7 +296,9 @@ def plaza():
             for k in range(4):
                 p.box((s*(40+1.4*k)*cos(a),12+(25+k)*sin(a),.6+k*.55),(1.6,2.56,1+k*.57),'#b18361',rot=(0,0,s*1.35*a))
     p.disc((0,12,-1.4),2.1,1.6,'#73b6be')
+    meltwater.open_plaza(p)
     p.to_object('POI__center_lake')
+    meltwater.build()
 
 def visitors(lines):
     p=Part()
@@ -340,7 +316,7 @@ def visitors(lines):
             x,y=pick(pts)
             x+=u(-1.55,1.55)
             z=.13
-        if shore(x,y)<1 or rail(x,y)<3: continue
+        if meltwater.distance(x,y)<4.7 or shore(x,y)<1 or rail(x,y)<3: continue
         if abs(x)<4 and -105<y<-25: continue
         if abs(x)<30 and 40<y<62: continue
         if any(hypot(x-a,y-b)<r for a,b,r in [(52,-24,15),(78,-16,11),(138,-53,22),(99,-60,14)]): continue
@@ -381,7 +357,7 @@ def landscape(samples,lines):
     trail=index([v for pts,w in lines for v in pts])
     for i in range(5250):
         x,y=u(-208,208),u(-151,161)
-        if edge(x,y)>.978 or shore(x,y)<.8 or rail(x,y)<7.5 or trail(x,y)<5.8: continue
+        if meltwater.distance(x,y)<5.8 or edge(x,y)>.978 or shore(x,y)<.8 or rail(x,y)<7.5 or trail(x,y)<5.8: continue
         if site.lake_norm(x,y)<1.53 or (abs(x)<31 and y<64): continue
         if any(abs(x-a)<w+1 and abs(y-b)<h+1 for key,(a,b,w,h) in site.FACILITY_FOOTPRINTS.items()
                if key not in ('river_rafting','wetlands','polar_world','ocean_wonder','jungle_coaster')): continue
@@ -417,7 +393,7 @@ def landscape(samples,lines):
     for s in (-1,1):
         for y in range(-100,-24,10):
             props.append([0,11*s,.16,-y,0,1.3])
-            trees.append([0,10*s,.16,-y+3,.7,2])
+            trees.append([0,10*s,.16,-y+(1 if y == -100 else 3),.7,2])
     # Keep the rotated cinema forecourt, its path and the food stalls clear.
     trees=[t for t in trees if not (-59<t[1]<-16 and -153<t[3]<-112) and not (31<t[1]<83 and 56<t[3]<104) and not (24<t[1]<74 and -78<t[3]<-66)]
     for name,items in [('trees',trees),('props',props)]:
@@ -462,7 +438,7 @@ def main():
     detail.picture_house()
     detail.bamboo_garden()
     ocean.build_forest(natural=True)
-    ANCHORS.update(cinema_5d=(59,-65,19),forest=(53,83,19))
+    ANCHORS.update(cinema_5d=(59,-65,19),forest=(53,83,19),petting_zoo=(98,20,20))
     import dining
     dining.exterior()
     rides.build_drop_tower()
@@ -587,7 +563,7 @@ def bridges(lines):
 
 def falls():
     p=Part()
-    for x,y,z,ey,ez in [(-10,82,33,65,17),(-9,65,18,60,3),(-26,78,21,61,1),(-57,85,18,66,1)]:
+    for x,y,z,ey,ez in [(-10,82,33,65,17),(-9,65,18,60,.55),(-26,78,21,61,.55),(-57,85,18,66,.55)]:
         for j in range(7):
             rock(p,x+pick([-1,1])*u(3.3,6.8),ey+u(2,5),0,u(2.2,5),u(.47,.98)*z)
         for j in range(35):
@@ -595,7 +571,7 @@ def falls():
             p.ico((xx,ey+u(-1.7,2.4),ez),u(.4,2),'#e4fbff',jitter=.31,seed=j)
     p.to_object('ENV__ledge')
     p=Part()
-    for x,y,z,ey,ez in [(-10,82,33,65,17),(-9,65,18,60,3),(-26,78,21,61,1),(-57,85,18,66,1)]:
+    for x,y,z,ey,ez in [(-10,82,33,65,17),(-9,65,18,60,.55),(-26,78,21,61,.55),(-57,85,18,66,.55)]:
         for j in range(25):
             dx=j/3-4
             dy=u(-.48,.48)
@@ -635,11 +611,11 @@ def garden_details():
                 a=i*tau/13
                 p.ico((x+2.25*cos(a),y+2.25*sin(a),.87),.86,pick(['#b03526','#ee8f33','#6e772d']),subdiv=1)
             p.cyl((x,y,.7),(x,y,5.3),1.9,.25,'#365830',seg=10)
-    for i in range(13):
-        x,y=u(87,133),u(5,15)
-        if walk(x,y)<4:continue
-        if i%3==0: buildings._alpaca(p,x,y,u(0,tau))
-        else: buildings._sheep(p,x,y,u(0,tau),scale=1.46)
+    # The farm preview supplies the animals. Keep the original RNG sequence
+    # for the vegetation and rides generated after the promenade.
+    for _ in range(13):
+        if walk(u(87,133),u(5,15)) >= 4:
+            u(0,tau)
     p.to_object('ENV__promenade')
 
 
@@ -669,7 +645,7 @@ def marine_animal(p, species, origin, size, pitch, yaw):
 
 def spray():
     p=Part()
-    for x,y,z,r in [(-11,83,31,6),(-10,65,17,4),(-57,66,1,4),(-134,74,1,3),(-94,90,1,2)]:
+    for x,y,z,r in [(-10,67,17,3),(-10,65,17,4),(-57,66,1,4),(-134,74,1,3),(-94,90,1,2)]:
         for j in range(48):
             a=u(0,tau)
             h=u(1,r*1.45)
@@ -685,4 +661,5 @@ def spray():
             path(p,pts,.105,'#a7e4f4')
     p.to_object('ENV__spray')
 
-main()
+if __name__ == "__main__":
+    main()

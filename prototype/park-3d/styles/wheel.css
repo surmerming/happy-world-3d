@@ -1,0 +1,153 @@
+.on-wheel :is(.topbar, #legend, .zoom-ctl, #detail, .label-layer) {
+  display: none !important;
+}
+.on-wheel #stage #gl {
+  cursor: grab !important;
+}
+.on-wheel #stage #gl:active {
+  cursor: grabbing !important;
+}
+.wheel-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  color: #20483e;
+  --pad: max(14px, env(safe-area-inset-top));
+}
+.wheel-hud button,
+.wheel-status,
+.wheel-views > div,
+.wheel-views small {
+  background: rgba(255, 252, 242, 0.95);
+  border: 1px solid #fff9;
+  border-radius: 28px;
+  box-shadow: 0 4px 20px #19343426;
+}
+.wheel-hud button {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 12px 17px;
+  color: inherit;
+}
+.wheel-status,
+.wheel-exit {
+  position: absolute;
+  top: var(--pad);
+}
+.wheel-status {
+  left: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 17px;
+  font-size: 14px;
+}
+.wheel-status span {
+  font-variant-numeric: tabular-nums;
+  color: #167869;
+}
+.wheel-hud .wheel-exit {
+  right: 16px;
+  background: #a83f20;
+  color: white;
+}
+.wheel-views {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.wheel-views small {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 10px;
+  transition: opacity 0.25s;
+}
+.wheel-hud.looked small {
+  opacity: 0;
+}
+.wheel-views > div {
+  display: flex;
+  gap: 3px;
+  padding: 5px;
+}
+.wheel-views button {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.wheel-views button:not(.wheel-top):not([aria-pressed="true"]):hover {
+  background: #e4f0e6;
+}
+.wheel-views .wheel-top,
+.wheel-views .wheel-pause[aria-pressed="true"] {
+  background: #1a695a;
+  color: white;
+}
+@media (max-width: 440px) {
+  .wheel-hud button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+  .wheel-status {
+    left: 10px;
+    gap: 7px;
+    padding: 11px;
+  }
+  .wheel-hud .wheel-exit {
+    right: 10px;
+  }
+}
+.wheel-views .balloon-view[aria-pressed="true"],
+.wheel-views .wheel-center[aria-pressed="true"] {
+  background: #1a695a;
+  color: white;
+}
+@media (max-width: 400px) {
+  .wheel-status { flex-direction: column; align-items: start; gap: 2px; padding: 8px 14px; }
+}
+
+@media (max-width: 440px) {
+  .wheel-views > div:has(.balloon-view, .tide-light) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-width: min(280px, 92vw);
+    border-radius: 24px;
+  }
+}
+.wheel-hud .ridge-transfer {
+  position: absolute;
+  top: calc(var(--pad) + 60px);
+  left: 16px;
+  background: #1a695a;
+  color: white;
+}
+.wheel-views .slide-brake {
+  touch-action: none;
+  user-select: none;
+  background: #ffdd91;
+}
+.wheel-views .slide-brake[aria-pressed="true"] {
+  background: #a83f20;
+  color: white;
+}
+@media (max-width: 440px) {
+  .wheel-views > div:has(.slide-brake:not([hidden])) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(280px, 92vw);
+    border-radius: 24px;
+  }
+}
+.trail-rides {
+  position: absolute;
+  top: calc(var(--pad) + 60px);
+  left: 14px;
+}
+.trail-rides button {margin-right: 6px}

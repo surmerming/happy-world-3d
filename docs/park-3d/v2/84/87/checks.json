@@ -1,0 +1,362 @@
+[
+  {
+    "quality": "high",
+    "view": "coast",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "beach",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "pool",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "mouth",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -238,
+      32,
+      55
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "sea",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "night",
+    "pool": 8,
+    "spray": true,
+    "count": 48,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "still",
+    "pool": 0,
+    "spray": false,
+    "count": 48,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "later",
+    "pool": 0,
+    "spray": false,
+    "count": 48,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "coast",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "beach",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "pool",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "mouth",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -238,
+      32,
+      55
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "sea",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "night",
+    "pool": 8,
+    "spray": true,
+    "count": 24,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "still",
+    "pool": 0,
+    "spray": false,
+    "count": 24,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "later",
+    "pool": 0,
+    "spray": false,
+    "count": 24,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "low",
+    "view": "coast",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "beach",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "pool",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "mouth",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -238,
+      32,
+      55
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "sea",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "night",
+    "pool": 8,
+    "spray": true,
+    "count": 12,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "still",
+    "pool": 0,
+    "spray": false,
+    "count": 12,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "later",
+    "pool": 0,
+    "spray": false,
+    "count": 12,
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 480
+  }
+]

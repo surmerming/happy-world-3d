@@ -1,10 +1,14 @@
+import { rendererResources } from "../../core/renderer-resources";
+import { neckMotion } from "./bird-posture";
+import { flightProgress, variation } from "./behavior";
+import { ASSET_BASE } from "../../app/dom";
 import { flightWing, branch } from "./flight";
 /* 百鸟园写实鸟类：直接复用项目里的动物模型库的轻量贴图副本，
    按卡通鸟占位节点的位置换上写实的黑天鹅、白鹈鹕、双角犀鸟、巨嘴鸟、吸蜜鹦鹉与太阳锥尾鹦鹉。
    异种占位鸟只提供坐标，避免加载期间或失败时展示错误物种。 */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { findByPrefix, getNode } from "../common";
+import { disposeObject, findByPrefix, getNode } from "../common";
 
 /** 物种表：显示高度（米，按包围盒高度归一）与朝向修正（弧度） */
 interface SpeciesDef {
@@ -15,24 +19,23 @@ interface SpeciesDef {
 }
 
 const SPECIES: Record<string, SpeciesDef> = {
-  "black-swan": { height: 0.98, yaw: 0, float: -0.24 },
+  "black-swan": { height: 0.98, yaw: 0, float: -0.135 },
   "great-white-pelican": { height: 1.02, yaw: 0 },
-  hornbill: { height: 0.64, yaw: 0 },
+  hornbill: { height: 0.64, yaw: -0.35 },
   toucan: { height: 0.52, yaw: 0 },
   lorikeet: { height: 0.34, yaw: 0 },
   "sun-conure": { height: 0.32, yaw: 0 },
 };
 
-const SELF_DIR = import.meta.url.split("/").slice(0, -1).join("/") + "/";
-const MODEL_BASE = new URL("../../assets/wildlife/", SELF_DIR);
+const MODEL_BASE = new URL("wildlife/", ASSET_BASE);
 
 interface PerchedBird {
   ob: THREE.Object3D;
   base: THREE.Vector3;
-  baseYaw: number;
   phase: number;
-  /** 偶尔低头啄食的幅度 */
-  peck: number;
+  pose?: (time: number) => void;
+  lakeAngle?: number;
+  wake?: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
 }
 
 interface FlyingBird {
@@ -54,7 +57,7 @@ interface FlyingBird {
 }
 
 interface CartoonSlot {
-  perched: { species: string; count: number; prefix: string; peck?: number }[];
+  perched: { species: string; count: number; prefix: string }[];
   flying: {
     species: string;
     count: number;
@@ -68,7 +71,7 @@ const SLOTS: CartoonSlot = {
   perched: [
     { species: "black-swan", count: 5, prefix: "BIRD__flamingo_" },
     { species: "great-white-pelican", count: 2, prefix: "BIRD__egret_" },
-    { species: "hornbill", count: 1, prefix: "BIRD__peacock_", peck: 0.05 },
+    { species: "hornbill", count: 1, prefix: "BIRD__peacock_" },
   ],
   flying: [
     { species: "toucan", count: 2, prefix: "BIRD__toucan_", cfg: { rx: 8.2, rz: 7.0, y: 4.9, speed: 0.36, bank: 0.42 } },
@@ -106,6 +109,8 @@ function loadSpecies(species: string): Promise<THREE.Object3D | null> {
       const inner = new THREE.Group();
       root.position.sub(center);
       root.position.y -= box2.min.y - center.y;
+      // 新犀鸟的尾羽低于脚爪，绕两脚中点转身，保持抓住横枝。
+      if (species === "hornbill") root.position.set(0.17 * scale, -0.094 * scale, 0);
       inner.add(root);
       inner.traverse((o) => {
         const mesh = o as THREE.Mesh;
@@ -131,8 +136,17 @@ export class RealBirdFlock {
   private perched: PerchedBird[] = [];
   private flying: FlyingBird[] = [];
   private disposed = false;
+  private readonly localize = rendererResources();
 
-  constructor(scene: THREE.Scene) {
+  private cloneBird(proto: THREE.Object3D) {
+    const bird = proto.clone(true);
+    bird.traverse((node) => {
+      if (node instanceof THREE.Mesh) this.localize(node);
+    });
+    return bird;
+  }
+
+  constructor(scene: THREE.Object3D) {
     this.group.name = "REAL_BIRDS__aviary";
     scene.add(this.group);
   }
@@ -170,22 +184,30 @@ export class RealBirdFlock {
           node.visible = false;
         }
         for (const [i, node] of nodes.entries()) {
-          const pos = node.getWorldPosition(new THREE.Vector3());
-          const ob = proto.clone(true);
+          const pos = this.group.worldToLocal(node.getWorldPosition(new THREE.Vector3()));
+          const ob = this.cloneBird(proto);
           ob.name = "bird-" + slot.species + "-" + i;
           const def = SPECIES[slot.species];
           ob.position.set(pos.x + (i % 2 === 0 ? 0.12 : -0.12) * i, pos.y + (def.float ?? 0), pos.z);
-          if (slot.species === "hornbill") ob.position.set(7.95, 2.142, 6.15);
+          if (slot.species === "hornbill") ob.position.set(7.95, 2.127, 6.15);
           const yaw = def.yaw;
           ob.rotation.order = "YXZ";
           ob.rotation.y = yaw;
           this.group.add(ob);
+          let wake: PerchedBird["wake"];
+          if (slot.species === "black-swan") {
+            wake = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 48),
+              new THREE.MeshBasicMaterial({ color: 0xdcffff, transparent: true, opacity: 0.33, depthWrite: false }));
+            wake.geometry.rotateX(-Math.PI / 2);
+            glb.add(wake);
+          }
           this.perched.push({
+            wake,
             ob,
             base: ob.position.clone(),
-            baseYaw: yaw,
             phase: i * 1.7 + slot.species.length,
-            peck: slot.peck ?? 0.12,
+            pose: neckMotion(ob, slot.species, i),
+            lakeAngle: slot.species === "black-swan" ? 2.7 + i * Math.PI * 2 / nodes.length : undefined,
           });
         }
       });
@@ -203,7 +225,7 @@ export class RealBirdFlock {
         }
         const { cfg } = slot;
         for (const [i, node] of nodes.entries()) {
-          const ob = proto.clone(true);
+          const ob = this.cloneBird(proto);
           ob.name = "bird-" + slot.species + "-" + i;
           ob.rotation.order = "YXZ";
           this.group.add(ob);
@@ -243,22 +265,32 @@ export class RealBirdFlock {
   }
 
   update(_dt: number, time: number): void {
-    // 站立鸟：呼吸般轻微起伏 + 缓慢转头 + 偶尔低头
     for (const b of this.perched) {
-      b.ob.rotation.y = b.baseYaw + Math.sin(time * 0.28 + b.phase) * 0.22;
-      b.ob.rotation.x = Math.sin(time * 0.9 + b.phase * 1.7) * 0.03 - Math.max(0, Math.sin(time * 0.19 + b.phase)) * b.peck;
-      if (b.ob.name.includes("swan")) b.ob.position.y = b.base.y + Math.sin(time * 1.35 + b.phase) * 0.012;
-      else b.ob.rotation.x = 0;
+      b.pose?.(time);
+      if (b.lakeAngle === undefined) continue;
+      // A common drift keeps neighbouring swans apart even during a slow glide.
+      const a = b.lakeAngle + 0.132 * time + 0.068 * Math.sin(time * 0.92 + b.phase);
+      const x = 4.91 * Math.cos(a), z = 3.41 * Math.sin(a);
+      b.ob.position.set(x, b.base.y + 0.011 * Math.sin(time * 1.35 + b.phase), z - 1.5);
+      if (b.wake) {
+        const age = (time * 0.72 + b.phase) % 1;
+        const trail = b.lakeAngle + 0.132 * (time - age) + 0.068 * Math.sin((time - age) * 0.92 + b.phase);
+        b.wake.position.set(4.91 * Math.cos(trail), 0.048, 3.41 * Math.sin(trail) - 1.5);
+        b.wake.rotation.y = Math.atan2(-4.91 * Math.sin(trail), 3.41 * Math.cos(trail));
+        b.wake.scale.set(0.28 + 0.37 * age, 1, 0.49 + 0.45 * age);
+        b.wake.material.opacity = 0.34 * Math.sin(age * Math.PI);
+      }
+      b.ob.rotation.y = Math.atan2(-4.91 * Math.sin(a), 3.41 * Math.cos(a)) + 1.02;
     }
     // 飞行鸟：椭圆航线 + 侧倾 + 轻微俯仰摆动
     for (const b of this.flying) {
       const flight = (2 * Math.PI) / b.speed;
-      const elapsed = (time + flight * 0.36) % (flight + 3.4);
-      const u = Math.min(elapsed / flight, 1);
-      const easing = u - (Math.sin(2 * Math.PI * u) * 0.84) / (2 * Math.PI);
+      const pause = 2.8 + 1.95 * variation(b.phase, 2);
+      const elapsed = (time + flight * 0.36) % (flight + pause);
+      const easing = flightProgress(elapsed, flight);
       const stop = Number.isFinite(b.rest);
       const ang = stop ? b.rest + easing * 2 * Math.PI : b.phase + time * b.speed * b.dir;
-      const gap = Math.min(u, 1 - u) * flight;
+      const gap = Math.max(0, Math.min(elapsed, flight - elapsed));
       const air = stop ? THREE.MathUtils.smoothstep(gap, 0.02, 1.56) : 1;
       const spread = stop ? THREE.MathUtils.smoothstep(gap, 0, 0.53) : 1;
       b.pivot.rotation.x = 0.69 * air;
@@ -267,14 +299,15 @@ export class RealBirdFlock {
       const dx = -b.rx * Math.sin(ang) * b.dir;
       const dz = b.rz * Math.cos(ang) * b.dir;
       const yaw = Math.atan2(dx, dz);
+      const cruise = THREE.MathUtils.smoothstep(Math.sin(time * 1.9 + b.phase), -0.6, 0.4);
+      const effort = stop ? Math.max(cruise, 1 - THREE.MathUtils.smoothstep(gap, 1.1, 2.1)) : cruise;
       const flap =
-        0.17 +
-        THREE.MathUtils.smoothstep(Math.sin(time * 1.9 + b.phase), -0.6, 0.4) *
+        0.17 + effort *
           Math.sin(time * (b.speed * 10 + 7) + b.phase) *
           0.72;
       for (const { shoulder, elbow, wrist, side } of b.wings) {
         shoulder.visible = spread > 0.06;
-        shoulder.rotation.z = side * (flap * 0.93 * air + 0.38 * (1 - air));
+        shoulder.rotation.z = side * (flap * 0.93 * spread + 0.38 * (1 - spread));
         elbow.rotation.y = -side * (0.1 + 1.22 * (1 - spread) + 0.18 * Math.max(0, -flap));
         wrist.rotation.z = side * (0.12 * Math.sin(time * 10 + b.phase) - 0.2 * flap);
         wrist.rotation.y = -side * (0.12 + 0.22 * Math.max(0, flap));
@@ -294,23 +327,27 @@ export class RealBirdFlock {
     }
   }
 
+  setVisible(visible: boolean) {
+    this.group.visible = visible;
+  }
+
   get count(): number {
     return this.perched.length + this.flying.length;
   }
 
   dispose(): void {
     this.disposed = true;
+    for (const { wake } of this.perched) {
+      wake?.removeFromParent();
+      wake?.geometry.dispose();
+      wake?.material.dispose();
+    }
     this.perched.length = 0;
     this.flying.length = 0;
-    for (const ob of this.group.children) {
-      ob.traverse((n) => {
-        if (n instanceof THREE.InstancedMesh) {
-          n.dispose();
-          n.geometry.dispose();
-          n.material.dispose();
-        }
-      });
-    }
+    this.group.traverse((n) => {
+      if (n instanceof THREE.SkinnedMesh) n.skeleton.dispose();
+    });
+    disposeObject(this.group);
     this.group.removeFromParent();
     this.group.clear();
   }

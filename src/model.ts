@@ -13,6 +13,14 @@ const yawDegrees: Record<string, number> = {
   "giant-panda": 0,
   toucan: 12,
   "whale-shark": 75,
+  // 2026-12 新批次模型原生朝向与旧模型不一致的，统一校正到原来的默认视角
+  "arctic-fox": -58,
+  walrus: -48,
+  "spotted-seal": -55,
+  "south-american-sea-lion": 20,
+  "polar-bear": 90,
+  "pacific-white-sided-dolphin": 180,
+  "indo-pacific-bottlenose-dolphin": 180,
 };
 
 const loader = new GLTFLoader();
@@ -20,6 +28,8 @@ export async function loadAnimal(key: string) {
   const url = models["./models/" + key + "-web.glb"];
   if (!url) return undefined;
   const { scene, animations } = await loader.loadAsync(url);
+  // Show the dorsal surface of the flat ray in the atlas.
+  if (key === "reef-manta-ray") scene.rotation.set(0.72, Math.PI, 0);
   const body = new T.Group();
   const bounds = new T.Box3().setFromObject(scene);
   const dimensions = bounds.getSize(new T.Vector3());

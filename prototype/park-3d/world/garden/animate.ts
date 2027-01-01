@@ -1,5 +1,10 @@
-/* garden 园区外围游乐设施动画：转木马、咖啡杯、迷你车道、漂流艇与过山车列车。 */
+import { teaArch } from "./tea-arch";
+import { upperCarousel } from "./upper-carousel";
+import { rescueCoaster, patrolGates } from "../props/rescue";
+import { glacier } from "../water/glacier";
+/* garden 园区外围游乐设施动画：转木马、咖啡杯、漂流艇与过山车列车。 */
 import * as THREE from "three";
+import { raftLift, engagement, liftSpeed } from "../water/raft-lift";
 import { promenade } from "../promenade";
 
 // The track and car share the Blender centreline. Use arc length for fixed coupler spacing.
@@ -7,6 +12,7 @@ export function animateGardenRides(root: THREE.Group, picks: THREE.Object3D[]) {
   const walk = promenade(root);
   const roundabout = root.getObjectByName("RIDE__roundabout");
   const ponies = root.children.filter((o) => o.name.startsWith("PONY__"));
+  const gallery = roundabout && upperCarousel(roundabout, ponies);
   if (roundabout) {
     roundabout.position.set(52, 0, 24);
     roundabout.add(...ponies);
@@ -17,20 +23,18 @@ export function animateGardenRides(root: THREE.Group, picks: THREE.Object3D[]) {
     picks.push(roundabout);
   }
   const cups = root.children.filter((o) => o.name.startsWith("CUP__"));
-  const minis = root.children.filter((o) => o.name.startsWith("MINI__"));
-  const road = root.getObjectByName("POI__kids_driving_school")?.userData.circuit;
-  const circuit = road
-    ? new THREE.CatmullRomCurve3(
-        (JSON.parse(road) as number[][]).map((v) => new THREE.Vector3().fromArray(v)),
-        true,
-      )
-    : null;
-  picks.push(...cups, ...minis);
+  if(cups.length) teaArch(root);
+  picks.push(...cups);
   const rafts = root.children.filter((o) => o.name.startsWith("RAFT__"));
   const river = root.getObjectByName("ENV__rapids") as THREE.Mesh | undefined;
   const channel = river?.userData.path ? new THREE.CatmullRomCurve3(
     (JSON.parse(river.userData.path) as number[][]).map(v=>new THREE.Vector3().fromArray(v)), true) : null;
   if(channel) channel.arcLengthDivisions=2000;
+  const conveyor = channel && raftLift(root,channel);
+  if (channel) glacier(root, channel);
+  let travel = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const raftProgress = rafts.map((_, i) => i / rafts.length);
   const car = root.getObjectByName("RIDE__car");
   const track = root.getObjectByName("POI__jungle_coaster");
   if (!car || !track?.userData.route) return;
@@ -43,6 +47,8 @@ export function animateGardenRides(root: THREE.Group, picks: THREE.Object3D[]) {
   const length = curve.getLength();
   const cars = [car, ...Array.from({ length: 5 }, () => car.clone())];
   root.add(...cars.slice(1));
+  cars.forEach((c,i) => rescueCoaster(c,i,true));
+  patrolGates(root,curve);
   picks.push(...cars, ...rafts);
   const direction = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
@@ -52,35 +58,34 @@ export function animateGardenRides(root: THREE.Group, picks: THREE.Object3D[]) {
   let distance = length * 0.16;
   return (time: number, dt: number) => {
     walk(time);
+    const spin = reduced.matches ? 0 : time;
     if (roundabout) {
-      roundabout.rotation.y = -time * 0.37;
-      ponies.forEach((pony, i) => (pony.position.y = 0.74 * Math.sin(2 * time + i * Math.PI)));
+      roundabout.rotation.y = -spin * 0.37;
+      ponies.forEach((pony, i) => (pony.position.y = 0.74 * Math.sin(2 * spin + i * Math.PI)));
     }
+    gallery?.();
     cups.forEach((cup, i) => {
-      const a = time * 0.43 + (i * Math.PI) / 3;
+      const a = spin * 0.43 + (i * Math.PI) / 3;
       cup.position.set(78 + 6.05 * Math.cos(a), 0, 16 + 6.05 * Math.sin(a));
       cup.rotation.y = a * 1.45 + i * 1.43;
     });
-    if (circuit)
-      minis.forEach((mini, i) => {
-        const u = (time * 0.067 + i / minis.length) % 1;
-        circuit.getPointAt(u, mini.position);
-        circuit.getTangentAt(u, direction);
-        mini.rotation.y = Math.atan2(direction.x, direction.z);
-      });
     if (channel && river) {
-      const u = (time * 5.6 / channel.getLength()) % 1;
+      travel = (travel + dt * liftSpeed) % 60;
+      conveyor?.(travel);
       const mat = river.material as THREE.ShaderMaterial;
-      if (mat.uniforms?.progress) {
-        mat.uniforms.progress.value = u;
-        mat.uniforms.speed.value = 5.6;
-      }
       rafts.forEach((boat,i)=>{
-        const t=(u+i/rafts.length)%1;
+        channel.getTangentAt(raftProgress[i], direction);
+        const grip = engagement((1-raftProgress[i])*channel.getLength());
+        const speed = THREE.MathUtils.lerp(5.6 + 10 * THREE.MathUtils.smoothstep(-direction.y, .04, .54), liftSpeed, grip);
+        const t = raftProgress[i] = (raftProgress[i] + speed * dt / channel.getLength()) % 1;
+        if (mat.uniforms?.boats) {
+          mat.uniforms.boats.value[i] = t;
+          mat.uniforms.wakeSpeeds.value[i] = reduced.matches ? 0 : speed * (1 - grip);
+        }
         channel.getPointAt(t,boat.position);
         channel.getTangentAt(t,direction);
-        boat.position.y+=.06*Math.sin(time*2+i);
-        boat.rotation.set(.035*Math.sin(time*1.7+i),Math.atan2(-direction.x,-direction.z),.035*Math.cos(time*2+i),"YXZ");
+        boat.position.y+=.76*grip+(1-grip)*.06*Math.sin(time*2+i);
+        boat.rotation.set(Math.asin(direction.y)+(1-grip)*.035*Math.sin(time*1.7+i),Math.atan2(-direction.x,-direction.z),(1-grip)*.035*Math.cos(time*2+i),"YXZ");
       });
     }
     // Potential energy at the crest, with a minimum lift speed on the ascent.

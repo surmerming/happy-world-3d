@@ -1,0 +1,158 @@
+[
+  {
+    "query": "quality=high",
+    "readyMs": 761,
+    "bytes": 8582943,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3352668,
+      "calls": 494
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 3669258,
+      "calls": 342
+    },
+    "lod": null,
+    "uv2": null,
+    "heapMB": 11.14,
+    "errors": []
+  },
+  {
+    "query": "quality=high&trees=asset",
+    "readyMs": 646,
+    "bytes": 8705381,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3279468,
+      "calls": 496
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 3965882,
+      "calls": 352
+    },
+    "lod": [
+      25,
+      210,
+      131
+    ],
+    "uv2": {
+      "flex": [
+        0,
+        1.0000982284545898
+      ],
+      "phase": [
+        0.0020093917846679688,
+        0.9993464350700378
+      ],
+      "vertices": 5374
+    },
+    "heapMB": 11.4,
+    "errors": []
+  },
+  {
+    "query": "quality=medium",
+    "readyMs": 535,
+    "bytes": 8582943,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3229308,
+      "calls": 494
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 3138570,
+      "calls": 342
+    },
+    "lod": null,
+    "uv2": null,
+    "heapMB": 11.13,
+    "errors": []
+  },
+  {
+    "query": "quality=medium&trees=asset",
+    "readyMs": 579,
+    "bytes": 8705381,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3214668,
+      "calls": 496
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 3344446,
+      "calls": 352
+    },
+    "lod": [
+      20,
+      63,
+      283
+    ],
+    "uv2": {
+      "flex": [
+        0,
+        1.0000982284545898
+      ],
+      "phase": [
+        0.0020093917846679688,
+        0.9993464350700378
+      ],
+      "vertices": 5374
+    },
+    "heapMB": 11.4,
+    "errors": []
+  },
+  {
+    "query": "quality=low",
+    "readyMs": 417,
+    "bytes": 8582943,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 1561511,
+      "calls": 250
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 1332197,
+      "calls": 98
+    },
+    "lod": null,
+    "uv2": null,
+    "heapMB": 10.16,
+    "errors": []
+  },
+  {
+    "query": "quality=low&trees=asset",
+    "readyMs": 463,
+    "bytes": 8705381,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 1583471,
+      "calls": 251
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 1363229,
+      "calls": 101
+    },
+    "lod": [
+      0,
+      8,
+      358
+    ],
+    "uv2": {
+      "flex": [
+        0,
+        1.0000982284545898
+      ],
+      "phase": [
+        0.0020093917846679688,
+        0.9993464350700378
+      ],
+      "vertices": 5374
+    },
+    "heapMB": 10.48,
+    "errors": []
+  }
+]

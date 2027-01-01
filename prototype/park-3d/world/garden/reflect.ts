@@ -1,3 +1,4 @@
+import { quality } from "../../core/quality";
 /* garden 园区玻璃展馆环境反射：一次性拍下周围环境并复用 CubeMap。 */
 import * as THREE from "three";
 
@@ -5,7 +6,7 @@ import * as THREE from "three";
 export function reflectGallery(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
   const shell = scene.getObjectByName("ENV__glazing");
   if (!(shell instanceof THREE.Mesh)) return;
-  const target = new THREE.WebGLCubeRenderTarget(128, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const target = new THREE.WebGLCubeRenderTarget(quality === "medium" ? 64 : 128, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const eye = new THREE.CubeCamera(10, 490, target);
   eye.position.set(0, 12, -46);
   const original = scene.background;

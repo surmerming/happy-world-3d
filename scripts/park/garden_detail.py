@@ -19,56 +19,6 @@ def line(p, pts, radius, color):
         beam(p,a,b,radius,color)
 
 
-def gallery():
-    """A curved glass shell with arched ribs and a fan-shaped entrance."""
-    p, glass = Part(), Part()
-
-    def arch(t,a):
-        # Ends sweep inland, with a high point above the west entrance.
-        x=27*t
-        radius=9.8-2.6*t*t
-        return (x, 51+4*t*t-radius*cos(a), 4.2+(10.6-2.4*t*t-1.2*sin(4*t))*sin(a))
-
-    for i in range(49):
-        t=i/24-1
-        pts=[arch(t,j*pi/24) for j in range(25)]
-        row=[glass.bm.verts.new(v) for v in pts]
-        if i:
-            faces=[glass.bm.faces.new((prev[j],row[j],row[j+1],prev[j+1])) for j in range(24)]
-            glass.paint(faces,'#478596',smooth=True)
-        if i%4==0:
-            line(p,pts,.19 if i%8==0 else .11,'#d3e9e6')
-        if i in (0,48):
-            glass.paint([glass.bm.faces.new(row if i==48 else row[::-1])],'#387b86')
-            for j in range(2,12,2):
-                beam(p,pts[j],pts[24-j],.13,ivory)
-        prev=row
-    for j in range(0,25,3):
-        line(p,[arch(i/24-1,j*pi/24) for i in range(49)],.11 if j%24 else .32,'#c2d7d4')
-    for i in range(24):
-        a,b=arch(i/12-1,0),arch((i+1)/12-1,0)
-        yaw=atan2(b[1]-a[1],b[0]-a[0])
-        x,y=(a[0]+b[0])/2,(a[1]+b[1])/2
-        glass.box((x,y,2.35),(2.3,.36,3.9),'#1c4a59',rot=(0,0,yaw))
-        p.box((x,y,.45),(2.5,1.1,.9),'#ceb58f',rot=(0,0,yaw))
-        beam(p,(*a[:2],0),a,.14,ivory)
-    p.box((0,55,2),(54,12,4),'#44656c')
-    for i in range(3):
-        p.box((0,40,.12+i*.21),(19-i,6-i,.23),'#e5d0ab')
-    for x in (-6,-3,0,3,6):
-        beam(p,(x,39,0),(x,39,5),.15,gold)
-    for i in range(25):
-        a=i*pi/24
-        x=8*cos(a)
-        z=4.7+3.2*sin(a)
-        beam(p,(x,37,z),(x,43,z),.2,'#e8dbc1')
-        if i:
-            beam(p,old,(x,37,z),.43,ivory)
-        old=(x,37,z)
-    p.to_object('POI__ocean_wonder')
-    glass.to_object('ENV__glazing',{'poiId':'ocean_wonder'})
-
-
 def carousel():
     p=Part()
     for z,r,c in [(0,14.7,'#a36a42'),(.37,14.1,ivory),(.74,13.6,'#bb7337')]:
@@ -345,7 +295,7 @@ def lagoon():
 
 def walkway_furniture():
     p=Part()
-    for x,y in [(-30,-18),(30,-18),(-37,29),(37,29),(-33,-8),(33,-8),
+    for x,y in [(-30,-18),(30,-18),(-25,43),(37,29),(-33,-8),(33,-8),
                 (-12,-42),(12,-42),(-12,-72),(12,-72)]:
         angle=atan2(y-12,x)+pi/2 if abs(x)>20 else pi/2
         for j in (-1,1):
@@ -356,6 +306,7 @@ def walkway_furniture():
     for j in range(36):
         a=tau*j/36
         x,y=53*cos(a),12+36*sin(a)
+        if -55<x<-37 and y>24: continue
         if abs(x)<21 or (y<0 and x>33) or (-37<x<-32 and y>37): continue
         beam(p,(x,y,.14),(x,y,4.9),.105,'#354038')
         p.disc((x,y,.2),.32,.66,'#354038')

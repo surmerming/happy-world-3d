@@ -14,6 +14,27 @@ const word = (n) => {
 const pad = (b) => Buffer.concat([b, Buffer.alloc((4 - (b.length % 4)) % 4, 32)]);
 try {
   for (const [name, faces] of Object.entries({
+    "giraffe": 14500,
+    "zebra": 14500,
+    "white-rhino": 14500,
+    "asian-elephant": 14500,
+    "hippopotamus": 14500,
+    "african-lion": 14500,
+    "ostrich": 14500,
+    "oryx": 14500,
+    "meerkat": 14500,
+    "giant-panda": 12000,
+    "koala": 12000,
+    "golden-snub-nosed-monkey": 12000,
+    "arctic-fox": 12000,
+    "walrus": 12000,
+    "capybara": 12000,
+    "aldabra-giant-tortoise": 12000,
+    "black-necked-swan": 12000,
+    "emu": 12000,
+    "scalloped-hammerhead": 12000,
+    "horned-sea-star": 12000,
+    "sea-urchin": 12000,
     "black-swan": 12000,
     "great-white-pelican": 12500,
     hornbill: 12000,
@@ -22,9 +43,15 @@ try {
     "sun-conure": 12000,
     "emperor-penguin": 12500,
     "polar-bear": 24000,
+    "beluga-whale": 32000,
+    "indo-pacific-bottlenose-dolphin": 32000,
     "spotted-seal": 16000,
     "whale-shark": 26000,
+    "reef-manta-ray": 16000,
+    "green-sea-turtle": 16000,
+    "south-american-sea-lion": 17000,
   })) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(name)) continue;
     const b = readFileSync("src/models/" + name + "-web.glb"),
       l = b.readUInt32LE(12),
       g = JSON.parse(b.subarray(20, 20 + l));
@@ -32,7 +59,9 @@ try {
     const p = g.meshes[0].primitives[0],
       a = g.accessors;
     const arr = (i, T) => new T(Uint8Array.from(data[a[i].bufferView]).buffer);
-    const [idx] = opt.simplify(arr(p.indices, Uint32Array), arr(p.attributes.POSITION, Float32Array), 3, faces * 3, 0.025);
+    const indices = arr(p.indices, a[p.indices].componentType === 5123 ? Uint16Array : Uint32Array);
+    a[p.indices].componentType = 5125;
+    const [idx] = opt.simplify(Uint32Array.from(indices), arr(p.attributes.POSITION, Float32Array), 3, faces * 3, 0.025);
     const ids = [...new Set(idx)],
       map = new Map(ids.map((id, i) => [id, i]));
     data[a[p.indices].bufferView] = Buffer.from(idx.map((i) => map.get(i)).buffer);
@@ -47,9 +76,10 @@ try {
       v.count = ids.length;
     }
     const file = dir + "/map.jpg";
-    writeFileSync(file, data[4]);
+    const imageView = g.images[0].bufferView;
+    writeFileSync(file, data[imageView]);
     execFileSync("sips", ["-Z", "1024", file]);
-    data[4] = readFileSync(file);
+    data[imageView] = readFileSync(file);
     const mat = g.materials[0],
       props = mat.pbrMetallicRoughness;
     delete mat.normalTexture;
@@ -57,7 +87,7 @@ try {
     props.metallicFactor = 0;
     props.roughnessFactor = 0.75;
     g.images.length = g.textures.length = 1;
-    g.bufferViews.length = data.length = 5;
+    if (!g.skins) g.bufferViews.length = data.length = imageView + 1;
     let offset = 0;
     const bin = Buffer.concat(
       data.map((buf, i) => {

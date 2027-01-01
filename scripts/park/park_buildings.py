@@ -171,7 +171,9 @@ def _tri_prism(part, cx, cy, z_base, width, depth, height, color):
 def build_petting_zoo(cx=108.0, cy=20.0, garden=False):
     part = Part()
     # 牧场草地（浅色圆角围场）
-    part.box((cx + 2, cy - (7 if garden else 12), 0.09), (62.0, 20.0 if garden else 30.0, 0.18), "#a6e08a", bevel=0.09, seg=2)
+    # In the garden layout the eastern paddock is shared with the savanna.
+    width = 38 if garden else 62
+    part.box((cx - 29 + width/2, cy - (7 if garden else 12), 0.09), (width, 20.0 if garden else 30.0, 0.18), "#a6e08a", bevel=0.09, seg=2)
     # 谷仓主体（南山墙正对牧场入口）
     bx, by = cx - 6.0, cy + 8.0
     part.box((bx, by, 5.4), (23.0, 16.0, 10.4), "#e8604c", bevel=0.8, seg=3)
@@ -201,16 +203,17 @@ def build_petting_zoo(cx=108.0, cy=20.0, garden=False):
     part.sphere((sx, sy, 12.6), 3.2, "#ff8a7a", scale=(1, 1, 0.78), seg=16, rings=9)
     part.sphere((sx, sy, 15.6), 0.55, "#ffd166", seg=10, rings=7)
     # 围栏（南侧牧场）
-    fx0, fx1 = cx - 29.0, cx + 29.0
+    fx0, fx1 = cx - 29.0, cx + (8.5 if garden else 29.0)
     fy0, fy1 = cy - (16 if garden else 25), cy - 1.0
     posts = []
-    for i in range(13):
-        posts.append((fx0 + (fx1 - fx0) * i / 12, fy0))
+    spans = 8 if garden else 12
+    for i in range(spans + 1):
+        posts.append((fx0 + (fx1 - fx0) * i / spans, fy0))
     for i in range(1, 6):
         posts.append((fx0, fy0 + (fy1 - fy0) * i / 5))
         posts.append((fx1, fy0 + (fy1 - fy0) * i / 5))
     for px, py in posts:
-        if abs(px - (cx + 4.0)) < 2.4 and abs(py - fy0) < 0.1:
+        if abs(px - (cx + 4.0)) < (3 if garden else 2.4) and abs(py - fy0) < 0.1:
             continue  # 入口缺口
         part.cyl((px, py, 0.0), (px, py, 1.45), 0.16, 0.14, "#b98d63", seg=6)
         part.sphere((px, py, 1.5), 0.2, "#f4e2b8", seg=8, rings=6)
@@ -233,16 +236,17 @@ def build_petting_zoo(cx=108.0, cy=20.0, garden=False):
     part.box((cx + 4.0, fy0 - 1.56, 3.4), (5.6, 0.22, 0.75), "#c0563f", bevel=0.12, seg=1)
     # 动物：绵羊 / 羊驼
     for x, y, yaw, sc in [(cx - 22, cy - 15, 0.4, 1.0), (cx - 12, cy - 19, 2.4, 0.92), (cx - 17, cy - 10, 1.3, 0.85),
-                          (cx + 15, cy - 13, 0.2, 1.05), (cx - 2, cy - 20, 3.0, 0.9)]:
+                          (cx + (0 if garden else 15), cy - (6 if garden else 13), 0.2, 1.05), (cx - 2, cy - 20, 3.0, 0.9)]:
         _sheep(part, x, max(y,cy-12) if garden else y, yaw, scale=sc)
     _alpaca(part, cx + 6, cy - 10, 1.9)
-    _alpaca(part, cx + 20, cy - (9 if garden else 20), 2.8, color="#f6e2c4")
+    _alpaca(part, cx + (-8 if garden else 20), cy - (5 if garden else 20), 2.8, color="#f6e2c4")
     # 草垛
-    for hx, hy, yaw in [(cx + 24, cy + 8, 0.3), (cx + 26, cy + 10.5, 1.1)]:
+    hay = [(cx - 25, cy - 5, .3), (cx - 21, cy - 5, 1.1)] if garden else [(cx + 24, cy + 8, .3), (cx + 26, cy + 10.5, 1.1)]
+    for hx, hy, yaw in hay:
         part.cyl((hx, hy, 0.25), (hx + 1.8 * math.cos(yaw), hy + 1.8 * math.sin(yaw), 0.25), 1.2, 1.2, "#e9c46a", seg=14)
         part.torus((hx + 0.9 * math.cos(yaw), hy + 0.9 * math.sin(yaw), 0.25), 1.22, 0.1, "#d4a94f",
                    normal=(math.cos(yaw), math.sin(yaw), 0), major=16, minor=5)
     # 门前灌木
-    for gx, gy, gs in [(bx - 15.5, by - 8.2, 1.3), (bx + 15.5, by - 8.2, 1.3), (bx - 21, by - 8.0, 1.0)]:
+    for gx, gy, gs in [(bx - 15.5, by - 8.2, 1.3), (bx + (13 if garden else 15.5), by - 8.2, 1.3), (bx - 21, by - 8.0, 1.0)]:
         part.sphere((gx, gy, gs * 0.75), gs, "#7fd07c", scale=(1.1, 0.9, 0.9), seg=12, rings=8)
     return part.to_object("POI__petting_zoo")

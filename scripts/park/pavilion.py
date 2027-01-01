@@ -25,7 +25,7 @@ def theater(name):
     colors={"dolphin_theater":("#128ca3","#44cabc"),"sea_lion_theater":("#ca533e","#f49747"),
             "beluga_theater":("#567fc7","#98d1ef"),"center_lake":("#ad4677","#f28188")}[name]
     lake=name=="center_lake"
-    depth=19 if lake else 14.5
+    depth=26 if lake else 14.5
     rise=11 if lake or sea else 15 if name=="beluga_theater" else 12
     w=21 if lake else 17
     def roof(s,t):
@@ -252,6 +252,13 @@ def gate(p):
             p.box((x+(i-1)*.78,.795,3.27),(.61,.17,1.85),ivory,bevel=.08)
             p.box((x+(i-1)*.78,.69,3.27),(.45,.084,1.65),ink,bevel=.041)
             p.box((x+(i-1)*.78,.63,3.61),(.48,.06,.069),gold)
+    for j in range(29):
+        a=pi*j/28
+        p.sphere((8.3*cos(a),2.27,8+8.3*sin(a)),.164,"#fff0ca",glow=True,seg=9,rings=6)
+
+
+def gate_booths(p):
+    for side in (-1,1):
         # Curved ticket booth glazing and a scalloped striped awning.
         bx=side*7.8
         for i in range(16):
@@ -265,9 +272,6 @@ def gate(p):
             rib(p,lambda t:awning(t,0),gold,.037,5)
         for i in range(3):
             p.torus((bx,-12,.25+i*.38),1.51,.044,"#c35b3a",major=40)
-    for j in range(29):
-        a=pi*j/28
-        p.sphere((8.3*cos(a),2.27,8+8.3*sin(a)),.164,"#fff0ca",glow=True,seg=9,rings=6)
 
 
 def winter_arcade(p):

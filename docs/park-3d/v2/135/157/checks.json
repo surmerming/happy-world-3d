@@ -1,0 +1,122 @@
+[
+  {
+    "quality": "high",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 6306497
+  },
+  {
+    "quality": "high",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 7068997
+  },
+  {
+    "quality": "high",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 7124143
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 6992147
+  },
+  {
+    "quality": "medium",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 5411891
+  },
+  {
+    "quality": "medium",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 6055175
+  },
+  {
+    "quality": "medium",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 6082791
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 5833727
+  },
+  {
+    "quality": "low",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 1096841
+  },
+  {
+    "quality": "low",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 1287071
+  },
+  {
+    "quality": "low",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 1131416
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 1003812
+  }
+]

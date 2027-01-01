@@ -1,0 +1,116 @@
+[
+  {
+    "width": 960,
+    "result": [
+      {
+        "place": "start",
+        "position": [
+          -139,
+          0.19,
+          -6.4
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__bayGelato": 6,
+          "ENV__promenade": 3
+        },
+        "clipped": 0
+      },
+      {
+        "place": "counter",
+        "position": [
+          -139,
+          0.19,
+          -10.400000000000004
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__promenade": 25,
+          "ENV__bayGelato": 6
+        },
+        "clipped": 0
+      },
+      {
+        "place": "corner",
+        "position": [
+          -147.0000000000001,
+          0.19,
+          -8.399999999999824
+        ],
+        "views": 72,
+        "hits": {},
+        "clipped": 0
+      },
+      {
+        "place": "lane",
+        "position": [
+          -147.0000000000001,
+          0.19,
+          -14.79999999999983
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__bayGelato": 13
+        },
+        "clipped": 0
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "result": [
+      {
+        "place": "start",
+        "position": [
+          -139,
+          0.19,
+          -6.4
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__bayGelato": 6,
+          "ENV__promenade": 3
+        },
+        "clipped": 0
+      },
+      {
+        "place": "counter",
+        "position": [
+          -139,
+          0.19,
+          -10.400000000000004
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__promenade": 25,
+          "ENV__bayGelato": 6
+        },
+        "clipped": 0
+      },
+      {
+        "place": "corner",
+        "position": [
+          -147.0000000000001,
+          0.19,
+          -8.399999999999824
+        ],
+        "views": 72,
+        "hits": {},
+        "clipped": 0
+      },
+      {
+        "place": "lane",
+        "position": [
+          -147.0000000000001,
+          0.19,
+          -14.79999999999983
+        ],
+        "views": 72,
+        "hits": {
+          "ENV__bayGelato": 13
+        },
+        "clipped": 0
+      }
+    ]
+  }
+]

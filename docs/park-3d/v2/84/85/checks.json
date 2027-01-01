@@ -1,0 +1,290 @@
+[
+  {
+    "quality": "high",
+    "view": "coast",
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "beach",
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "pool",
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "mouth",
+    "eye": [
+      -229,
+      22,
+      53.000000000000014
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "sea",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "night",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "still",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "high",
+    "view": "later",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "coast",
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "beach",
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "pool",
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "mouth",
+    "eye": [
+      -229,
+      22,
+      53.000000000000014
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "sea",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "night",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "still",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "medium",
+    "view": "later",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 955
+  },
+  {
+    "quality": "low",
+    "view": "coast",
+    "eye": [
+      -248,
+      122,
+      17.99999999999998
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "beach",
+    "eye": [
+      -232,
+      13,
+      -27
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "pool",
+    "eye": [
+      -208.8797515503988,
+      17.173002067198386,
+      -23.266873708001008
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "mouth",
+    "eye": [
+      -229,
+      22,
+      53.000000000000014
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "sea",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "night",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 8,
+    "night": 1,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "still",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 480
+  },
+  {
+    "quality": "low",
+    "view": "later",
+    "eye": [
+      -249.99999999999994,
+      39,
+      -21.000000000000007
+    ],
+    "time": 0,
+    "night": 0,
+    "segments": 480
+  }
+]

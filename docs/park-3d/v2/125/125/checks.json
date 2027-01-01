@@ -1,0 +1,23 @@
+[
+  {
+    "quality": "high",
+    "ice": true,
+    "hits": [],
+    "clearance": 4.623204339202361,
+    "meshes": 1
+  },
+  {
+    "quality": "medium",
+    "ice": true,
+    "hits": [],
+    "clearance": 4.623204339202361,
+    "meshes": 1
+  },
+  {
+    "quality": "low",
+    "ice": true,
+    "hits": [],
+    "clearance": 4.623204339202361,
+    "meshes": 1
+  }
+]

@@ -1,7 +1,10 @@
+import { tr } from "../../locale";
+import { raftLift, engagement, liftSpeed } from "../../world/water/raft-lift";
 import { rapidsSurface, cascades } from "../../world/water/rapids";
 /* 乘骑类内部控制器：旋转木马 / 极地转转杯（坐骑第一视角 + 转盘起伏 + 茶杯自转）、
    过山车 / 雨林漂流 / 迷你驾校（座位 / 车头 / 跟随 / 全景四种视角）、高空蹦极塔（升降 + 自由下落）。
    轨道类乘骑另有压弯侧倾、失重抖动、风线速度特效、园外远景与实时合成音效。 */
+import { rescueCoaster } from "../../world/props/rescue";
 import * as THREE from "three";
 import { easeInOut, findByPrefix, getNode, LookDrag, SplashSystem, type InteriorContext, type InteriorController } from "../common";
 import { OutdoorScenery } from "../common/sky";
@@ -11,16 +14,17 @@ import { buildRideDom } from "./dom";
 import { RideFx } from "./fx";
 import { RidePath } from "./path";
 import { loadTrackCurve, placeCars } from "./track";
+import { Passengers } from "./passengers";
 import { TowerRig } from "./tower";
 
 type Phase = "idle" | "boarding" | "riding" | "leaving";
 type ViewMode = "seat" | "front" | "chase" | "orbit";
 
 const VIEW_LABEL: Record<ViewMode, string> = {
-  seat: "座位视角",
-  front: "车头视角",
-  chase: "跟随视角",
-  orbit: "全景视角",
+  seat: tr("座位视角", "Seat view"),
+  front: tr("车头视角", "Front view"),
+  chase: tr("跟随视角", "Chase view"),
+  orbit: tr("全景视角", "Overview"),
 };
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -57,6 +61,8 @@ export class RideController implements InteriorController {
     toQuat: THREE.Quaternion;
     done: () => void;
   } | null = null;
+
+  private readonly passengers = new Passengers();
 
   // 旋转木马 / 极地转转杯
   private rotor: THREE.Object3D | null = null;
@@ -97,6 +103,9 @@ export class RideController implements InteriorController {
 
   // 雨林漂流
   private water: ReturnType<typeof rapidsSurface> | null = null;
+  private conveyor?: ReturnType<typeof raftLift>;
+  private travel = 0;
+  private readonly reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   private riverTime = { value: 0 };
   private splash: SplashSystem | null = null;
   private splashAcc = 0;
@@ -148,8 +157,8 @@ export class RideController implements InteriorController {
     }
     this.overviewLook.set(...(cfg.target ?? [0, 3, 0]));
     if(cfg.type==="raft" && ctx.root.classList.contains("garden-venue")){
-      this.overviewPos.set(23,47,51);
-      this.overviewLook.set(-3,2,0);
+      this.overviewPos.set(-28,54,14);
+      this.overviewLook.set(18,8,-42);
     }
     const m = new THREE.Matrix4().lookAt(this.overviewPos, this.overviewLook, UP);
     this.overviewQuat.setFromRotationMatrix(m);
@@ -161,6 +170,8 @@ export class RideController implements InteriorController {
     else if (cfg.type === "drive") this.mountDrive();
     else if (cfg.type === "raft") this.mountRaft();
     else this.mountCoaster();
+
+    this.seatPassengers();
 
     // 远景需要更大的可见距离与更通透的雾
     camera.near = 0.2;
@@ -187,7 +198,7 @@ export class RideController implements InteriorController {
     const raft = cfg.type === "raft";
     const drive = cfg.type === "drive";
     const tower = cfg.type === "tower";
-    const title = ctx.cfg.title ?? (coaster ? "丛林飞龙" : raft ? "雨林峡谷漂流" : tower ? "高空蹦极塔" : drive ? "儿童迷你驾校" : "旋转木马");
+    const title = ctx.cfg.title ?? (coaster ? tr("汪汪飞援", "Pup Rescue Coaster") : raft ? tr("雨林峡谷漂流", "River Rafting") : tower ? tr("高空蹦极塔", "Drop Tower") : drive ? tr("儿童迷你驾校", "Driving School") : tr("旋转木马", "Carousel"));
     const kicker =
       cfg.kicker ??
       (coaster
@@ -202,28 +213,29 @@ export class RideController implements InteriorController {
     const sub =
       ctx.cfg.intro ??
       (coaster
-        ? "坐进飞龙列车，沿着丛林轨道盘旋俯冲，第一视角感受风从耳边掠过。"
+        ? tr("坐进汪汪救援列车，沿着丛林轨道盘旋俯冲，第一视角感受风从耳边掠过。", "Ride through twisting turns and steep dives in the jungle.")
         : raft
-          ? "坐上黄色圆艇，穿过木桥，在棕榈树和岩壁之间顺流而下。"
+          ? tr("坐上黄色圆艇，穿过木桥，在棕榈树和岩壁之间顺流而下。", "Float under wooden bridges past palms and cliffs.")
           : tower
-            ? "坐进高空座舱慢慢升到塔顶，在最高点突然释放自由下落，再回弹缓冲稳稳落地。"
+            ? tr("坐进高空座舱慢慢升到塔顶，在最高点突然释放自由下落，再回弹缓冲稳稳落地。", "Rise to the top, then drop and bounce to a gentle stop.")
             : drive
-              ? "坐进迷你电动小车，沿着环形小路穿过金色拱门，第一视角当一回小司机。"
-              : "挑一匹彩绘木马坐稳，跟着音乐转盘一起上下起伏，环顾彩灯与顶棚。");
+              ? tr("坐进迷你电动小车，沿着环形小路穿过金色拱门，第一视角当一回小司机。", "Drive under golden arches.")
+              : tr("挑一匹彩绘木马坐稳，跟着音乐转盘一起上下起伏，环顾彩灯与顶棚。", "Pick a painted horse and watch the lights as you rise and fall."));
     const dom = buildRideDom(ctx.content, {
       title,
       kicker,
       sub,
-      startLabel: cfg.startLabel ?? (coaster ? "开始乘坐" : raft ? "上船出发" : tower ? "登上座舱" : drive ? "上车出发" : "坐上去玩"),
+      startLabel: cfg.startLabel ?? (coaster ? tr("开始乘坐", "Start ride") : raft ? tr("上船出发", "Board raft") : tower ? tr("登上座舱", "Board") : drive ? tr("上车出发", "Drive") : tr("坐上去玩", "Ride")),
       hint:
         cfg.hint ??
         (coaster || raft || drive
-          ? "拖动画面环顾四周 · V 切换视角 · M 开关音效 · ESC 离开"
-          : "拖动画面环顾 · V 切换视角 · M 开关音效 · ESC 离开"),
+          ? tr("拖动画面环顾四周 · V 切换视角 · M 开关音效 · ESC 离开", "Drag to look · V view · M sound · Esc exit")
+          : tr("拖动画面环顾 · V 切换视角 · M 开关音效 · ESC 离开", "Drag to look · V view · M sound · Esc exit")),
       soundOn: !audio.isMuted,
     });
     this.elIntro = dom.elIntro;
     this.elBar = dom.elBar;
+    if (raft) this.elBar?.classList.add("raft-bar");
     this.elStatus = dom.elStatus;
     this.elViewBtn = dom.elViewBtn;
     this.elHint = dom.elHint;
@@ -238,11 +250,49 @@ export class RideController implements InteriorController {
     this.fx.mount(ctx.content);
   }
 
+  private seatPassengers(): void {
+    const riders = this.passengers;
+    const { type } = this.cfg;
+    const pi = Math.PI;
+    if (type === "spin") {
+      for (const { ob } of this.ponies) {
+        // 立杆原本穿过鞍心。把木马向后移到双手能握住杆的位置，保持原机位。
+        ob.translateZ(.46);
+        if (this.seat?.parent === ob) this.seat.position.z -= .46;
+        riders.add(ob, "saddle", [0, 1.78, .015], pi, 1.12, this.seat?.parent === ob);
+      }
+      for (const cup of this.cups) {
+        // 从杯心移到左座，转头看同伴时不会穿过对方的脸。
+        if (this.seat?.parent === cup) this.seat.position.x = -.46;
+        for (const side of [-1, 1]) {
+          riders.add(cup, "cup", [side * .46, .57, 0], -side * 1.12, 1.08, side === -1 && this.seat?.parent === cup);
+        }
+      }
+    } else if (type === "coaster") {
+      this.cars.forEach((car, i) => {
+        riders.add(car, i % 2 ? "coasterCheer" : "coaster", [0, .958, -.43], pi, .94, this.seat?.parent === car);
+        riders.add(car, i % 2 ? "coaster" : "coasterCheer", [0, .958, .53], pi, .91);
+      });
+    } else if (type === "tower") {
+      const carriage = getNode(this.ctx.glb, this.cfg.carriage ?? "RIDE__tower_carriage");
+      if (!carriage) return;
+      for (let i = 0; i < 8; i++) {
+        const a = i * pi / 4;
+        riders.add(carriage, i % 3 ? "lap" : "cheer", [2.65 * Math.sin(a), 1.14, 2.65 * Math.cos(a)], a, 1, i === 0);
+      }
+    } else if (type === "raft" && this.cars[0]) {
+      // 后面的艇已自带乘客。首艇前方留出观景空间。
+      for (const a of [-pi / 2, 0, pi / 2]) {
+        riders.add(this.cars[0], "raft", [1.61 * Math.sin(a), .62, 1.61 * Math.cos(a)], a + pi, 1.15);
+      }
+    }
+  }
+
   private mountSpin(): void {
     const glb = this.ctx.glb;
     this.rotor = getNode(glb, this.cfg.rotor ?? "RIDE__carousel_rotor");
     const prefix = this.cfg.ponyPrefix ?? "PONY__";
-    this.ponies = findByPrefix(glb, prefix).map((ob) => ({ ob, baseY: ob.position.y }));
+    this.ponies = findByPrefix(glb, prefix).filter((ob) => /^\d+$/.test(ob.name.slice(prefix.length))).map((ob) => ({ ob, baseY: ob.position.y }));
     this.cups = this.cfg.cupPrefix ? findByPrefix(glb, this.cfg.cupPrefix) : [];
     this.spin = 0.16;
     this.cupSpin = 0.2;
@@ -276,11 +326,16 @@ export class RideController implements InteriorController {
 
   private mountCoaster(): void {
     this.mountTrack(this.cfg.track ?? "TRACK__coaster", this.cfg.carPrefix ?? "CAR__coaster_");
+    this.cars.forEach((car,i) => rescueCoaster(car,i,false));
   }
 
   private mountRaft(): void {
     this.mountTrack(this.cfg.track ?? "TRACK__raft", this.cfg.carPrefix ?? "CAR__raft_", 0.05);
     const mesh = getNode(this.ctx.glb, "WATER__river") as THREE.Mesh;
+    if (this.curve) this.conveyor = raftLift(this.ctx.glb, this.curve);
+    const creek = this.ctx.scene.getObjectByName("ENV__meltwater");
+    if (creek instanceof THREE.Mesh && creek.material instanceof THREE.ShaderMaterial)
+      creek.material.uniforms.time = this.riverTime;
     this.water = rapidsSurface(mesh,this.riverTime,true);
     const falls = getNode(this.ctx.glb,"ENV__river_cascades") as THREE.Mesh;
     falls.material=cascades(this.riverTime);
@@ -304,7 +359,7 @@ export class RideController implements InteriorController {
       if (this.elIntro) this.elIntro.hidden = true;
     }, 380);
     if (this.elBar) this.elBar.hidden = false;
-    if (this.elStatus) this.elStatus.textContent = "正在入座…";
+    if (this.elStatus) this.elStatus.textContent = tr("正在入座…", "Taking your seat…");
     if (this.elHint) {
       this.elHint.classList.add("show");
       window.setTimeout(() => this.elHint?.classList.remove("show"), 4600);
@@ -326,8 +381,8 @@ export class RideController implements InteriorController {
       this.tower?.reset();
       this.towerPhase = "idle";
       if (this.cfg.type === "spin") {
-        if (this.elStatus) this.elStatus.textContent = this.cfg.statusLabel ?? "旋转木马 · 正在旋转";
-        audio.startMusic();
+        if (this.elStatus) this.elStatus.textContent = this.cfg.statusLabel ?? tr("旋转木马 · 正在旋转", "Carousel · Spinning");
+        audio.startMusic(this.cfg.ponyPrefix ? "carousel" : "teacups");
       } else {
         audio.startAmbience("park");
       }
@@ -384,7 +439,7 @@ export class RideController implements InteriorController {
   private syncSoundBtn(): void {
     if (!this.elSoundBtn) return;
     const muted = audio.isMuted;
-    this.elSoundBtn.textContent = muted ? "音效 关" : "音效 开";
+    this.elSoundBtn.textContent = muted ? tr("音效 关", "Sound off") : tr("音效 开", "Sound on");
     this.elSoundBtn.setAttribute("aria-pressed", muted ? "true" : "false");
   }
 
@@ -437,7 +492,10 @@ export class RideController implements InteriorController {
     let target = 0;
     if (this.phase === "riding") {
       if (raft) {
-        target = Math.max(4.1, Math.min(this.cfg.speed ?? 7.3, Math.sqrt(3.85 / Math.max(.001,path.kappaAt(this.carU)))));
+        const cruise = Math.min(this.cfg.speed ?? 7.3, Math.sqrt(3.85 / Math.max(.001, path.kappaAt(this.carU))));
+        const drop = THREE.MathUtils.smoothstep(-_tan.y, .09, .48);
+        const grip = engagement((1-this.carU)*path.length);
+        target = THREE.MathUtils.lerp(THREE.MathUtils.lerp(Math.max(liftSpeed, cruise), 16, drop), liftSpeed, grip);
       } else if (drive) {
         target = this.cfg.speed ?? 4.2;
       } else {
@@ -451,7 +509,7 @@ export class RideController implements InteriorController {
     }
     // 目标速度先做一阶平滑，再限加减速逼近：不让势能公式的逐帧波动变成车身一顿一顿
     this.speedTarget += (target - this.speedTarget) * (1 - Math.exp(-dt / 0.22));
-    const accel = this.speedTarget > this.carSpeed ? (raft || drive ? 2.4 : 4.2) : raft || drive ? 2.8 : 5.5;
+    const accel = raft && this.carSpeed > 7.3 ? 5.4 : this.speedTarget > this.carSpeed ? (raft || drive ? 2.4 : 4.2) : raft || drive ? 2.8 : 5.5;
     const diff = this.speedTarget - this.carSpeed;
     this.carSpeed += Math.sign(diff) * Math.min(Math.abs(diff), accel * dt);
     this.carSpeed = Math.max(0, this.carSpeed);
@@ -467,19 +525,25 @@ export class RideController implements InteriorController {
     }
     this.placeCars(this.carU);
     if (raft) {
+      const engaged = engagement((1-this.carU)*path.length);
+      this.travel = (this.travel + dt * THREE.MathUtils.lerp(liftSpeed, this.carSpeed, engaged)) % 60;
+      this.conveyor?.(this.travel);
       if(this.water){
         this.water.mat.uniforms.progress.value=this.carU;
         this.water.mat.uniforms.speed.value=this.carSpeed;
       }
+      const sway = this.reducedMotion.matches ? 0 : 1;
       // 皮筏随水波轻轻摇晃
       this.cars.forEach((car, i) => {
-        car.position.y += .055 * Math.sin(time * 2.1 + i);
-        car.rotateZ(Math.sin(time * 2.3 + i * 1.4) * 0.022);
-        car.rotateX(Math.sin(time * 1.7 + i) * 0.014);
+        const remaining = ((1-this.carU+i/this.cars.length)%1)*path.length;
+        const grip = engagement(remaining);
+        car.position.y += .76*grip + sway*(1-grip)*.055 * Math.sin(time * 2.1 + i);
+        car.rotateZ(sway*(1-grip)*Math.sin(time * 2.3 + i * 1.4) * 0.022);
+        car.rotateX(sway*(1-grip)*Math.sin(time * 1.7 + i) * 0.014);
       });
-      if (this.phase === "riding" && this.cars[0]) {
+      if (sway && this.phase === "riding" && this.cars[0]) {
         this.splashAcc += dt;
-        const spray = THREE.MathUtils.smoothstep(this.carSpeed, 2, 7);
+        const spray = (1-engaged)*THREE.MathUtils.smoothstep(this.carSpeed, 2, 7);
         if (this.splashAcc > 0.12 && spray > .1) {
           this.splashAcc = 0;
           const car = this.cars[0];
@@ -487,7 +551,8 @@ export class RideController implements InteriorController {
           const sideVec = new THREE.Vector3(-fwd.z, 0, fwd.x);
           for (const side of [-1, 1]) {
             const p = car.position.clone().addScaledVector(fwd, 2.45).addScaledVector(sideVec, side * 2.16);
-            this.splash?.spawn(p.x, p.y + .14, p.z, 4, .6 + .55 * spray);
+            const impact = THREE.MathUtils.smoothstep(this.carSpeed, 9, 14) * (1 - THREE.MathUtils.smoothstep(y, 0, 2));
+            this.splash?.spawn(p.x, p.y + .14, p.z, 4 + Math.round(36 * impact), .6 + .55 * spray + 1.6 * impact);
           }
 
         }
@@ -513,7 +578,7 @@ export class RideController implements InteriorController {
     }
     if (tangent.y < -0.45 && this.prevTangentY > -0.2) {
       audio.whoosh(raft ? 0.8 : 1.2);
-      this.fx?.flash(raft ? 0.4 : 0.25, raft ? "rgba(214,248,255,0.85)" : "rgba(255,255,255,0.7)");
+      if (!raft || !this.reducedMotion.matches) this.fx?.flash(raft ? 0.4 : 0.25, raft ? "rgba(214,248,255,0.85)" : "rgba(255,255,255,0.7)");
     }
     this.prevTangentY = tangent.y;
   }
@@ -601,7 +666,9 @@ export class RideController implements InteriorController {
     const { camera } = this.ctx;
     this.dtLast = Math.min(dt, 0.05);
     const spin = this.cfg.type === "spin";
-    this.riverTime.value = time;
+    this.passengers.update(time, this.phase === "idle" ||
+      (this.phase === "riding" && (this.viewMode === "orbit" || this.viewMode === "chase")));
+    this.riverTime.value = this.reducedMotion.matches ? 0 : time;
     this.splash?.update(dt);
     this.sky?.update(dt, time);
     audio.update(dt);
@@ -625,6 +692,7 @@ export class RideController implements InteriorController {
     }
     if (this.tower && this.phase === "riding") fxTarget = Math.max(fxTarget, this.tower.shake * 0.7);
     this.fxIntensity += (fxTarget - this.fxIntensity) * Math.min(1, dt * 4);
+    if (this.cfg.type === "raft" && this.reducedMotion.matches) this.fxIntensity = 0;
     this.fx?.update(dt, this.fxIntensity);
 
     if (this.tween) {
@@ -697,7 +765,9 @@ export class RideController implements InteriorController {
     const { roll, pitch } = this.curvature();
     this.rollSmooth += (roll - this.rollSmooth) * (1 - Math.exp(-dt * 4.5));
     this.pitchSmooth += (pitch - this.pitchSmooth) * (1 - Math.exp(-dt * 6));
-    const jitter = this.headShake(time, speed01);
+    const calm = raft && this.reducedMotion.matches;
+    if (calm) this.fxSpeed01 = this.rollSmooth = this.pitchSmooth = 0;
+    const jitter = calm ? _shake.set(0, 0, 0) : this.headShake(time, speed01);
 
     if (this.viewMode === "orbit") {
       this.applyOrbitView(dt, car, time, raft ? 76 : 62, raft ? 78 : 34);
@@ -755,8 +825,18 @@ export class RideController implements InteriorController {
     const quat = this.seat!.getWorldQuaternion(new THREE.Quaternion());
     camera.position.copy(pos).add(jitter);
     camera.quaternion.copy(quat);
+    // Lead bends from the seat, blending back to the hull on the drop and lift.
+    const metres = this.carU * this.length;
+    const lead = raft ? THREE.MathUtils.smoothstep(metres, 58, 72)
+      * THREE.MathUtils.smoothstep(this.length - metres, 74, 90) : 0;
+    if (lead > 0) {
+      this.path!.sample(this.carU + 12 / this.length, _ahead);
+      _ahead.y = pos.y;
+      camera.lookAt(_ahead);
+      camera.quaternion.slerp(quat, 1 - .72 * lead);
+    }
     camera.rotateY(this.look.yaw);
-    camera.rotateX(this.look.pitch - (raft ? .18 : .1));
+    camera.rotateX(this.look.pitch - (raft ? .18 - .105 * lead : .1));
     this.setFov((portrait ? 84 : raft || drive ? 68 : 70) + this.fxSpeed01 * 9);
     this.updateHud();
   }
@@ -776,15 +856,15 @@ export class RideController implements InteriorController {
     const sep = '<span class="sep">·</span>';
     const b = (v: string) => `<b>${v}</b>`;
     if (this.cfg.type === "tower" && this.tower) {
-      this.elStatus.innerHTML = `高空蹦极塔${sep}${b(this.tower.height.toFixed(1))} m${sep}${this.tower.phaseLabel}${sep}${VIEW_LABEL[this.viewMode]}`;
+      this.elStatus.innerHTML = `${tr("高空蹦极塔", "Drop Tower")}${sep}${b(this.tower.height.toFixed(1))} m${sep}${this.tower.phaseLabel}${sep}${VIEW_LABEL[this.viewMode]}`;
     } else if (this.cfg.type === "coaster") {
-      this.elStatus.innerHTML = `丛林飞龙${sep}${b(String(kmh))} km/h${sep}第 ${b(String(Math.max(1, this.lap + 1)))} 圈${sep}${VIEW_LABEL[this.viewMode]}`;
+      this.elStatus.innerHTML = `${tr("汪汪飞援", "Pup Rescue Coaster")}${sep}${b(String(kmh))} km/h${sep}${tr("第 ", "Lap ")}${b(String(Math.max(1, this.lap + 1)))} ${tr("圈", "")}${sep}${VIEW_LABEL[this.viewMode]}`;
     } else if (this.cfg.type === "raft") {
-      this.elStatus.innerHTML = `雨林漂流${sep}${b(String(kmh))} km/h${sep}第 ${b(String(Math.max(1, this.lap + 1)))} 趟${sep}${VIEW_LABEL[this.viewMode]}`;
+      this.elStatus.innerHTML = `${tr("雨林漂流", "Rafting")}${sep}${b(String(kmh))} km/h${sep}${tr("第 ", "Lap ")}${b(String(Math.max(1, this.lap + 1)))} ${tr("趟", "")}${sep}${VIEW_LABEL[this.viewMode]}`;
     } else if (this.cfg.type === "drive") {
-      this.elStatus.innerHTML = `迷你驾校${sep}${b(String(kmh))} km/h${sep}第 ${b(String(Math.max(1, this.lap + 1)))} 圈${sep}${VIEW_LABEL[this.viewMode]}`;
+      this.elStatus.innerHTML = `${tr("迷你驾校", "Driving School")}${sep}${b(String(kmh))} km/h${sep}${tr("第 ", "Lap ")}${b(String(Math.max(1, this.lap + 1)))} ${tr("圈", "")}${sep}${VIEW_LABEL[this.viewMode]}`;
     } else {
-      this.elStatus.textContent = this.cfg.statusLabel ?? "旋转木马 · 正在旋转";
+      this.elStatus.textContent = this.cfg.statusLabel ?? tr("旋转木马 · 正在旋转", "Carousel · Spinning");
     }
   }
 

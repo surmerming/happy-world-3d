@@ -65,7 +65,7 @@ export function iceLandscape(glb: T.Group) {
 // The exported park has a continuous ground disc just below the water.
 // Cut only the shallow floor inside each pool, retaining the raised islands.
 export function deepenPools(glb: T.Group) {
-  for (const name of ["ground", "penguin_pool", "beluga_pool"]) {
+  for (const name of ["ground", "penguin_pool", "seal_pool"]) {
     glb.getObjectByName("ENV__polar_" + name)?.traverse((mesh) => {
       if (!(mesh instanceof T.Mesh)) return;
       const cut = (source: T.Material) => {

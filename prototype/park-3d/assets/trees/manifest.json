@@ -1,0 +1,215 @@
+{
+  "atlas": "leaf_atlas.webp",
+  "species": {
+    "oak": {
+      "variants": 3,
+      "lods": [
+        0,
+        1,
+        2
+      ],
+      "farVariant": 0,
+      "files": {
+        "v0_lod0": {
+          "tris": 8030,
+          "cards": 291,
+          "bytes": 92648
+        },
+        "v0_lod1": {
+          "tris": 2711,
+          "cards": 89,
+          "bytes": 36712
+        },
+        "v1_lod0": {
+          "tris": 8122,
+          "cards": 307,
+          "bytes": 94296
+        },
+        "v1_lod1": {
+          "tris": 2691,
+          "cards": 100,
+          "bytes": 36984
+        },
+        "v2_lod0": {
+          "tris": 8150,
+          "cards": 306,
+          "bytes": 94376
+        },
+        "v2_lod1": {
+          "tris": 2659,
+          "cards": 96,
+          "bytes": 36416
+        },
+        "v0_lod2": {
+          "tris": 454,
+          "cards": 20,
+          "bytes": 10340
+        }
+      }
+    },
+    "blossom": {
+      "variants": 2,
+      "lods": [
+        0,
+        1,
+        2
+      ],
+      "farVariant": 0,
+      "files": {
+        "v0_lod0": {
+          "tris": 9451,
+          "cards": 363,
+          "bytes": 135212
+        },
+        "v0_lod1": {
+          "tris": 2925,
+          "cards": 98,
+          "bytes": 44868
+        },
+        "v1_lod0": {
+          "tris": 9792,
+          "cards": 394,
+          "bytes": 142364
+        },
+        "v1_lod1": {
+          "tris": 2947,
+          "cards": 107,
+          "bytes": 45752
+        },
+        "v0_lod2": {
+          "tris": 398,
+          "cards": 13,
+          "bytes": 9396
+        }
+      }
+    },
+    "pine": {
+      "variants": 3,
+      "lods": [
+        0,
+        1,
+        2
+      ],
+      "farVariant": 0,
+      "files": {
+        "v0_lod0": {
+          "tris": 8558,
+          "cards": 224,
+          "bytes": 87392
+        },
+        "v0_lod1": {
+          "tris": 3250,
+          "cards": 66,
+          "bytes": 37832
+        },
+        "v1_lod0": {
+          "tris": 8486,
+          "cards": 215,
+          "bytes": 86916
+        },
+        "v1_lod1": {
+          "tris": 3250,
+          "cards": 66,
+          "bytes": 38164
+        },
+        "v2_lod0": {
+          "tris": 8446,
+          "cards": 210,
+          "bytes": 85560
+        },
+        "v2_lod1": {
+          "tris": 3274,
+          "cards": 69,
+          "bytes": 38224
+        },
+        "v0_lod2": {
+          "tris": 898,
+          "cards": 16,
+          "bytes": 14992
+        }
+      }
+    },
+    "acacia": {
+      "variants": 3,
+      "lods": [
+        0,
+        1,
+        2
+      ],
+      "farVariant": 0,
+      "files": {
+        "v0_lod0": {
+          "tris": 7200,
+          "cards": 233,
+          "bytes": 80400
+        },
+        "v0_lod1": {
+          "tris": 2376,
+          "cards": 77,
+          "bytes": 32396
+        },
+        "v1_lod0": {
+          "tris": 7264,
+          "cards": 241,
+          "bytes": 81392
+        },
+        "v1_lod1": {
+          "tris": 2364,
+          "cards": 71,
+          "bytes": 31988
+        },
+        "v2_lod0": {
+          "tris": 6992,
+          "cards": 216,
+          "bytes": 77400
+        },
+        "v2_lod1": {
+          "tris": 2340,
+          "cards": 68,
+          "bytes": 31496
+        },
+        "v0_lod2": {
+          "tris": 406,
+          "cards": 14,
+          "bytes": 9448
+        }
+      }
+    },
+    "shrub": {
+      "variants": 2,
+      "lods": [
+        0,
+        1,
+        2
+      ],
+      "farVariant": 0,
+      "files": {
+        "v0_lod0": {
+          "tris": 3991,
+          "cards": 119,
+          "bytes": 46812
+        },
+        "v0_lod1": {
+          "tris": 1210,
+          "cards": 35,
+          "bytes": 18484
+        },
+        "v1_lod0": {
+          "tris": 4007,
+          "cards": 121,
+          "bytes": 46976
+        },
+        "v1_lod1": {
+          "tris": 1248,
+          "cards": 37,
+          "bytes": 19352
+        },
+        "v0_lod2": {
+          "tris": 310,
+          "cards": 8,
+          "bytes": 7916
+        }
+      }
+    }
+  }
+}

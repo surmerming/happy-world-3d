@@ -1,0 +1,128 @@
+[
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 8319502
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      81,
+      5,
+      33
+    ],
+    "triangles": 7937455
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 8663506
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "result": {
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 6857890
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      81,
+      5,
+      33
+    ],
+    "triangles": 6834131
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 7515746
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "result": {
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "carousel",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 2478776
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "cups",
+    "eye": [
+      81,
+      5,
+      33
+    ],
+    "triangles": 2031280
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      63,
+      10,
+      56
+    ],
+    "triangles": 2529794
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "result": {
+      "horses": 10,
+      "cups": 6,
+      "changed": 0
+    }
+  }
+]

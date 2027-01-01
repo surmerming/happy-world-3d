@@ -1,0 +1,42 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      103,
+      53,
+      -19
+    ],
+    "triangles": 7004333
+  },
+  {
+    "quality": "high",
+    "name": "gate",
+    "eye": [
+      94,
+      6,
+      7
+    ],
+    "triangles": 7358021
+  },
+  {
+    "quality": "high",
+    "name": "pig",
+    "eye": [
+      91,
+      2,
+      -9
+    ],
+    "triangles": 7471119
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      108,
+      7,
+      1
+    ],
+    "triangles": 8103358
+  }
+]

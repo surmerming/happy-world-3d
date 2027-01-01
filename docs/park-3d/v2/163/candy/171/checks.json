@@ -1,0 +1,293 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 6161581
+  },
+  {
+    "quality": "high",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 7524304
+  },
+  {
+    "quality": "high",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 7016418
+  },
+  {
+    "quality": "high",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 7573420
+  },
+  {
+    "quality": "high",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 7334326
+  },
+  {
+    "quality": "high",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6886645
+  },
+  {
+    "quality": "high",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 7058712
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6916693
+  },
+  {
+    "quality": "high",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.055667877197265625,
+      "count": 32,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ]
+    }
+  },
+  {
+    "quality": "medium",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 5414993
+  },
+  {
+    "quality": "medium",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 6511436
+  },
+  {
+    "quality": "medium",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 5988244
+  },
+  {
+    "quality": "medium",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 6539682
+  },
+  {
+    "quality": "medium",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 6306152
+  },
+  {
+    "quality": "medium",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5792819
+  },
+  {
+    "quality": "medium",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 5971258
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5829623
+  },
+  {
+    "quality": "medium",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.05535125732421875,
+      "count": 22,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ]
+    }
+  },
+  {
+    "quality": "low",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 1189139
+  },
+  {
+    "quality": "low",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 2007534
+  },
+  {
+    "quality": "low",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 1089544
+  },
+  {
+    "quality": "low",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 1643902
+  },
+  {
+    "quality": "low",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 1403212
+  },
+  {
+    "quality": "low",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 945361
+  },
+  {
+    "quality": "low",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 1121877
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 980498
+  },
+  {
+    "quality": "low",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0,
+      "count": 12,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ]
+    }
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "quality": "high",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 6132344
+  },
+  {
+    "quality": "high",
+    "name": "station",
+    "eye": [
+      -80,
+      16,
+      -70
+    ],
+    "triangles": 6511660
+  },
+  {
+    "quality": "high",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 7688794
+  },
+  {
+    "quality": "high",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 7187282
+  },
+  {
+    "quality": "high",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 7115432
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 7266290
+  },
+  {
+    "quality": "medium",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 5360886
+  },
+  {
+    "quality": "medium",
+    "name": "station",
+    "eye": [
+      -80,
+      16,
+      -70
+    ],
+    "triangles": 5315148
+  },
+  {
+    "quality": "medium",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 6560712
+  },
+  {
+    "quality": "medium",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 6058070
+  },
+  {
+    "quality": "medium",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 5906046
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 6078260
+  },
+  {
+    "quality": "low",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 1910804
+  },
+  {
+    "quality": "low",
+    "name": "station",
+    "eye": [
+      -80,
+      16,
+      -70
+    ],
+    "triangles": 1259535
+  },
+  {
+    "quality": "low",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 2374639
+  },
+  {
+    "quality": "low",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 1700779
+  },
+  {
+    "quality": "low",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 1566238
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 1727740
+  }
+]

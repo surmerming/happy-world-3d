@@ -1,0 +1,368 @@
+{
+  "routes": [
+    {
+      "id": "tide_eye",
+      "label": "潮汐之眼 · 231 m",
+      "x": 27,
+      "z": -86,
+      "gap": 30,
+      "arrived": true,
+      "steps": 513
+    },
+    {
+      "id": "gate",
+      "label": "入口广场 · 38 m",
+      "x": 0,
+      "z": 141,
+      "gap": 8,
+      "arrived": true,
+      "steps": 85
+    },
+    {
+      "id": "center_lake",
+      "label": "中心湖演艺 · 187 m",
+      "x": 28,
+      "z": -37,
+      "gap": 31,
+      "arrived": true,
+      "steps": 415
+    },
+    {
+      "id": "polar_world",
+      "label": "极地世界 · 243 m",
+      "x": -66,
+      "z": -79,
+      "gap": 34,
+      "arrived": true,
+      "steps": 540
+    },
+    {
+      "id": "ocean_wonder",
+      "label": "海洋奇遇之旅 · 196 m",
+      "x": 28,
+      "z": -51,
+      "gap": 28,
+      "arrived": true,
+      "steps": 435
+    },
+    {
+      "id": "beluga_theater",
+      "label": "白鲸馆 · 249 m",
+      "x": -95,
+      "z": -76,
+      "gap": 20,
+      "arrived": true,
+      "steps": 552
+    },
+    {
+      "id": "dolphin_theater",
+      "label": "海豚剧场 · 324 m",
+      "x": -158,
+      "z": -77,
+      "gap": 25,
+      "arrived": true,
+      "steps": 720
+    },
+    {
+      "id": "aquarium",
+      "label": "鲸鲨馆 · 297 m",
+      "x": -148,
+      "z": -24,
+      "gap": 13,
+      "arrived": true,
+      "steps": 660
+    },
+    {
+      "id": "sea_lion_theater",
+      "label": "海狮剧场 · 170 m",
+      "x": 48,
+      "z": -35,
+      "gap": 8,
+      "arrived": true,
+      "steps": 377
+    },
+    {
+      "id": "wetlands",
+      "label": "百鸟园 · 209 m",
+      "x": -156,
+      "z": 22,
+      "gap": 15,
+      "arrived": true,
+      "steps": 464
+    },
+    {
+      "id": "river_rafting",
+      "label": "雨林峡谷漂流 · 145 m",
+      "x": -68,
+      "z": 25,
+      "gap": 40,
+      "arrived": true,
+      "steps": 322
+    },
+    {
+      "id": "underwater_restaurant",
+      "label": "海底观察餐厅 · 133 m",
+      "x": -54,
+      "z": 5,
+      "gap": 11,
+      "arrived": true,
+      "steps": 294
+    },
+    {
+      "id": "forest",
+      "label": "森林乐园 · 271 m",
+      "x": 56,
+      "z": -104,
+      "gap": 17,
+      "arrived": true,
+      "steps": 601
+    },
+    {
+      "id": "savanna",
+      "label": "草原乐园 · 245 m",
+      "x": 142,
+      "z": -19,
+      "gap": 12,
+      "arrived": true,
+      "steps": 543
+    },
+    {
+      "id": "petting_zoo",
+      "label": "萌宠互动牧场 · 197 m",
+      "x": 111,
+      "z": -7,
+      "gap": 18,
+      "arrived": true,
+      "steps": 437
+    },
+    {
+      "id": "jungle_coaster",
+      "label": "丛林飞龙过山车 · 210 m",
+      "x": 93,
+      "z": -44,
+      "gap": 21,
+      "arrived": true,
+      "steps": 466
+    },
+    {
+      "id": "drop_tower",
+      "label": "高空蹦极塔 · 300 m",
+      "x": 159,
+      "z": -71,
+      "gap": 10,
+      "arrived": true,
+      "steps": 665
+    },
+    {
+      "id": "carousel",
+      "label": "旋转木马 · 119 m",
+      "x": 44,
+      "z": 14,
+      "gap": 13,
+      "arrived": true,
+      "steps": 265
+    },
+    {
+      "id": "polar_teacups",
+      "label": "极地转转杯 · 182 m",
+      "x": 89,
+      "z": 14,
+      "gap": 11,
+      "arrived": true,
+      "steps": 403
+    },
+    {
+      "id": "cinema_5d",
+      "label": "5D 影院 · 87 m",
+      "x": 54,
+      "z": 78,
+      "gap": 14,
+      "arrived": true,
+      "steps": 193
+    },
+    {
+      "id": "splash_pad",
+      "label": "欢乐戏水广场 · 236 m",
+      "x": 85,
+      "z": 63,
+      "gap": 14,
+      "arrived": true,
+      "steps": 524
+    },
+    {
+      "id": "cheer_playland",
+      "label": "儿童欢乐天地 · 201 m",
+      "x": 97,
+      "z": 28,
+      "gap": 13,
+      "arrived": true,
+      "steps": 446
+    },
+    {
+      "id": "kids_driving_school",
+      "label": "欢乐卡丁车 · 234 m",
+      "x": 138,
+      "z": 37,
+      "gap": 16,
+      "arrived": true,
+      "steps": 519
+    },
+    {
+      "id": "fossil_dig",
+      "label": "恐龙考古沙地 · 187 m",
+      "x": 126,
+      "z": 80,
+      "gap": 8,
+      "arrived": true,
+      "steps": 415
+    },
+    {
+      "id": "family_service",
+      "label": "亲子服务中心 · 240 m",
+      "x": 138,
+      "z": 25,
+      "gap": 7,
+      "arrived": true,
+      "steps": 533
+    },
+    {
+      "id": "treehouse",
+      "label": "精灵树屋王国 · 238 m",
+      "x": 156,
+      "z": 10,
+      "gap": 21,
+      "arrived": true,
+      "steps": 529
+    },
+    {
+      "id": "kitty",
+      "label": "猫咪梦乡 · 122 m",
+      "x": -96,
+      "z": 68,
+      "gap": 10,
+      "arrived": true,
+      "steps": 271
+    },
+    {
+      "id": "flower_wheel",
+      "label": "樱花湖畔 · 155 m",
+      "x": -128,
+      "z": 59,
+      "gap": 40,
+      "arrived": true,
+      "steps": 343
+    },
+    {
+      "id": "lighthouse",
+      "label": "鲸歌灯塔 · 296 m",
+      "x": -167,
+      "z": -45,
+      "gap": 28,
+      "arrived": true,
+      "steps": 657
+    },
+    {
+      "id": "balloon",
+      "label": "观光热气球 · 83 m",
+      "x": 73,
+      "z": 108,
+      "gap": 17,
+      "arrived": true,
+      "steps": 183
+    },
+    {
+      "id": "cable_west",
+      "label": "缆车·松林站 · 283 m",
+      "x": -80,
+      "z": -122,
+      "gap": 25,
+      "arrived": true,
+      "steps": 628
+    },
+    {
+      "id": "cable_east",
+      "label": "缆车·樱花站 · 272 m",
+      "x": 100,
+      "z": -108,
+      "gap": 33,
+      "arrived": true,
+      "steps": 605
+    },
+    {
+      "id": "ridge_bridge",
+      "label": "玻璃吊桥 · 245 m",
+      "x": 30,
+      "z": -101,
+      "gap": 40,
+      "arrived": true,
+      "steps": 544
+    },
+    {
+      "id": "ridge_garden",
+      "label": "云顶花园 · 268 m",
+      "x": 61,
+      "z": -106,
+      "gap": 23,
+      "arrived": true,
+      "steps": 595
+    },
+    {
+      "id": "ridge_view",
+      "label": "悬崖观景台 · 264 m",
+      "x": 65,
+      "z": -104,
+      "gap": 7,
+      "arrived": true,
+      "steps": 585
+    },
+    {
+      "id": "zipline",
+      "label": "高空滑索 · 252 m",
+      "x": 38,
+      "z": -103,
+      "gap": 6,
+      "arrived": true,
+      "steps": 558
+    },
+    {
+      "id": "alpine_slide",
+      "label": "高山滑车 · 273 m",
+      "x": 102,
+      "z": -106,
+      "gap": 14,
+      "arrived": true,
+      "steps": 605
+    }
+  ],
+  "effects": {
+    "quiet": true,
+    "lit": true,
+    "behaviours": [
+      "run",
+      "sleep",
+      "graze",
+      "walk",
+      "greet"
+    ],
+    "level": 0.24,
+    "water": 0.24,
+    "dock": -4.0200000000000005,
+    "families": 79,
+    "umbrellas": 79,
+    "lamps": 79,
+    "closed": 0,
+    "resolution": [
+      [
+        1.2,
+        2
+      ],
+      [
+        1.2,
+        2
+      ]
+    ],
+    "trail": true,
+    "meteor": true,
+    "dolphin": true
+  }
+}

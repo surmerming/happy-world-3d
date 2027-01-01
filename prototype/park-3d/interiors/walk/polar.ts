@@ -1,14 +1,16 @@
-import { globeRadius, globeHeight, globeScale } from "./ocean";
+import { residents } from "./residents";
+import { tankHeight, tankScale } from "./ocean";
 import * as THREE from "three";
 
 // 步道停靠点与展品位置分开，绕两座水池外侧走。
 export const polarRoute = [
-  { id: "beluga", x: 8, z: 6 },
+  { id: "walrus", x: 8, z: 6 },
   { id: "seal", x: 16, z: -1 },
   { id: "igloo", x: 11, z: -7 },
   { id: "bear", x: 0, z: -7 },
   { id: "ice_cave", x: -14, z: -7 },
   { id: "penguin", x: -14, z: 5 },
+  { id: "arctic-fox", x: -6, z: 6.4 },
 ];
 
 interface Shot {
@@ -47,13 +49,19 @@ const shots: Record<string, Shot> = {
   pony: {
     node: "ANIMAL__pony_0",
     height: 1.03,
-    offset: [-2.3, 0.36, -1.52],
-    width: 3.25,
+    offset: [-2.3, 1.08, -2.04],
+    width: 3.85,
+  },
+  duck: {
+    node: "ANIMAL__duck_0",
+    height: 0.32,
+    offset: [1.2, 0.96, -1.14],
+    width: 1.72,
   },
   sheep: {
-    node: "ANIMAL__sheep_0",
+    node: "ANIMAL__sheep_1",
     height: 0.68,
-    offset: [1.46, 0.29, -1.22],
+    offset: [1.46, 0.78, -1.22],
     width: 2.35,
   },
   alpaca: {
@@ -65,8 +73,8 @@ const shots: Record<string, Shot> = {
   goat: {
     node: "ANIMAL__goat_0",
     height: 1,
-    offset: [1.62, 0.28, -1.87],
-    width: 2.55,
+    offset: [-1.83, 0.99, -1.6],
+    width: 2.96,
   },
   butterfly: {
     node: "BUTTERFLY__0",
@@ -74,18 +82,20 @@ const shots: Record<string, Shot> = {
     offset: [0.32, 0.78, 0.61],
     width: 1.22,
   },
-  "ocean/earth": {
-    center: [0, globeHeight, 0.5],
+  "ocean/tank": {
+    center: [0, tankHeight, 0.5],
     height: 0,
     offset: [2.2, -2.6, 11],
-    width: globeRadius * 2,
+    width: 23,
   },
   "ocean/coral": {
-    center: [-13.2, 1.26, 5.6],
+    center: [-23.7, 3.27, 0],
     height: 0,
-    offset: [0.45, 0.61, 3.95],
-    width: 4.8,
+    offset: [2.8, 0.45, -0.32],
+    width: 3.5,
   },
+  manta: { node: "ACTOR__manta_0", height: 0, offset: [0.82, 2.65, -2.49], width: 4.35 },
+  turtle: { node: "ACTOR__turtle_0", height: 0, offset: [-1.62, 0.89, -1.25], width: 2.25 },
   "ocean/manta": {
     node: "ACTOR__manta_0",
     height: 0,
@@ -98,18 +108,16 @@ const shots: Record<string, Shot> = {
     offset: [-2.17, 0.8, -0.7],
     width: 3.6,
   },
-  "ocean/jelly": {
-    node: "ACTOR__jelly_0",
-    height: -0.06,
-    offset: [1.22, -0.27, -1.4],
-    width: 1.55,
-  },
+  "ocean/giant": { node: "ACTOR__whale_shark", height: 0, offset: [7, -1.2, -2.6], width: 10 },
+  "ocean/moon": { center: [24, 4.25, -6.6], height: 0, offset: [-5.6, -0.5, 0], width: 5.2 },
+  "ocean/nettle": { center: [24, 4.25, 0], height: 0, offset: [-5.6, -0.5, 0], width: 5.2 },
+  "ocean/egg": { center: [24, 4.25, 6.6], height: 0, offset: [-5.6, -0.5, 0], width: 5.2 },
   fish: { node: "SCHOOL__0", height: 0, offset: [5.2, 0.65, -1.8], width: 7.2 },
   swan: {
     node: "bird-black-swan-0",
     height: 0.57,
-    offset: [-0.7, 0.51, 1.6],
-    width: 1.88,
+    offset: [-0.93, 0.58, -1.7],
+    width: 2.18,
   },
   pelican: {
     node: "bird-great-white-pelican-0",
@@ -141,12 +149,6 @@ const shots: Record<string, Shot> = {
     offset: [1, 1.5, 7.6],
     width: 8.5,
   },
-  beluga: {
-    node: "ACTOR__beluga_0",
-    height: 0.22,
-    offset: [-2.6, 1.6, -0.85],
-    width: 4.2,
-  },
   penguin: {
     node: "ANIMAL__penguin_3",
     height: 0.59,
@@ -162,10 +164,23 @@ const shots: Record<string, Shot> = {
   seal: {
     node: "ANIMAL__seal_1",
     height: 0.32,
-    offset: [-1.65, 0.95, 1.28],
+    offset: [-2.05, 1.18, 0.14],
     width: 2.45,
   },
 };
+
+for (const { theme, id, size } of residents) {
+  const reef = theme === "ocean";
+  shots[reef ? "ocean/" + id : id] = {
+    node: "resident-" + id,
+    height: 0,
+    offset: id === "african-lion" ? [2.26, 1.36, -3.02] :
+      id === "asian-elephant" ? [5, 2.35, 3.9] :
+      id === "giraffe" ? [1.7, 0.84, 6.4] :
+      reef ? [size * 0.45, size * 1.25, 0] : theme === "aquarium" ? [-size * 0.56, size * 0.9, size * 0.84] : [0, size * 0.4, size * 1.28],
+    width: size * 1.45,
+  };
+}
 
 export class PolarView {
   private readonly target = new THREE.Vector3();
@@ -209,7 +224,7 @@ export class PolarView {
       });
     }
     // Keep the selected underwater scene isolated from the hall and other tanks.
-    if (id === "ocean/coral" || id === "ocean/jelly" || id === "ocean/shark" || id === "ocean/manta") {
+    if (id === "ocean/coral" || id === "ocean/giant" || id === "ocean/shark" || id === "ocean/manta") {
       this.depth = this.glb.getObjectByName(id === "ocean/coral" ? "ReefDepth" : "OceanDepth");
       if (this.depth) this.depth.visible = true;
       const subject = shots[id].node;
@@ -218,7 +233,7 @@ export class PolarView {
           node.visible &&
           node.name !== subject &&
           ((node.name === "ShallowReef" && id !== "ocean/coral") ||
-            /^(ENV__|ReefFans|ReefLight|WATER__|SCHOOL__|ACTOR__\w+_\d+$)/.test(node.name)) &&
+            /^(ENV__|ReefFans|ReefLight|WATER__|SCHOOL__|ACTOR__whale_shark$|ACTOR__\w+_\d+$)/.test(node.name)) &&
           (!subject || !node.name.startsWith(subject + "_"))
         ) {
           this.occluders.push(node);
@@ -256,14 +271,17 @@ export class PolarView {
       this.offset.fromArray(shot.offset);
       if (
         actor &&
-        (shot === shots.beluga ||
-          shot === shots.whale_shark ||
+        (shot === shots.whale_shark || shot === shots["scalloped-hammerhead"] ||
+          shot === shots.manta || shot === shots.turtle ||
           shot === shots["ocean/manta"] ||
+          shot === shots["ocean/giant"] ||
           shot === shots["ocean/shark"] ||
           [
+            shots.swan,
             shots.penguin,
             shots.fish,
             shots.rabbit,
+            shots.duck,
             shots.goat,
             shots.pony,
             shots.sheep,
@@ -276,13 +294,21 @@ export class PolarView {
         this.offset.applyAxisAngle(this.up, actor.rotation.y);
       const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
       const distance = shot.width / (2 * camera.aspect * Math.tan(halfFov) * (usableW / w));
-      if (shot === shots["ocean/earth"]) {
-        // Fit the sphere's apparent silhouette between the HUD and the card.
-        const span = Math.min(usableW, usableH - (side ? 2 * top : top));
-        const angle = Math.atan((0.93 * Math.max(100, span) / h) * Math.tan(halfFov));
-        this.offset.setLength(Math.min(19.6, globeRadius / Math.sin(angle)));
+      if (shot === shots["ocean/tank"]) {
+        // A narrow screen follows the whale across the panoramic window.
+        if (camera.aspect < 1) {
+          const whale = this.glb.getObjectByName("ACTOR__whale_shark");
+          if (whale) this.target.x = whale.getWorldPosition(this.offset).x * (1 - camera.aspect) * 1.25;
+        }
+        this.offset.set(0, -2.4, Math.min(13.25, 5.5 + distance));
+      } else if (shot === shots["ocean/giant"]) {
+        this.offset.setLength(Math.min(19, Math.max(7.6, distance)));
+      } else if (shot === shots["ocean/coral"]) {
+        this.offset.setLength(Math.min(5.6, Math.max(2.8, distance)));
+      } else if ([shots["ocean/moon"], shots["ocean/nettle"], shots["ocean/egg"]].includes(shot)) {
+        this.offset.setLength(Math.min(10.7, Math.max(6.6, 2.4 + distance)));
       } else {
-        const scale = shot === shots["ocean/manta"] || shot === shots["ocean/shark"] || shot === shots["ocean/jelly"] ? globeScale : 1;
+        const scale = shot === shots["ocean/manta"] || shot === shots["ocean/shark"] ? tankScale : 1;
         this.offset.setLength(
           scale * Math.max(distance, this.offset.length() * (card ? Math.max(1, (0.73 * h) / Math.max(100, usableH - top)) : 1)),
         );

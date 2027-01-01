@@ -1,0 +1,57 @@
+.tree-stick {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 2px solid #fff9;
+  display: grid;
+  place-items: center;
+  background: #19483f66;
+  pointer-events: auto;
+  touch-action: none;
+}
+.tree-stick i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff9e9;
+  box-shadow: 0 3px 10px #1224;
+}
+.tree-walk [hidden] {
+  display: none;
+}
+.tree-tools {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: 20px;
+  text-align: right;
+}
+.tree-tools small {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #fffbedee;
+  border-radius: 22px;
+  margin-bottom: 9px;
+}
+.tree-tools button {
+  margin-left: 6px;
+}
+.tree-tools .tree-slide {
+  background: #156c59;
+  color: white;
+}
+@media (max-width: 560px) {
+  .tree-tools {
+    right: 10px;
+  }
+  .tree-tools small {
+    max-width: calc(100vw - 160px);
+    font-size: 11px;
+  }
+  .tree-tools button {
+    margin: 2px;
+    padding: 12px 9px;
+  }
+}

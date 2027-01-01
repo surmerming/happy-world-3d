@@ -12,12 +12,14 @@ try {
   await p.goto(server.resolvedUrls.local[0] + "prototype/park-3d.html");
   await p.waitForFunction(() => window.__park);
   await p.waitForTimeout(950);
+  await p.tap("#legendToggle");
   for (const t of ["蝴蝶", "水母", "兔子", "山羊", "鲸鲨", "帝企鹅", "鱼群"]) {
     await p.fill("#search", t);
     if (t === "鱼群") assert.equal(await p.locator(".search-item").first().getAttribute("data-stop"), "fish");
     console.log(t, await p.locator(".search-item .si-name b").allTextContents());
   }
   await p.fill("#search", "");
+  await p.tap("#legendToggle");
   await p.tap("#atlas");
   await p.locator('[data-lesson="polar/penguin"]').tap();
   await p.tap("#enterInterior");

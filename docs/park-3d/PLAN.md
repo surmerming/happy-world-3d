@@ -2,7 +2,7 @@
 
 目标是让孩子通过观察学到动物知识。动物保留真实比例、物种特征和运动方式，环境追求皮克斯式动画电影的圆润造型、明亮配色和光影层次，保留小柚、自由行走和小火车。
 
-**00–28 已执行完毕。** 末尾记录了全园回归结果、复测命令与真机验证缺口。 每轮可以使用独立上下文。开始前先读本文件和最近的交接记录，检查工作区，保留用户已有改动。用户已要求连续执行。每轮验收后，更新进度、证据和下一轮入口，直接继续下一轮，无需等待用户确认。若一轮太大，按动物或场景拆小并记下未完成项。避免多个对话同时改同一目录。
+**已记录至第 52 轮。** 末尾记录了全园回归结果、复测命令与真机验证缺口。 每轮可以使用独立上下文。开始前先读本文件和最近的交接记录，检查工作区，保留用户已有改动。用户已要求连续执行。每轮验收后，更新进度、证据和下一轮入口，直接继续下一轮，无需等待用户确认。若一轮太大，按动物或场景拆小并记下未完成项。避免多个对话同时改同一目录。
 
 ## 路线与验收
 
@@ -276,4 +276,166 @@ node scripts/park/check-tour.mjs 28 survey,underwater_restaurant underwater_rest
 node scripts/park/check-tour.mjs 28-stage underwater_restaurant,fish
 node scripts/park/check-tour.mjs 28-mobile-stage underwater_restaurant,fish
 node scripts/park/check-tour.mjs 28-auto underwater_restaurant,fish
+```
+
+## 29 · 动物运动、观察任务和乘车体验
+
+海刺水母站接入双语观察题，原先的 ocean/jelly 进度迁移到 ocean/nettle。伞盖收缩带动水母上移。图鉴进馆、点击答案、重看和领取[水下探秘徽章](29-progress/ocean-award.jpg)已通过 Chrome 回归。竖屏从海洋馆入口可点[观景缸](29-mobile/walk.jpg)，[海刺水母](29-mobile/nettle.jpg)和[鲸鲨](29-mobile/giant.jpg)可见。
+
+牧场兔子按起跳高度计算滞空时间，空中投喂不改变本跳轨迹。鲸鲨馆和海洋馆的巡游朝向按实际速度计算，极地馆入水企鹅沿弧线划水转身。动作测试采样兔子加速度、着地滑移、游动方向和极地模型最低点。小火车从静止加速，按本帧位移和剩余制动距离进站。关闭不停站模式时，若已无法平稳停靠，继续到下一站。花园车厢只拉长车身，车轮按行程转动。
+
+```sh
+pnpm build
+node scripts/park/check-language.mjs
+node scripts/park/check-tour.mjs 29-motion petting_zoo,rabbit ocean_wonder,nettle whale_shark,whale_shark polar_world,penguin
+node scripts/park/check-tour.mjs 29-mobile ocean_wonder,manta,giant,nettle
+node scripts/park/check-tour.mjs 29-progress progress
+node scripts/park/check-train.mjs
+```
+
+### 29 · 步道净空复测
+
+首次扫描发现 5 条步道与网格相交。移动漂流区岩柱、长椅和入口树木，调整百鸟园入口与溪流拱桥两端的路线，同步重建木栈道并清理桥下凸石。拱桥按实际桥面高度检测横断面。复测覆盖 34 条步道中心线、3200 个轨道截面、车顶相机、8 站停靠顺序及下车选中设施。[园区俯视图](29-rail/map.jpg) · [牧场到站](29-rail/petting-arrival.jpg)。
+
+当前仓库缺少旧版带顶点色的剧场动物源文件，不能直接用带贴图的 web 模型替代。使用 Blender 增量更新园区，保留其他 71 个网格的压缩数据。先检查候选资源，再替换 garden.glb。
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/park/refresh_paths.py -- /tmp/garden.glb
+PARK_GARDEN=/tmp/garden.glb node scripts/park/check-rail.mjs 29-rail
+node scripts/park/check-rail.mjs 29-rail
+```
+
+后续重点是低端手机真机帧率、步道两侧完整通行宽度和长时间游览的内存占用。当前碰撞扫描只覆盖采样截面，移动游客之间的避让仍需单独验证。
+
+
+### 30–45 动物行为、观察镜头与剧场运动
+
+按讲解时钟和个体参数安排进食、休息、巡游、停枝等动作，便于慢放时重现。投喂和同伴返回可以改变部分动作。场馆内仍使用预设活动范围，尚未实现自由寻路或全场碰撞求解。
+
+| 场馆 | 改进与证据 |
+| --- | --- |
+| 萌宠互动动物场 | [兔子](38-mobile-motion/rabbit-1.2.jpg)连续小跳后停步，按起跳时的投喂状态确定跳高。八只食草动物检查蹄底和口鼻离地高度。[绵羊](38-mobile-motion/sheep-1.2.jpg)、[山羊](39-mobile-motion/goat-1.2.jpg)、[小马](39-mobile-motion/pony-1.2.jpg)重选竖屏机位。[小鸭](39-mobile-motion/duck-1.2.jpg)会转头探水，尾波跟随游速。 |
+| 鲸鲨馆 | 本地图鉴模型加入[海龟前鳍划水](37-mobile-motion/turtle-3.65.jpg)和[蝠鲼胸鳍起伏](31a-motion/manta-1.2.jpg)，可点半速观察。巡游朝向与运动方向对齐。 |
+| 海洋奇遇 | [蝠鲼](32-mobile-motion/manta-3.65.jpg)分段拍动和滑翔，观察镜头跟随个体。检查鲸鲨、海龟和蝠鲼共五个模型。 |
+| 百鸟园 | [黑天鹅](43-mobile-motion/swan-6.jpg)在水面滑行，检查五只天鹅一分钟轨迹和间距。三只固定站立鸟保持脚下位置，三只会落枝的飞鸟减速停稳。[鹈鹕](43-mobile-motion/pelican-6.jpg)和犀鸟可独立动颈。 |
+| 极地世界 | [北极熊](43-mobile-motion/bear-5.3.jpg)跟随幼崽转头，幼崽会停下嗅闻。企鹅错开步态。[斑海豹](45-mobile-motion/seal-11.jpg)一只留在冰上供观察，一只摆动后半身游水、回冰、分次转身。 |
+| 森林乐园 | [飞行](43-mobile-motion/butterfly-3.65.jpg)与[落花](43-mobile-motion/butterfly-7.8.jpg)交替，检查停留期间位置。 |
+| 海底餐厅 | [鱼群](35-mobile-motion/fish-1.2.jpg)错开游动节奏，点餐不再加速动物。 |
+| 海豚剧场 | [吻尖顶球](42-shows/dolphin-ball.jpg)按模型定位接触点，球离开后沿抛物线回落。 |
+| 海狮剧场 | [鼻尖平衡](42-shows/balance.jpg)与水中巡游使用同种图鉴模型的两种姿势，前鳍保持支撑。 |
+| 白鲸馆 | [同步跃水](42-shows/beluga_theater.jpg)分开两条飞行路线，喷水后错开回游深度，调整谢幕队形。 |
+
+三个剧场保留穿环和同步跳最高点的提示时刻。由水面到最高点的高度计算飞行时间，按 9.81 m/s² 校验 31 次跃水，同时检查首尾循环、起落位置、候场游动和球的接触。每秒 60 帧扫描一个完整循环，白鲸最小中心距由约 0.09 米增至 1.79 米。沿躯干取五点，海豚、海狮、白鲸最小点间距分别为 1.65、2.03、1.45 米。点间距仅用于发现明显重叠，不能证明网格、鳍尖或池壁完全无穿插。水下转向和加速仍由动画插值控制，未模拟流体受力。
+
+复测使用本机 Chrome 和 390 × 844 竖屏视口。类型检查、构建、双语语音路径、白鲸图鉴和音效回归通过。构建仍有大于 500 kB 的分块提示。后续优先检查近距离鳍尾和场景边界、低端手机真机帧率与重复进出馆内存。
+
+```sh
+pnpm typecheck
+pnpm build
+node scripts/park/check-pool-motion.mjs
+node scripts/park/check-tour.mjs audit-shows dolphin_theater sea_lion_theater beluga_theater
+node scripts/park/check-tour.mjs audit-farm-mobile-motion petting_zoo,rabbit,sheep,alpaca,goat,pony,duck
+node scripts/park/check-tour.mjs audit-reef-mobile-motion whale_shark,turtle,manta,whale_shark
+node scripts/park/check-tour.mjs audit-ocean-mobile-motion ocean_wonder,manta,giant,nettle underwater_restaurant,fish
+node scripts/park/check-tour.mjs audit-birds-mobile-motion bird_paradise,swan,pelican,hornbill,toucan,lorikeet,conure
+node scripts/park/check-tour.mjs audit-ice-mobile-motion polar_world,bear,penguin,seal forest,butterfly
+node scripts/park/check-language.mjs
+node scripts/park/check-belugas.mjs
+node scripts/park/check-show-audio.mjs
+```
+
+### 46 · 海豚、海狮和白鲸的鳍尾净空
+
+在原有躯干五点和速度测试之外，带 bounds 的巡馆测试读取 Chrome 实际装载的图鉴模型，按每秒 60 帧计算完整循环的形变顶点。池沿按两个半轴各内缩 0.44 米检查，舞台用包围盒或椭球近似，环管用圆环面近似。另从解压后的场景网格核对吊环位置和半径，穿过池心向下检测池底。游动个体先用覆盖正负形变的半径筛选近邻，再沿多个方向投影全部顶点寻找分离平面。投影间隙是采样时刻的分离证据，不能当作连续时间的最短距离。
+
+旧池底顶面在 −1.28 米，海豚顶球前尾尖最低到 −4.49 米。重建三馆 96 段池壁和 −5.30 米池底，地板沿池沿开孔。海豚平台与白鲸冰台后移，白鲸收紧谢幕队形、加深错层回游。海狮原先在 27.53 秒有顶点进入环管，调整环径、落点、岩台和巡游半径。保留 31 次跃水的最高点时刻。对照[原海狮穿环](46-before-shows/sea_lion_theater.jpg)、[改后](46-shows-bounds/sea_lion_theater.jpg)、[海豚顶球](46-shows-bounds/dolphin-ball.jpg)、[白鲸双跳](46-mobile-bounds/beluga_theater.jpg)。
+
+| 剧场 | 最低顶点 y（米） | 近邻投影间隙（米） | 环管近似间隙（米） |
+| --- | ---: | ---: | ---: |
+| 海豚 | −4.490 | 0.104 | 0.102 |
+| 海狮 | −1.977 | 0.106 | 0.077 |
+| 白鲸 | −4.128 | 0.107 | 0.249 |
+
+[极值、个体编号和秒数](46-shows-bounds/minima.txt)。池沿和椭球的输出为归一化余量。未覆盖全部背景网格、吊环饰珠、海狮坐姿与岩台的逐三角形接触，也未做帧间连续碰撞求解。
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P scripts/park/build_interiors.py -- dolphin_theater sea_lion_theater beluga_theater
+node scripts/park/check-pool-motion.mjs
+node scripts/park/check-tour.mjs 46-shows-bounds dolphin_theater sea_lion_theater beluga_theater
+```
+
+### 47 · 牧场小鸭探水
+
+三只小鸭错开减速、低头探水和重新加速。根据颈部与身体姿态把水纹定位到鸭嘴，慢游时减弱尾波。观察卡提示孩子比较[滑行](47-mobile-motion/duck-1.2.jpg)和[低头探水](47-mobile-motion/duck-4.55.jpg)时水纹的位置。Chrome 每秒 30 次采样一分钟，检查三只都主动探水、探水速度低于 0.45 米每秒、中心间距不小于 0.85 米。复测半速开关、兔子落地和八只食草动物。水纹仍是跟随模型的短时视觉效果。
+
+```sh
+node scripts/park/check-tour.mjs 47-mobile-motion petting_zoo,duck,rabbit
+```
+
+### 48 · 鲸鲨馆划鳍与滑翔
+
+[绿海龟](48-reef-mobile-motion/turtle-3.65.jpg)和[蝠鲼](48-reef-mobile-motion/manta-5.3.jpg)用同一个动作周期计算鳍姿势和巡游进度。划动时加速，滑翔时减速，每个周期结束时回到原路线进度。新增双语观察问题。40 秒内每半秒检查角速率变化和朝向，方向误差小于 0.002 弧度。另修复慢放测试后续截图沿用上一张卡片时间的问题，逐帧断言采样时钟，重拍牧场和鲸鲨馆。海洋奇遇保留原有运动逻辑，回归[鲸鲨](48-mobile-motion/giant-3.65.jpg)和海刺水母。海龟与隧道、蝠鲼与同伴的鳍尖距离仍待验证。
+
+```sh
+node scripts/park/check-tour.mjs 48-motion whale_shark,turtle,manta petting_zoo,duck
+node scripts/park/check-tour.mjs 48-reef-mobile-motion whale_shark,turtle,manta,whale_shark
+node scripts/park/check-tour.mjs 48-mobile-motion ocean_wonder,manta,giant,nettle
+```
+
+### 49 · 重复进出馆
+
+同一场演出的同姿势动物共享一次构建的形变顶点，各自控制权重。离馆时按对象去重释放几何体、材质和贴图。新增 check-reentry.mjs，在同一页内连续进出，每次退出检查画布数量，每轮强制垃圾回收后检查场景、控制器、渲染器和宿主的弱引用。
+
+[三个剧场、牧场和极地馆共 15 次](49/reentry.jsonl)。三轮回收后 JS 堆分别为 19.01、19.10、19.27 MB，DOM 节点 744，事件监听器 157，跟踪对象均已释放。每次网络空闲后测 45 个动画帧间隔，P95 四舍五入为 17 毫秒。运行于本机 Chrome 无头 1100×710，记录的是短时浏览器帧间隔与 JS 堆，未测 GPU 显存、长时间热降频和手机真机。
+
+```sh
+node scripts/park/check-reentry.mjs
+node scripts/park/check-reentry.mjs whale_shark ocean_wonder bird_paradise forest underwater_restaurant
+```
+
+### 50 · 剧场候场与入座
+
+[海豚](50-bounds/dolphin_theater-waiting.jpg)、[海狮](50-bounds/sea_lion_theater-waiting.jpg)和[白鲸](50-bounds/beluga_theater-waiting.jpg)候场期间按个体错开加速、下潜、抬头与划水。入座镜头移动期间继续游动，表演时钟保持零。开演头 1.6 秒淡出候场姿态，后续循环保持原剧本。增加 34 秒候场每秒 15 次的模型边界检查和入座位移断言，[合并极值](50-bounds/minima.txt)通过。尚未穷举不同等待时长与开演衔接的所有组合。
+
+```sh
+node scripts/park/check-tour.mjs 50-bounds dolphin_theater sea_lion_theater beluga_theater
+node scripts/park/check-tour.mjs 50-mobile-bounds dolphin_theater sea_lion_theater beluga_theater
+pnpm build
+node scripts/park/check-language.mjs
+node scripts/park/check-belugas.mjs
+node scripts/park/check-show-audio.mjs
+```
+
+### 51 · 百鸟园和森林乐园离馆回收
+
+第二组依次进入鲸鲨馆、海洋奇遇、百鸟园、森林乐园和海底餐厅。[初测](49/walk-before.jsonl)发现百鸟园和森林乐园每轮都多留一组对象，三轮后再次回收仍有 6 次访问未释放。两馆共用园区树木库，百鸟园另有一份供地图和馆内使用的鸟类原型缓存。Three.js 会在跨渲染器共用的几何体、贴图和材质上注册释放监听器。
+
+保留静态顶点数组、图像源和树叶着色逻辑，给各渲染器分配独立几何体、材质与贴图对象，同一批实例复用。[只改树木后](49/walk-trees.jsonl)森林乐园恢复，百鸟园仍每轮多留一次。[隔离鸟群缓存后](49/walk.jsonl)两馆都不再累积。海底餐厅在每轮首次回收仍有最后一次访问的对象，隔一帧再次回收即释放。测试现在分别记录两次结果。
+
+最终在桌面 Chrome 无头模式分两组复测，合计 30 次进出。每组每轮第二次回收后，场馆宿主、场景、控制器和渲染器的弱引用都已清空。每次离馆画布数恢复，每组监听器稳定在 157 个。[剧场、牧场和极地馆](51/shows.jsonl)三轮 JS 堆为 18.47、19.03、19.21 MB，DOM 节点 727 个。[五个步行场馆](51/walk.jsonl)为 18.75、19.40、19.70 MB，DOM 节点 717 个。各次 P95 约 17 毫秒。JS 堆仍小幅增长，不能据此断言长期内存稳定。
+
+两版地图均验证树木图集像素来源、独立资源对象、叶片着色、穹顶边界和地标顶点。390×844 Chrome 模拟竖屏复测[黑天鹅](51-mobile-motion/swan-6.jpg)、[犀鸟](51-mobile-motion/hornbill-6.jpg)、[蝴蝶](51-mobile-motion/butterfly-7.8.jpg)、[海豹](51-mobile-motion/seal-11.jpg)、[鱼群](51-mobile-motion/fish-3.65.jpg)和[候场白鲸](50-mobile-bounds/beluga_theater-waiting.jpg)。类型检查、构建、双语路径、白鲸图鉴、演出音效通过。构建仍提示 Three.js 分块大于 500 kB。
+
+```sh
+node scripts/park/check-reentry.mjs
+node scripts/park/check-reentry.mjs whale_shark ocean_wonder bird_paradise forest underwater_restaurant
+node scripts/park/check-tour.mjs 51-mobile-motion bird_paradise,swan,pelican,hornbill,toucan,lorikeet,conure polar_world,bear,penguin,seal forest,butterfly underwater_restaurant,fish
+node scripts/park/check-walk-previews.mjs
+node scripts/park/check-walk-previews.mjs --classic
+```
+
+下一轮入口为鲸鲨馆海龟前鳍与隧道、蝠鲼翼尖与同伴的实际净空。再检查百鸟园落枝脚趾、极地海豹上岸支撑和不同等待时间下剧场开场的衔接。设备验证仍缺低端手机真机、显存和长时连续游览数据。
+
+### 52 · 动物剧场现场声音
+
+三馆分别使用 Sound 生成的原创器乐配乐。海豚配铜管与马林巴，海狮配单簧管摇摆乐，白鲸配竖琴、长笛和弦乐。按演出长度调整速度，修剪掌声开头，在开场、表演提示和谢幕加入小柚中英文播报，共 32 条。复用本地 Qwen3-TTS 和原有导览声线。选择入座后仅加载当前馆、当前语言的节目。播报时降低配乐音量，保留出水、风声、顶球与穿环提示，落水时按动物和动作强度调整水花采样。同一帧同步入水合并一次，三馆分别有 11、7、9 次落水声，每馆两次短掌声和一次谢幕长掌声。
+
+[正式构建现场混音节选](52/theatres.mp3)依次为海豚、海狮、白鲸，共 22.8 秒，直接录自 Chrome Web Audio 总线，剪接处淡出。中英文 Chrome 390×844 模拟视口验证了播报中途暂停恢复、静音、重播、循环、离馆、中心湖及火车原有音效。构建通过。音频资源合计约 2.4 MB。手机真机外放和弱网首次入座未测，下载延迟时音轨会从当前演出进度接入，可能略过开头。
+
+```sh
+pnpm build
+node scripts/park/check-show-audio.mjs
+node scripts/park/check-show-audio.mjs --en
+# 仅需更新主持词时，在已配置项目离线模型和 MPS 的本机执行
+~/AI/Qwen3-TTS/.venv/bin/python scripts/park/render-show-host.py
 ```

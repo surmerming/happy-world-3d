@@ -1,0 +1,53 @@
+{
+  stats: {
+    sales: 21,
+    rides: 10,
+    coins: 82,
+    waiting: [ 4, 8 ],
+    onboard: 0,
+    photos: 61,
+    departures: 0
+  },
+  attendance: {
+    guests: 660,
+    tickets: 3454,
+    meals: 307,
+    coins: 25111,
+    departures: 660,
+    sites: 37,
+    served: 37
+  },
+  peak: 2,
+  maxWait: 8,
+  high: 7.5621130562208245,
+  low: -8.041252549708227,
+  gate: [ -44.89700940576144, 7.5600000000000005, 110.79252183001167 ],
+  channels: [ 'Estuary 0', 'Estuary 1', 'Estuary 2', 'Estuary gulls' ]
+} [
+  [ 0, 0.19, 103 ],
+  [ -165.3, 0.19, -43.99 ],
+  [ -67, 0.19, -78 ],
+  [ 100.25, 0.19, -106.26 ],
+  [ 92, 0.19, -43 ],
+  [ 154, 0.19, 9.77 ],
+  [ 96, 0.19, 29 ],
+  [ -96.05, 0.19, 66.97 ]
+]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+4 !== 3
+
+    at file:///Users/aiming/Documents/workspace/code/mine/happy-world-3d-v2/scripts/park/check-crossing.mjs:173:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.12.0

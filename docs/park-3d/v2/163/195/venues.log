@@ -1,0 +1,25 @@
+initial [ [ 'gl', '', '' ] ]
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+petting_zoo passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+cheer_playland passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+kids_driving_school passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+splash_pad passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+fossil_dig passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+cinema_5d passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+carousel passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+polar_teacups passed

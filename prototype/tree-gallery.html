@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>树木资产图鉴</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #f5ebda;
+        font: 12px/1.4 "PingFang SC", system-ui, sans-serif;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      #hud {
+        position: fixed;
+        left: 10px;
+        top: 8px;
+        padding: 6px 10px;
+        background: rgba(255, 252, 244, 0.86);
+        border-radius: 8px;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud">加载中…</div>
+    <script type="module">
+      /* 独立图鉴：按 query 摆放资产，用于调形态与截图。
+         ?set=oak,pine&variants=3&lod=0&spacing=11&cam=front|side|top|under */
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+      import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+      import { addFoliageShading } from "./park-3d/world/props/foliage-material.ts";
+      import { createBarkMaterial } from "./park-3d/world/props/bark-material.ts";
+
+      const q = new URLSearchParams(location.search);
+      const set = (q.get("set") || "oak,blossom,pine,acacia,shrub").split(",").filter(Boolean);
+      const variants = Number(q.get("variants") ?? 1);
+      const lod = Number(q.get("lod") ?? 0);
+      const spacing = Number(q.get("spacing") ?? 11);
+
+      const app = document.getElementById("app");
+      const hud = document.getElementById("hud");
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      app.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xfff8e7);
+      const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.5, 400);
+      scene.add(new THREE.HemisphereLight(0xe4f4ff, 0xffdcb6, 0.84));
+      const sun = new THREE.DirectionalLight(0xfff0d4, 2.35);
+      sun.position.set(40, 60, -24);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 40, bottom: -40, near: 5, far: 200 });
+      sun.shadow.bias = -0.0006;
+      sun.shadow.normalBias = 0.18;
+      scene.add(sun);
+      const fill = new THREE.DirectionalLight(0xcdeaff, 0.93);
+      fill.position.set(0, 30, 50);
+      scene.add(fill);
+
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(120, 48).rotateX(-Math.PI / 2),
+        new THREE.MeshStandardMaterial({ color: 0xb9d68a, roughness: 1 }),
+      );
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const base = "./park-3d/assets/";
+      const loader = new GLTFLoader();
+      const draco = new DRACOLoader();
+      draco.setDecoderPath(base + "draco/");
+      loader.setDRACOLoader(draco);
+      const atlas = await new THREE.TextureLoader().loadAsync(base + "trees/leaf_atlas.webp");
+      atlas.colorSpace = THREE.SRGBColorSpace;
+      atlas.flipY = false;
+      atlas.anisotropy = 4;
+      const bark = createBarkMaterial();
+      const leaf = addFoliageShading(
+        new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          map: atlas,
+          alphaTest: 0.42,
+          side: THREE.DoubleSide,
+          roughness: 0.78,
+          metalness: 0,
+        }),
+        { translucency: 0.5, rim: 0.3, wrap: 0.32 },
+      );
+      const canopy = addFoliageShading(
+        new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0 }),
+        { translucency: 0.45, rim: 0.26, wrap: 0.34 },
+      );
+      const leafShadow = q.get("leafShadow") !== "0";
+
+      const items = [];
+      for (const name of set) for (let v = 0; v < variants; v++) items.push({ name, v });
+      const info = [];
+      const box = new THREE.Box3();
+      const total = new THREE.Box3();
+      await Promise.all(
+        items.map(async (it, i) => {
+          const g = await loader.loadAsync(`${base}trees/${it.name}_v${it.v}_lod${lod}.glb`);
+          const group = new THREE.Group();
+          let tris = 0;
+          g.scene.traverse((o) => {
+            if (!o.isMesh) return;
+            const m = Array.isArray(o.material) ? o.material[0] : o.material;
+            const name = m?.name || "";
+            const isLeaf = /leaf/i.test(name);
+            const isCanopy = /canopy/i.test(name);
+            const mesh = new THREE.Mesh(o.geometry, isLeaf ? leaf : isCanopy ? canopy : bark);
+            mesh.castShadow = true;
+            mesh.receiveShadow = isLeaf ? leafShadow : true;
+            tris += (o.geometry.index ? o.geometry.index.count : o.geometry.getAttribute("position").count) / 3;
+            group.add(mesh);
+          });
+          group.position.set((i - (items.length - 1) / 2) * spacing, 0, 0);
+          scene.add(group);
+          box.setFromObject(group);
+          total.union(box);
+          info[i] = { name: it.name, v: it.v, tris, w: +(box.max.x - box.min.x).toFixed(2), h: +box.max.y.toFixed(2) };
+        }),
+      );
+
+      const cx = (total.min.x + total.max.x) / 2;
+      const cy = (total.min.y + total.max.y) / 2;
+      const zoom = Number(q.get("zoom") ?? 1);
+      const w = total.max.x - total.min.x + 2;
+      const h = total.max.y - total.min.y + 2;
+      const tanV = Math.tan((camera.fov * Math.PI) / 360);
+      const dist = Math.max(w / 2 / (tanV * camera.aspect), h / 2 / tanV) / zoom + 2;
+      const cam = q.get("cam") || "front";
+      const poses = {
+        front: [0, 0.18, 1],
+        back: [0, 0.18, -1],
+        top: [0, 1, 0.02],
+        low: [0.25, -0.05, 1],
+        side: [1, 0.18, 0.02],
+        top: [0, 1, 0.02],
+        under: [0.35, -0.12, 1],
+        // 逆光：相机在太阳的水平反方向（太阳在 +X -Z 侧），略仰视
+        backlit: [-0.857, 0.06, 0.514],
+        quarter: [0.55, 0.3, 1],
+      };
+      const p = poses[cam] || poses.front;
+      camera.position.set(cx + p[0] * dist, cy + p[1] * dist, p[2] * dist);
+      camera.lookAt(cx, cy, 0);
+      renderer.render(scene, camera);
+
+      hud.textContent =
+        `lod ${lod} · ${info.map((i) => `${i.name}v${i.v} ${i.tris}△ ${i.w}×${i.h}`).join("  ")}\n` +
+        `总计 ${info.reduce((s, i) => s + i.tris, 0)} 三角形`;
+      window.__gallery = { ready: true, info, total: info.reduce((s, i) => s + i.tris, 0) };
+      window.__galleryCam = (name) => {
+        const pp = poses[name] || poses.front;
+        camera.position.set(cx + pp[0] * dist, cy + pp[1] * dist, pp[2] * dist);
+        camera.lookAt(cx, cy, 0);
+        renderer.render(scene, camera);
+      };
+    </script>
+  </body>
+</html>

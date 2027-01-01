@@ -1,0 +1,38 @@
+[
+  {
+    "quality": "high",
+    "motes": 160,
+    "reflection": 128,
+    "drops": 3136,
+    "stops": [
+      "珍珠之窗",
+      "螺旋长廊",
+      "云端全景",
+      "瀑布露台"
+    ]
+  },
+  {
+    "quality": "medium",
+    "motes": 88,
+    "reflection": 64,
+    "drops": 2352,
+    "stops": [
+      "珍珠之窗",
+      "螺旋长廊",
+      "云端全景",
+      "瀑布露台"
+    ]
+  },
+  {
+    "quality": "low",
+    "motes": 48,
+    "reflection": 0,
+    "drops": 1568,
+    "stops": [
+      "珍珠之窗",
+      "螺旋长廊",
+      "云端全景",
+      "瀑布露台"
+    ]
+  }
+]

@@ -93,6 +93,7 @@ def build_gate():
         booth.cyl((kx, ky, 4.55), (kx, ky, 5.4), 0.05, 0.04, "#fff4e4", seg=5)
         booth.box((kx, ky - 1.43, 1.8), (1.5, 0.22, 0.82), "#ffe7a8", bevel=0.1, seg=1, glow=True)
         booth.box((kx, ky - 1.5, 1.16), (1.8, 0.3, 0.16), "#ff8a7a", bevel=0.05, seg=1)
+    pavilion.gate_booths(booth)
     booth.to_object("ENV__gate_booths")
 
     # 气球摊 + 三束气球节点
@@ -124,6 +125,8 @@ def build_gate():
     deco.box((fx - 1.38, fy, 1.3), (0.32, 0.32, 1.95), "#ff9ecb", bevel=0.12, seg=1)
     deco.box((fx + 1.38, fy, 1.3), (0.32, 0.32, 1.95), "#6fd3c7", bevel=0.12, seg=1)
     deco.sphere((fx, fy, 2.78), 0.4, "#ffd166", seg=10, rings=7, glow=True)
+    deco.to_object("ENV__gate_frame")
+    deco = Part()
     for bx in (-13.6, 13.6):
         for by in (-2.6, 2.6):
             deco.box((bx, by, 0.7), (2.8, 0.95, 0.5), "#ffd166", bevel=0.2, seg=2)

@@ -1,0 +1,11 @@
+Port 5173 is in use, trying another one...
+{
+  range: [ 0, 20.244144439697266 ],
+  same: true,
+  top: 21.00000762939453,
+  peak: 15.99972427982213,
+  pool: -0.3578741705767317,
+  length: 323.9231937573281
+}
+{ blocked: [] }
+{ laps: 1, height: 21.009294175689366 }

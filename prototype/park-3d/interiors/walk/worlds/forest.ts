@@ -1,3 +1,5 @@
+import { flightProgress, variation } from "../behavior";
+import { nectarFlower } from "./nectar";
 import { meadow } from "../meadow";
 /* 森林乐园：萤火虫飘舞、灯笼轻摆、蝴蝶拍翼绕花飞舞，点亮时撒出金色光点。 */
 import * as THREE from "three";
@@ -18,15 +20,11 @@ interface Butterfly {
 }
 
 export class ForestWorld implements WalkThemeWorld {
-  private flightTime = 0;
   private lanterns: Lantern[] = [];
   private butterflies: Butterfly[] = [];
   private fireflies: MoteField | null = null;
   private sparkle: SplashSystem | null = null;
 
-  seek(t: number) {
-    this.flightTime = t;
-  }
   setup(scene: THREE.Scene, glb: THREE.Group): void {
     rootNodes(glb, /^LANTERN__\d+$/).forEach((node, i) => {
       node.rotation.order = "YXZ";
@@ -47,6 +45,7 @@ export class ForestWorld implements WalkThemeWorld {
       this.butterflies.map((b) => [b.base.x, b.base.z, 2]),
     );
     for (const b of this.butterflies) {
+      nectarFlower(glb, b.base, b.node);
       const tips = new THREE.BufferGeometry().setAttribute(
         "position",
         new THREE.Float32BufferAttribute([-0.02, 0.03, -0.22, -0.124, 0.09, -0.4, 0.02, 0.03, -0.22, 0.124, 0.09, -0.4], 3),
@@ -79,16 +78,23 @@ export class ForestWorld implements WalkThemeWorld {
       l.node.rotation.x = Math.sin(time * 0.85 * k + l.phase) * 0.13;
       l.node.rotation.z = Math.cos(time * 1.05 * k + l.phase) * 0.1;
     }
-    this.flightTime += dt * (acting ? 1.5 : 1);
     for (const b of this.butterflies) {
-      const t = this.flightTime;
+      const flight = 6.6 + 1.9 * variation(b.phase, 1);
+      const pause = 2.1 + variation(b.phase, 2);
+      const elapsed = (time + b.phase * 2.3 + 1.1) % (flight + pause);
+      const u = flightProgress(elapsed, flight);
+      const a = Math.PI * 2 * u;
+      const air = THREE.MathUtils.smoothstep(Math.min(elapsed, flight - elapsed), 0, 1.1);
+      const side = Math.cos(b.phase) < 0 ? -1 : 1;
       b.node.position.set(
-        b.base.x + Math.sin(t * 0.45 + b.phase) * 1.5,
-        b.base.y + Math.sin(t * 1.8 + b.phase) * 0.38,
-        b.base.z + Math.cos(t * 0.38 + b.phase) * 1.3,
+        b.base.x + Math.sin(a) * 0.95,
+        b.base.y + air * (0.33 + 0.16 * Math.sin(a * 3 + b.phase) + 0.037 * Math.sin(time * 8)),
+        b.base.z + side * 0.68 * (1 - Math.cos(a)),
       );
-      b.node.rotation.y = Math.atan2(-0.675 * Math.cos(t * 0.45 + b.phase), 0.494 * Math.sin(t * 0.38 + b.phase));
-      const flap = 0.24 + Math.sin(t * 12 + b.phase) * 0.62;
+      b.node.rotation.y = Math.atan2(-0.95 * Math.cos(a), -side * 0.68 * Math.sin(a));
+      b.node.rotation.z = air * 0.13 * Math.sin(2 * a);
+      const rest = 1.16 + 0.15 * Math.sin(time * 2.6 + b.phase);
+      const flap = THREE.MathUtils.lerp(rest, 0.32 + Math.sin(time * 13 + b.phase) * 0.72, air);
       for (const w of b.wings) {
         if (w.name.startsWith("WL__")) w.rotation.z = flap;
         else if (w.name.startsWith("WR__")) w.rotation.z = -flap;

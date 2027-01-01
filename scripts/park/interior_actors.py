@@ -110,39 +110,94 @@ def dolphin(p, scale=1.0):
 # ---------------------------------------------------------------------------
 # 白鲸（圆滚滚的白色身体 + 额隆 + 无背鳍）
 # ---------------------------------------------------------------------------
+# Stations along the spine: forward distance, half-width, crown and belly.
+# The melon flows into a short upturned muzzle without a separate forehead mesh.
 BELUGA_PROFILE = [
-    (-1.16, 0.02, 0.10, 0.09),
-    (-0.95, 0.0, 0.28, 0.26),
-    (-0.55, 0.02, 0.5, 0.47),
-    (-0.05, 0.05, 0.62, 0.6),
-    (0.42, 0.09, 0.6, 0.59),
-    (0.78, 0.13, 0.52, 0.52),
-    (1.06, 0.17, 0.42, 0.42),
-    (1.3, 0.14, 0.28, 0.28),
-    (1.44, 0.1, 0.12, 0.12),
+    (-1.46, .035, .08, -.015), (-1.31, .097, .112, -.086),
+    (-1.08, .125, .11, -.192), (-.8, .20, .177, -.295),
+    (-.48, .325, .31, -.39), (-.12, .432, .428, -.454),
+    (.28, .486, .49, -.473), (.53, .51, .57, -.446),
+    (.76, .556, .736, -.385), (.96, .554, .785, -.342),
+    (1.12, .498, .748, -.258), (1.24, .413, .655, -.239),
+    (1.325, .339, .515, -.207), (1.366, .303, .353, -.2),
+    (1.397, .272, .236, -.183), (1.46, .216, .142, -.15),
+    (1.51, .145, .094, -.115), (1.536, .076, .038, -.078),
+    (1.544, .012, -.015, -.033),
 ]
 
 
+def _beluga_sections():
+    # Catmull-Rom interpolation keeps the head and tail smooth in close-ups.
+    points = [Vector(row) for row in BELUGA_PROFILE]
+    for i, b in enumerate(points[:-1]):
+        a, c, d = points[max(0, i-1)], points[i+1], points[min(i+2, len(points)-1)]
+        for j in range(3):
+            t = j / 3
+            yield b + .5*t*((c-a) + t*((2*a-5*b+4*c-d) + t*(3*(b-c)+d-a)))
+    yield points[-1]
+
+
 def beluga(p, scale=1.0):
+    from park_lib import lin
+
     def S(x, y, z):
         return (x * scale, y * scale, z * scale)
 
-    prof = [(y * scale, zc * scale, rx * scale, rz * scale) for (y, zc, rx, rz) in BELUGA_PROFILE]
-    loft_body(p, prof, "#f4faff", "#ffffff", mid="#e4f0f9", seg=20)
-    # 额隆：白鲸额头圆鼓鼓的“甜瓜”
-    p.sphere(S(0, 1.02, 0.5), 0.34 * scale, "#f8fcff", scale=(0.95, 0.95, 0.72), seg=12, rings=8)
-    # 背脊浅沟
-    p.sphere(S(0, -0.25, 0.62), 0.5 * scale, "#dbeaf5", scale=(0.2, 1.5, 0.16), seg=10, rings=5)
+    # Blend a warm ivory crown into pearly blue shadows and soft cheek colour.
+    sections = list(_beluga_sections())
+    start = len(p.bm.faces)
+    loft_body(p, [(y, (top+base)/2, w, (top-base)/2) for y,w,top,base in sections],
+              "#ffffff", "#ffffff", seg=40)
+    ivory, blue, pink = map(lin, ("#fffaf1", "#b3cceb", "#ff9996"))
+    for face in list(p.bm.faces)[start:]:
+        for loop in face.loops:
+            x,y,z = loop.vert.co / scale
+            light = min(1, max(0, .64 + .93*z + .14*y))
+            blush = .88*math.exp(-((y-1.09)/.122)**2 - ((z-.043)/.09)**2)
+            rgb = [(lo+(hi-lo)*light)*(1-blush)+rose*blush for lo,hi,rose in zip(blue,ivory,pink)]
+            loop[p.col] = (*rgb, 1)
+
     for side in (-1, 1):
-        # 胸鳍
-        p.sphere(S(side * 0.6, 0.42, -0.24), 0.36 * scale, "#e9f3fa", scale=(0.95, 0.62, 0.16), rot=(0.35, side * 0.5, side * -0.4), seg=10, rings=6)
-        # 眼睛
-        p.sphere(S(side * 0.44, 1.06, 0.2), 0.06 * scale, "#1b2a3c", seg=8, rings=5)
-        p.sphere(S(side * 0.455, 1.08, 0.22), 0.02 * scale, "#ffffff", seg=5, rings=3)
-        # 微笑嘴线
-        p.cyl(S(side * 0.32, 1.22, 0.02), S(side * 0.05, 1.44, -0.02), 0.02 * scale, 0.012 * scale, "#9db7cc", seg=5)
-        # 尾鳍
-        p.sphere(S(side * 0.3, -1.22, 0.02), 0.32 * scale, "#e9f3fa", scale=(1.45, 0.75, 0.14), rot=(0, 0, side * 0.42), seg=10, rings=6)
+        # Rounded paddles, swept back from the shoulders.
+        _foil(p, [(side*x,a,b,h,w) for x,a,b,h,w in [
+            (.29,.58,.065,-.132,.105),(.47,.54,.003,-.165,.107),
+            (.595,.449,-.097,-.204,.09),(.72,.316,-.166,-.269,.068),
+            (.813,.154,-.185,-.333,.051),(.864,.02,-.157,-.37,.035),
+            (.882,-.063,-.107,-.381,.012)]], scale, "#deecff")
+        # Two curved flukes share a narrow central notch.
+        _foil(p, [(side*x,a,b,h,w) for x,a,b,h,w in [
+            (0,-1.21,-1.46,.01,.066),(.102,-1.218,-1.535,.017,.072),
+            (.26,-1.25,-1.584,.034,.065),(.42,-1.32,-1.594,.055,.05),
+            (.56,-1.416,-1.62,.091,.033),(.642,-1.528,-1.632,.129,.019),
+            (.667,-1.608,-1.628,.153,.005)]], scale, "#cfdef7")
+
+        # Offset each layer along the cheek normal so both eyes read head-on.
+        def eye(depth, lateral, z, size, color):
+            x = .399 + .82*(.752*depth - .659*lateral)
+            y = 1.177 + .82*(.659*depth + .752*lateral)
+            p.sphere(S(side*x,y,.24+.82*(z-.22)), .82*scale, color, scale=size,
+                     rot=(0,0,side*.72), seg=24, rings=16)
+        eye(0,0,.222,(.073,.153,.169),"#7587a0")
+        eye(.009,0,.215,(.075,.148,.16),"#fffefa")
+        eye(.033,.02,.219,(.076,.126,.145),"#12223d")
+        eye(.046,.024,.209,(.07,.115,.128),"#3683a3")
+        eye(.056,.029,.23,(.066,.101,.113),"#10152c")
+        eye(.117,.062,.281,(.018,.037,.039),"#ffffff")
+        eye(.115,-.018,.195,(.011,.016,.016),"#caefff")
+
+        # Trace a tapered smile along the actual curved surface, corner to lip.
+        smile = []
+        for y,w,top,base in sections:
+            if y < 1.293:
+                continue
+            t = max(0, sections[-1][0]-y)/.251
+            z = -.024 + .11*t**1.6
+            x = w * math.sqrt(max(0,1-((2*z-top-base)/(top-base))**2))
+            smile.append((S(side*x,y,z), (.011+.006*t)*scale))
+        smile.append((S(0,1.544,-.024), .012*scale))
+        for (a,r),(b,s) in zip(smile,smile[1:]):
+            p.cyl(a,b,r,s,"#66384b",seg=8,caps=False)
+            p.sphere(a,r,"#66384b",seg=8,rings=5)
 
 
 # ---------------------------------------------------------------------------

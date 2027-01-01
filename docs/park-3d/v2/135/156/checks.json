@@ -1,0 +1,42 @@
+[
+  {
+    "quality": "high",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 6301607
+  },
+  {
+    "quality": "high",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 7064111
+  },
+  {
+    "quality": "high",
+    "name": "bough",
+    "eye": [
+      162,
+      17,
+      6
+    ],
+    "triangles": 7125229
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 6982885
+  }
+]

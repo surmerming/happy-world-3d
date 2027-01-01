@@ -1,0 +1,54 @@
+{
+ "model": "Qwen3-TTS-1.7B-Base",
+ "speaker": "girl",
+ "clips": {
+  "gate": {
+   "file": "gate.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, Entrance Plaza."
+  },
+  "cinema_5d": {
+   "file": "cinema_5d.mp3",
+   "dur": 3.63,
+   "speaker": "girl",
+   "text": "Next stop, Five D Cinema."
+  },
+  "family_zone": {
+   "file": "family_zone.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, Family Zone."
+  },
+  "petting_zoo": {
+   "file": "petting_zoo.mp3",
+   "dur": 3.03,
+   "speaker": "girl",
+   "text": "Next stop, Petting Zoo."
+  },
+  "jungle_coaster": {
+   "file": "jungle_coaster.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, Jungle Coaster."
+  },
+  "polar_world": {
+   "file": "polar_world.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, Polar World."
+  },
+  "dolphin_theater": {
+   "file": "dolphin_theater.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, Dolphin Theater."
+  },
+  "river_rafting": {
+   "file": "river_rafting.mp3",
+   "dur": 2.95,
+   "speaker": "girl",
+   "text": "Next stop, River Rafting."
+  }
+ }
+}

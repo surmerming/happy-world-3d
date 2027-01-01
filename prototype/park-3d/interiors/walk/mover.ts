@@ -1,5 +1,7 @@
+import { constrainOcean } from "./ocean";
 /* 第一视角步行：按键状态、活动范围约束、行走晃动与相机姿态更新。 */
 import * as THREE from "three";
+import { constrainShop } from "./shops";
 import { LookDrag } from "../common";
 import type { WalkConfig } from "../../core/types";
 import type { MoveKey } from "./types";
@@ -94,9 +96,17 @@ export class WalkMover {
     return null;
   }
 
-  private constrain(): void {
+  private constrain(oldX = this.pos.x, oldZ = this.pos.z): void {
     const b = this.cfg.boundsCircle;
-    if (b) {
+    const street = this.cfg.avenue;
+    // 街道两侧与广场圆周的交点以北，沿街边滑动，避免被圆形边界拉回。
+    if (street && b && this.pos.z < -Math.sqrt(b[2] ** 2 - street.halfWidth ** 2)) {
+      constrainShop(this.pos, oldX, oldZ, street.halfWidth);
+      this.pos.z = Math.max(street.endZ, this.pos.z);
+    } else if (this.cfg.theme === "savanna" && this.pos.z > 11.2 && Math.abs(oldX) <= 1.55) {
+      this.pos.x = THREE.MathUtils.clamp(this.pos.x, -1.55, 1.55);
+      this.pos.z = Math.min(this.pos.z, 21.5);
+    } else if (b) {
       const dx = this.pos.x - b[0];
       const dz = this.pos.z - b[1];
       const d = Math.hypot(dx, dz);
@@ -104,6 +114,10 @@ export class WalkMover {
         this.pos.x = b[0] + (dx / d) * b[2];
         this.pos.z = b[1] + (dz / d) * b[2];
       }
+    }
+    if (this.cfg.theme === "ocean") {
+      if (oldZ > 13.9) this.pos.x = THREE.MathUtils.clamp(this.pos.x, -3.99, 3.99);
+      Object.assign(this.pos, constrainOcean(this.pos.x, this.pos.z));
     }
     const avoids: [number, number, number, number][] = [];
     if (this.cfg.avoid) avoids.push(this.cfg.avoid);
@@ -138,9 +152,10 @@ export class WalkMover {
       dx /= len;
       dz /= len;
       const speed = (this.cfg.speed ?? 3.3) * (this.run ? 1.75 : 1);
+      const { x, z } = this.pos;
       this.pos.x += dx * speed * dt;
       this.pos.z += dz * speed * dt;
-      this.constrain();
+      this.constrain(x, z);
       this.bobPhase += dt * speed * 2.1;
     }
     this.yaw = this.look?.yaw ?? 0;

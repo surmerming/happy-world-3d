@@ -4,7 +4,7 @@
     "nameEn": "HAPPY WORLD",
     "subtitle": "HAPPY WORLD · 3D GUIDE MAP",
     "searchPlaceholder": "搜索动物、设施或表演…",
-    "rideLabel": "坐小火车游园"
+    "rideLabel": "汪汪小火车"
   },
   "assets": {
     "exterior": "park_exterior.glb",
@@ -28,6 +28,7 @@
       "gate": "interiors/gate.glb",
       "center_lake": "interiors/center_lake.glb",
       "underwater_restaurant": "interiors/underwater_restaurant.glb",
+      "savanna": "interiors/savanna.glb",
       "forest": "interiors/forest.glb",
       "splash_pad": "interiors/splash_pad.glb",
       "cheer_playland": "interiors/cheer_playland.glb",
@@ -64,23 +65,23 @@
       "id": "polar_world", "name": "极地世界", "nameEn": "POLAR WORLD", "category": "ocean",
       "summary": "趴在冰蓝穹顶上的巨型喷水鲸鱼，全园地标建筑。",
       "desc": "蓝色鲸鱼从极地冰原穹顶上探出身躯，头顶喷出高高的水柱，是欢乐天地最醒目的标志。馆内以极地海洋生物为主角，入口在鲸鱼南侧，正对中心湖。",
-      "highlights": ["第一视角逛极地馆", "企鹅冰池与白鲸池", "北极熊母子与冰屋"],
-      "tags": ["鲸鱼", "地标", "极地", "白鲸", "企鹅", "帝企鹅", "北极熊", "海豹", "斑海豹"], "viewDistance": 110,
+      "highlights": ["第一视角逛极地馆", "企鹅冰池与海豹浮冰", "北极熊母子与冰屋"],
+      "tags": ["鲸鱼", "地标", "极地", "企鹅", "帝企鹅", "北极熊", "海豹", "斑海豹"], "viewDistance": 110,
       "interior": "polar_world"
     },
     {
       "id": "ocean_wonder", "name": "海洋奇遇之旅", "nameEn": "OCEAN WONDER", "category": "ocean",
-      "summary": "层叠海浪屋顶下的海洋主题沉浸式展馆。",
-      "desc": "三重海浪从屋顶翻卷而下，中间的玻璃地球悬在浪尖。馆内用环形路线讲述从浅海到深海的奇遇，适合作为海洋主题的第一站。",
-      "highlights": ["第一视角逛海洋馆", "玻璃地球深海生物", "浅海珊瑚礁展区"],
-      "tags": ["海洋", "展馆", "亲子", "玻璃地球"], "viewDistance": 74,
+      "summary": "湖畔的拱顶玻璃长廊。",
+      "desc": "穿过拱门，鲸鲨从巨幅观景窗前游过。西墙的玻璃球里藏着珊瑚礁，东边的水母长廊亮起三种颜色。",
+      "highlights": ["鲸鲨全景窗", "珊瑚玻璃球", "流光水母廊"],
+      "tags": ["海洋", "展馆", "亲子", "玻璃长廊"], "viewDistance": 74,
       "interior": "ocean_wonder"
     },
     {
-      "id": "beluga_theater", "name": "白鲸剧场", "nameEn": "BELUGA THEATER", "category": "ocean",
-      "summary": "新月形背景墙前的白鲸跃水表演。",
-      "desc": "白色新月形背景墙环抱表演池，白鲸明星会在池中跃出水面完成弧线跳跃。弧形顶棚与彩旗看台环绕全场，每场演出约 20 分钟。",
-      "highlights": ["入座看白鲸表演", "同步跃水与喷水绝技", "新月背景墙"],
+      "id": "beluga_theater", "name": "白鲸馆", "nameEn": "BELUGA HALL", "category": "ocean",
+      "summary": "冰川与极光下的双鲸共舞。",
+      "desc": "入口上方，一头白鲸从冰峰间跃起。走进冰晶穹顶，坐上环形看台，看四头白鲸在极光下同步跃水、喷水和穿环。",
+      "highlights": ["入座看白鲸表演", "同步跃水与喷水绝技", "冰川极光舞台"],
       "tags": ["白鲸", "剧场", "表演"], "viewDistance": 78,
       "interior": "beluga_theater"
     },
@@ -141,6 +142,14 @@
       "interior": "forest"
     },
     {
+      "id": "savanna", "name": "草原乐园", "nameEn": "SAVANNA", "category": "nature",
+      "summary": "沿环形木栈道访草原，看长颈鹿、斑马和水塘里的河马。",
+      "desc": "在萌宠牧场站下车，沿出站小路找到长颈鹿门楼，走进草原乐园。环湖木栈道串起金合欢林、象与河马的水塘和独立狮岩，沿途寻找九种动物。",
+      "highlights": ["长颈鹿与斑马群", "象与河马水塘", "狮岩观察点"],
+      "tags": ["草原", "狮子", "大象", "犀牛", "萌宠牧场站"], "viewDistance": 40,
+      "interior": "savanna"
+    },
+    {
       "id": "petting_zoo", "name": "萌宠互动牧场", "nameEn": "PETTING ZOO", "category": "family",
       "summary": "红谷仓、筒仓和围栏牧场里的小羊与羊驼。",
       "desc": "红色谷仓和奶油色筒仓是牧场的标志，围栏里住着绵羊、羊驼和一大堆草垛。这里可以近距离投喂小动物，也是小朋友最喜欢的互动区之一。",
@@ -149,8 +158,8 @@
       "interior": "petting_zoo"
     },
     {
-      "id": "jungle_coaster", "name": "丛林飞龙过山车", "nameEn": "JUNGLE COASTER", "category": "ride",
-      "summary": "在丛林中盘旋起伏的红色轨道过山车。",
+      "id": "jungle_coaster", "name": "汪汪飞援过山车", "nameEn": "PUP RESCUE COASTER", "category": "ride",
+      "summary": "跟着救援小狗沿红色轨道飞越丛林。",
       "desc": "过山车轨道在东北角森林上空盘旋出两个高坡与连续弯道，站台小屋藏在轨道下方。红色轨道穿过绿树时像一条飞龙掠过树梢，是全园最刺激的项目。",
       "highlights": ["第一视角乘坐", "双高坡冲刺", "丛林盘旋弯道"],
       "tags": ["过山车", "刺激", "游乐设施", "乘坐"], "viewDistance": 88,
@@ -182,10 +191,10 @@
     },
     {
       "id": "cinema_5d", "name": "5D 影院", "nameEn": "5D CINEMA", "category": "ride",
-      "summary": "能“走进银幕”的 5D 动感影院，放映《深海奇遇》。",
-      "desc": "影院坐落在中心大街东侧，霓虹灯牌和胶片盘屋顶非常显眼。内部设有动感座椅与环绕灯带，银幕会实时放映深海动画：鲸鱼跃起时座椅震动、水雾喷出，闪电时全场灯光闪烁。",
+      "summary": "能“走进银幕”的 5D 动感影院，放映《敦煌博物》。",
+      "desc": "影院坐落在中心大街东侧，霓虹灯牌和胶片盘屋顶非常显眼。内部设有动感座椅与环绕灯带，银幕实时放映动画：情节起伏时座椅震动、水雾喷出，高光时刻全场灯光闪烁。",
       "highlights": ["真实银幕 VideoTexture", "动感座椅 + 水雾", "5D 时间轴同步特效"],
-      "tags": ["5D", "影院", "电影", "深海奇遇"], "viewDistance": 66,
+      "tags": ["5D", "影院", "电影", "敦煌博物"], "viewDistance": 66,
       "interior": "cinema_5d"
     },
     {
@@ -205,16 +214,16 @@
       "interior": "cheer_playland"
     },
     {
-      "id": "kids_driving_school", "name": "儿童迷你驾校", "nameEn": "KIDS DRIVING SCHOOL", "category": "family",
-      "summary": "迷你柏油环路上的四辆电动小车。",
-      "desc": "小朋友可以在环形迷你马路上驾驶电动小车，沿路有虚线车道线、红绿灯和金色拱门。旁边的管理小屋负责发车和颁发“小驾照”。",
-      "highlights": ["第一视角迷你驾驶", "环形柏油小路", "金色拱门与红绿灯"],
-      "tags": ["驾校", "小车", "儿童", "亲子"], "viewDistance": 58,
+      "id": "kids_driving_school", "name": "汪汪救援卡丁车", "nameEn": "PUP KART", "category": "family",
+      "summary": "和救援小狗驾驶红色卡丁车，和三个小伙伴比拼三圈！",
+      "desc": "赛车会自动前进。左右转向，瞄准蓝色加速带，弯道漂移后松手冲刺，穿过连续弯道，抢先冲过方格终点线！",
+      "highlights": ["四车竞速", "漂移冲刺", "三圈挑战"],
+      "tags": ["卡丁车", "赛车", "驾校", "小车", "儿童", "亲子"], "viewDistance": 58,
       "interior": "kids_driving_school"
     },
     {
       "id": "fossil_dig", "name": "恐龙考古沙地", "nameEn": "FOSSIL DIG & SAND PIT", "category": "family",
-      "summary": "红色遮阳棚下的恐龙骨架沙坑。",
+      "summary": "红黄条纹遮阳棚下，恐龙骨架半埋在沙里。",
       "desc": "白色恐龙骨架半埋在沙坑里，小朋友可以领小刷子和铲子在沙地里“考古”。棚下不晒，旁边还有告示牌和工具桶，是亲子行程里最好的动手环节。",
       "highlights": ["恐龙骨架化石", "沙坑挖掘", "遮阳棚"],
       "tags": ["恐龙", "考古", "沙地", "亲子"], "viewDistance": 56,
@@ -233,8 +242,8 @@
     { "id": "gate", "name": "入口广场站", "nameEn": "ENTRANCE PLAZA", "facility": "gate" },
     { "id": "cinema_5d", "name": "5D影院站", "nameEn": "5D CINEMA", "facility": "cinema_5d" },
     { "id": "family_zone", "name": "亲子乐园站", "nameEn": "FAMILY ZONE", "facility": "fossil_dig" },
-    { "id": "petting_zoo", "name": "萌宠牧场站", "nameEn": "PETTING ZOO", "facility": "petting_zoo" },
-    { "id": "jungle_coaster", "name": "丛林过山车站", "nameEn": "JUNGLE COASTER", "facility": "jungle_coaster" },
+    { "id": "petting_zoo", "name": "萌宠牧场站", "nameEn": "PETTING ZOO", "facility": "petting_zoo", "alternate": "savanna" },
+    { "id": "jungle_coaster", "name": "丛林过山车站", "nameEn": "PUP RESCUE COASTER", "facility": "jungle_coaster" },
     { "id": "polar_world", "name": "极地世界站", "nameEn": "POLAR WORLD", "facility": "polar_world" },
     { "id": "dolphin_theater", "name": "海豚剧场站", "nameEn": "DOLPHIN THEATER", "facility": "dolphin_theater" },
     { "id": "river_rafting", "name": "雨林漂流站", "nameEn": "RIVER RAFTING", "facility": "river_rafting" }
@@ -245,7 +254,7 @@
       "glb": "interiors/cinema_5d.glb",
       "badge": "5D",
       "title": "5D 影院",
-      "titleEn": "DEEP SEA ADVENTURE",
+      "titleEn": "DUNHUANG ADVENTURE",
       "enterLabel": "进入 5D 影院",
       "lighting": "cinema",
       "screen": "SCREEN__main",
@@ -256,8 +265,8 @@
         "overview": "CAM__cinema_5d__overview"
       },
       "mistAnchor": "anchor_mist",
-      "media": "media/cinema-demo.mp4",
-      "film": { "title": "深海奇遇", "titleEn": "THE DEEP SEA ADVENTURE", "duration": 12 },
+      "media": "media/yinaheqiaqia_flower.mp4",
+      "film": { "title": "敦煌博物", "titleEn": "DUNHUANG ADVENTURE", "duration": 183 },
       "timeline": [
         { "at": 3.0, "type": "shake", "duration": 1.0, "intensity": 0.55 },
         { "at": 3.2, "type": "mist", "duration": 1.8 },
@@ -297,8 +306,8 @@
       "kind": "ride",
       "glb": "interiors/coaster.glb",
       "badge": "RIDE",
-      "title": "丛林飞龙过山车",
-      "titleEn": "JUNGLE COASTER",
+      "title": "汪汪飞援过山车",
+      "titleEn": "PUP RESCUE COASTER",
       "enterLabel": "去坐过山车",
       "lighting": "day",
       "cameras": {
@@ -418,11 +427,11 @@
       "kind": "show",
       "glb": "interiors/beluga_theater.glb",
       "badge": "SHOW",
-      "title": "白鲸剧场",
-      "titleEn": "BELUGA THEATER",
-      "enterLabel": "看白鲸表演",
-      "lighting": "day",
-      "intro": "坐进弧形彩旗看台，白鲸明星会在白色新月背景墙前跃出水面、喷水转圈，还会两两同步共舞。",
+      "title": "白鲸馆",
+      "titleEn": "BELUGA HALL",
+      "enterLabel": "进入白鲸馆",
+      "lighting": "ocean",
+      "intro": "冰晶穹顶下，极光在冰川间缓缓流动。看四头白鲸同步跃水、喷水转圈，再两两共舞。",
       "cameras": {
         "seat": "CAM__beluga_theater__seat",
         "overview": "CAM__beluga_theater__overview"
@@ -453,7 +462,7 @@
       "titleEn": "RIVER RAFTING",
       "enterLabel": "去坐雨林漂流",
       "lighting": "day",
-      "intro": "坐上黄色圆艇，沿着全景地图里的河道穿过三座木桥。转过岩壁，看看瀑布从哪一边落下来。",
+      "intro": "从极地雪山的冰瀑旁出发，顺着陡坡冲进山脚的水池，再穿过雨林里的三座木桥。",
       "cameras": {
         "entry": "CAM__river_rafting__entry",
         "overview": "CAM__river_rafting__overview",
@@ -468,6 +477,13 @@
         "overview": "CAM__river_rafting__overview",
         "target": [0, 3.2, 0]
       }
+    },
+    "savanna": {
+      "kind": "walk", "glb": "interiors/savanna.glb", "badge": "WALK",
+      "title": "草原乐园", "titleEn": "SAVANNA", "enterLabel": "走进草原",
+      "intro": "沿木栈道环游草原，寻找九种动物。",
+      "cameras": { "entry": "CAM__savanna__entry" },
+      "walk": { "theme": "savanna", "speed": 3.5, "boundsCircle": [0,0,11.4], "avoid": [0,0,8.65,8.65] }
     },
     "petting_zoo": {
       "kind": "walk",
@@ -558,26 +574,22 @@
     "kids_driving_school": {
       "kind": "ride",
       "glb": "interiors/kids_driving_school.glb",
-      "badge": "DRIVE",
-      "title": "儿童迷你驾校",
-      "titleEn": "KIDS DRIVING SCHOOL",
-      "enterLabel": "去开迷你小车",
+      "badge": "KART",
+      "title": "汪汪救援卡丁车",
+      "titleEn": "PUP KART",
+      "enterLabel": "参加卡丁车比赛",
       "lighting": "day",
-      "intro": "坐进敞篷迷你电动车，沿着环形柏油小路穿过金色拱门与红绿灯，当一回小小驾驶员。",
+      "intro": "和救援小狗驾驶红色卡丁车，漂移加速，三圈决胜！",
       "cameras": {
         "entry": "CAM__kids_driving_school__entry",
         "overview": "CAM__kids_driving_school__overview",
         "seat": "SEAT__drive"
       },
       "ride": {
-        "type": "drive",
+        "type": "kart",
         "seat": "SEAT__drive",
-        "track": "TRACK__drive",
         "carPrefix": "CAR__drive_",
-        "carSpacing": 4.6,
-        "speed": 4.2,
-        "kicker": "KIDS DRIVING SCHOOL · FIRST PERSON",
-        "startLabel": "上车出发",
+        "speed": 10.5,
         "overview": "CAM__kids_driving_school__overview",
         "target": [0, 1.0, 0]
       }
@@ -593,17 +605,15 @@
       "cameras": { "entry": "CAM__ocean_wonder__entry" },
       "walk": {
         "theme": "ocean",
-        "speed": 3.4,
-        "boundsCircle": [0, 0, 20.2],
-        "avoids": [
-          [0, 0.5, 6.3, 6.3],
-          [-13.2, 5.6, 4.6, 3.2]
-        ]
+        "speed": 3.4
       },
       "hotspots": [
-        { "id": "earth", "title": "玻璃地球", "desc": "这颗巨大的玻璃地球里装着一整片海：蝠鲼、海龟、礁鲨和鱼群在里面自由巡游，就像把海洋装进了水晶球。" },
+        { "id": "tank", "title": "深海观景缸", "desc": "沿着长长的玻璃窗走一圈，看看蝠鲼、海龟和礁鲨各自喜欢在哪一层水域活动。" },
         { "id": "manta", "title": "蝠鲼", "desc": "蝠鲼的胸鳍像一对大翅膀，在海里扇动滑翔。它们性情温和，喜欢成群绕着珊瑚礁转圈。" },
-        { "id": "jelly", "title": "水母", "desc": "水母身体里百分之九十五都是水，没有骨头也没有心脏，靠伞盖一伸一缩在海里漂浮。" },
+        { "id": "giant", "title": "鲸鲨", "desc": "快看，背上布满白色斑点的大家伙游过来了！它是鲸鲨，张开大嘴，就能从海水里滤出小小的食物。" },
+        { "id": "moon", "title": "海月水母", "desc": "蓝光下的海月水母，像一把透明的小伞。仔细看看，伞里是不是藏着四片花瓣？" },
+        { "id": "nettle", "title": "太平洋海刺水母", "desc": "看那顶橙红色的伞，下面拖着长长的触手。伞盖一收一放，触手也跟着水流摆动。" },
+        { "id": "egg", "title": "荷包蛋水母", "desc": "圆圆的伞盖中间鼓着一颗金黄色的蛋黄。看看伞盖下面，还能找到一串串紫色的小圆点吗？" },
         { "id": "shark", "title": "礁鲨", "desc": "礁鲨是海洋里的游泳健将，能不断换牙：前排牙齿掉了，后面的新牙马上补上。" },
         { "id": "coral", "title": "珊瑚礁", "desc": "珊瑚礁被叫作“海洋雨林”，虽然面积不大，却养育了四分之一的海洋生物。" }
       ]
@@ -631,7 +641,6 @@
       },
       "hotspots": [
         { "id": "penguin", "title": "企鹅", "desc": "帝企鹅是南极的游泳高手，翅膀变成了船桨一样的鳍。它们在冰面上摇摇摆摆，一跳进水里就变得飞快。" },
-        { "id": "beluga", "title": "白鲸", "desc": "白鲸额头有一块圆鼓鼓的“额隆”，能发出各种声音，还会用不同的叫声和同伴聊天，被称为“海洋金丝雀”。" },
         { "id": "seal", "at": [11.5, 1.55, -3.2], "title": "海豹", "desc": "看看浮冰上的海豹。沿着圆圆的鼻尖往两边找，你能看见它细细的胡须吗？再看看身体两侧，找找它的前鳍。" },
         { "id": "bear", "title": "北极熊", "desc": "北极熊的毛发其实是透明的，看起来白是因为光线散射；厚厚的脂肪和密密的绒毛帮它在冰天雪地里保暖。" },
         { "id": "igloo", "title": "雪屋", "desc": "因纽特人用压实的雪块砌成圆顶雪屋，雪块之间的空气能挡住寒风，屋里比外面暖和得多。" },
@@ -693,7 +702,7 @@
         "overview": "CAM__center_lake__overview",
         "duration": 40,
         "waterY": 0.46,
-        "pool": [0, -2, 18.2, 16],
+        "pool": [0, -2, 38, 23],
         "lookAt": [0, 4.2, -2],
         "acts": [
           { "at": 0, "name": "喷泉迎宾" },
@@ -857,7 +866,7 @@
       "titleEn": "FOSSIL DIG & SAND PIT",
       "enterLabel": "去恐龙考古沙地",
       "lighting": "day",
-      "intro": "钻进红色大遮阳棚下的考古沙坑：白色恐龙骨架半埋在沙里，拿起小刷子轻轻刷一刷，再到沙坑角落找一找隐藏的小化石。",
+      "intro": "钻进红黄条纹遮阳棚下的考古沙坑：白色恐龙骨架半埋在沙里，拿起小刷子轻轻刷一刷，再到沙坑角落找一找隐藏的小化石。",
       "cameras": { "entry": "CAM__fossil_dig__entry" },
       "walk": {
         "theme": "fossil",
@@ -873,10 +882,10 @@
       },
       "hotspots": [
         { "id": "skeleton", "title": "恐龙骨架", "desc": "这具恐龙骨架有一间教室那么长：弧形的脊椎、一排排肋骨和粗壮的腿骨都半埋在沙里。它可能是一只吃植物的蜥脚类恐龙。" },
-        { "id": "skull", "title": "恐龙头骨", "desc": "恐龙的个头骨上留着大大的眼眶和鼻孔，嘴里还排列着一颗颗小牙齿。科学家能从头骨猜出它吃什么、有多重。" },
+        { "id": "skull", "title": "恐龙头骨", "desc": "恐龙的头骨上留着大大的眼眶和鼻孔，嘴里还排列着一颗颗小牙齿。科学家能从头骨猜出它吃什么、有多重。" },
         { "id": "tools", "title": "考古小工具", "desc": "考古用小刷子、小铲子和放大镜都放在工具桶里。真正的考古学家也是这样一点点刷、一点点挖，急不得。" },
         { "id": "treasure", "title": "沙坑寻宝", "desc": "沙坑角落里还藏着几块小骨头和亮晶晶的琥珀，拿起小刷子轻轻刷开沙子，看看你能找到多少宝贝。" },
-        { "id": "canopy", "title": "红色遮阳棚", "desc": "红色大遮阳棚由四根木柱撑起，棚下垂着波浪花边和彩旗，把太阳挡在外面，小朋友在沙坑里玩多久都不会晒。" }
+        { "id": "canopy", "title": "条纹遮阳棚", "desc": "红黄条纹遮阳棚由四根木柱撑起，棚下挂着一串小灯。站在入口，从左往右找找恐龙的尾巴、肋骨和头骨。" }
       ]
     },
     "family_service": {

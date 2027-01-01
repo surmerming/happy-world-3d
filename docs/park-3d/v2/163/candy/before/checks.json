@@ -1,0 +1,52 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 6154557
+  },
+  {
+    "quality": "high",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 7516672
+  },
+  {
+    "quality": "high",
+    "name": "street",
+    "eye": [
+      83,
+      3,
+      39
+    ],
+    "triangles": 7006834
+  },
+  {
+    "quality": "high",
+    "name": "bubbles",
+    "eye": [
+      89,
+      3,
+      69
+    ],
+    "triangles": 7908232
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      103,
+      5,
+      45
+    ],
+    "triangles": 8122623
+  }
+]

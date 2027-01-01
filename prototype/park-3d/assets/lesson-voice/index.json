@@ -1,228 +1,597 @@
 {
- "speaker": "vivian",
+ "model": "Qwen3-TTS-1.7B-Base",
+ "speaker": "mixed",
  "clips": {
   "aquarium-whale_shark-ask": {
    "file": "aquarium-whale_shark-ask.mp3",
-   "dur": 5.08,
+   "dur": 10.71,
+   "speaker": "boy",
    "theme": "aquarium",
    "id": "whale_shark",
    "part": "ask"
   },
   "aquarium-whale_shark-explain": {
    "file": "aquarium-whale_shark-explain.mp3",
-   "dur": 9.92,
+   "dur": 11.48,
+   "speaker": "girl",
    "theme": "aquarium",
    "id": "whale_shark",
    "part": "explain"
   },
   "aviary-conure-ask": {
    "file": "aviary-conure-ask.mp3",
-   "dur": 8.22,
+   "dur": 13.04,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "conure",
    "part": "ask"
   },
   "aviary-conure-explain": {
    "file": "aviary-conure-explain.mp3",
-   "dur": 3.88,
+   "dur": 7.27,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "conure",
    "part": "explain"
   },
   "aviary-hornbill-ask": {
    "file": "aviary-hornbill-ask.mp3",
-   "dur": 5.59,
+   "dur": 11.36,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "hornbill",
    "part": "ask"
   },
   "aviary-hornbill-explain": {
    "file": "aviary-hornbill-explain.mp3",
-   "dur": 3.34,
+   "dur": 4.94,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "hornbill",
    "part": "explain"
   },
   "aviary-lorikeet-ask": {
    "file": "aviary-lorikeet-ask.mp3",
-   "dur": 3.89,
+   "dur": 9.88,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "lorikeet",
    "part": "ask"
   },
   "aviary-lorikeet-explain": {
    "file": "aviary-lorikeet-explain.mp3",
-   "dur": 5.15,
+   "dur": 4.85,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "lorikeet",
    "part": "explain"
   },
   "aviary-pelican-ask": {
    "file": "aviary-pelican-ask.mp3",
-   "dur": 4.47,
+   "dur": 9.49,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "pelican",
    "part": "ask"
   },
   "aviary-pelican-explain": {
    "file": "aviary-pelican-explain.mp3",
-   "dur": 3.44,
+   "dur": 4.81,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "pelican",
    "part": "explain"
   },
   "aviary-swan-ask": {
    "file": "aviary-swan-ask.mp3",
-   "dur": 4.99,
+   "dur": 7.87,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "swan",
    "part": "ask"
   },
   "aviary-swan-explain": {
    "file": "aviary-swan-explain.mp3",
-   "dur": 5.07,
+   "dur": 5.51,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "swan",
    "part": "explain"
   },
   "aviary-toucan-ask": {
    "file": "aviary-toucan-ask.mp3",
-   "dur": 3.91,
+   "dur": 7.7,
+   "speaker": "boy",
    "theme": "aviary",
    "id": "toucan",
    "part": "ask"
   },
   "aviary-toucan-explain": {
    "file": "aviary-toucan-explain.mp3",
-   "dur": 2.81,
+   "dur": 3.84,
+   "speaker": "girl",
    "theme": "aviary",
    "id": "toucan",
    "part": "explain"
   },
   "farm-goat-ask": {
    "file": "farm-goat-ask.mp3",
-   "dur": 5.32,
+   "dur": 8.47,
+   "speaker": "boy",
    "theme": "farm",
    "id": "goat",
    "part": "ask"
   },
   "farm-goat-explain": {
    "file": "farm-goat-explain.mp3",
-   "dur": 3.58,
+   "dur": 6.21,
+   "speaker": "girl",
    "theme": "farm",
    "id": "goat",
    "part": "explain"
   },
   "farm-rabbit-ask": {
    "file": "farm-rabbit-ask.mp3",
-   "dur": 5.37,
+   "dur": 11.33,
+   "speaker": "boy",
    "theme": "farm",
    "id": "rabbit",
    "part": "ask"
   },
   "farm-rabbit-explain": {
    "file": "farm-rabbit-explain.mp3",
-   "dur": 3.2,
+   "dur": 4.08,
+   "speaker": "girl",
    "theme": "farm",
    "id": "rabbit",
    "part": "explain"
   },
   "forest-butterfly-ask": {
    "file": "forest-butterfly-ask.mp3",
-   "dur": 5.6,
+   "dur": 9.93,
+   "speaker": "boy",
    "theme": "forest",
    "id": "butterfly",
    "part": "ask"
   },
   "forest-butterfly-explain": {
    "file": "forest-butterfly-explain.mp3",
-   "dur": 5.28,
+   "dur": 6.57,
+   "speaker": "girl",
    "theme": "forest",
    "id": "butterfly",
    "part": "explain"
   },
-  "ocean-jelly-ask": {
-   "file": "ocean-jelly-ask.mp3",
-   "dur": 5.36,
+  "ocean-nettle-ask": {
+   "file": "ocean-nettle-ask.mp3",
+   "dur": 11.03,
+   "speaker": "boy",
    "theme": "ocean",
    "id": "jelly",
    "part": "ask"
   },
-  "ocean-jelly-explain": {
-   "file": "ocean-jelly-explain.mp3",
-   "dur": 3.27,
+  "ocean-nettle-explain": {
+   "file": "ocean-nettle-explain.mp3",
+   "dur": 5.86,
+   "speaker": "girl",
    "theme": "ocean",
    "id": "jelly",
    "part": "explain"
   },
   "polar-bear-ask": {
    "file": "polar-bear-ask.mp3",
-   "dur": 6.02,
+   "dur": 12.05,
+   "speaker": "boy",
    "theme": "polar",
    "id": "bear",
    "part": "ask"
   },
   "polar-bear-explain": {
    "file": "polar-bear-explain.mp3",
-   "dur": 4.84,
+   "dur": 8.3,
+   "speaker": "girl",
    "theme": "polar",
    "id": "bear",
    "part": "explain"
   },
   "polar-beluga-ask": {
    "file": "polar-beluga-ask.mp3",
-   "dur": 4.34,
+   "dur": 9.41,
+   "speaker": "boy",
    "theme": "polar",
    "id": "beluga",
    "part": "ask"
   },
   "polar-beluga-explain": {
    "file": "polar-beluga-explain.mp3",
-   "dur": 6.6,
+   "dur": 9.37,
+   "speaker": "girl",
    "theme": "polar",
    "id": "beluga",
    "part": "explain"
   },
   "polar-penguin-ask": {
    "file": "polar-penguin-ask.mp3",
-   "dur": 6.04,
+   "dur": 10.21,
+   "speaker": "boy",
    "theme": "polar",
    "id": "penguin",
    "part": "ask"
   },
   "polar-penguin-explain": {
    "file": "polar-penguin-explain.mp3",
-   "dur": 6.03,
+   "dur": 6.92,
+   "speaker": "girl",
    "theme": "polar",
    "id": "penguin",
    "part": "explain"
   },
   "polar-seal-ask": {
    "file": "polar-seal-ask.mp3",
-   "dur": 5.65,
+   "dur": 11.06,
+   "speaker": "boy",
    "theme": "polar",
    "id": "seal",
    "part": "ask"
   },
   "polar-seal-explain": {
    "file": "polar-seal-explain.mp3",
-   "dur": 4.6,
+   "dur": 7.54,
+   "speaker": "girl",
    "theme": "polar",
    "id": "seal",
    "part": "explain"
   },
   "restaurant-fish-ask": {
    "file": "restaurant-fish-ask.mp3",
-   "dur": 5.85,
+   "dur": 11.2,
+   "speaker": "boy",
    "theme": "restaurant",
    "id": "fish",
    "part": "ask"
   },
   "restaurant-fish-explain": {
    "file": "restaurant-fish-explain.mp3",
-   "dur": 4.15,
+   "dur": 6.27,
+   "speaker": "girl",
    "theme": "restaurant",
    "id": "fish",
+   "part": "explain"
+  },
+  "forest-giant-panda-ask": {
+   "file": "forest-giant-panda-ask.mp3",
+   "dur": 8.19,
+   "speaker": "boy",
+   "theme": "forest",
+   "id": "giant-panda",
+   "part": "ask"
+  },
+  "forest-giant-panda-explain": {
+   "file": "forest-giant-panda-explain.mp3",
+   "dur": 4.64,
+   "speaker": "girl",
+   "theme": "forest",
+   "id": "giant-panda",
+   "part": "explain"
+  },
+  "forest-koala-ask": {
+   "file": "forest-koala-ask.mp3",
+   "dur": 8.93,
+   "speaker": "boy",
+   "theme": "forest",
+   "id": "koala",
+   "part": "ask"
+  },
+  "forest-koala-explain": {
+   "file": "forest-koala-explain.mp3",
+   "dur": 3.97,
+   "speaker": "girl",
+   "theme": "forest",
+   "id": "koala",
+   "part": "explain"
+  },
+  "forest-golden-snub-nosed-monkey-ask": {
+   "file": "forest-golden-snub-nosed-monkey-ask.mp3",
+   "dur": 7.93,
+   "speaker": "boy",
+   "theme": "forest",
+   "id": "golden-snub-nosed-monkey",
+   "part": "ask"
+  },
+  "forest-golden-snub-nosed-monkey-explain": {
+   "file": "forest-golden-snub-nosed-monkey-explain.mp3",
+   "dur": 3.59,
+   "speaker": "girl",
+   "theme": "forest",
+   "id": "golden-snub-nosed-monkey",
+   "part": "explain"
+  },
+  "polar-arctic-fox-ask": {
+   "file": "polar-arctic-fox-ask.mp3",
+   "dur": 7.49,
+   "speaker": "boy",
+   "theme": "polar",
+   "id": "arctic-fox",
+   "part": "ask"
+  },
+  "polar-arctic-fox-explain": {
+   "file": "polar-arctic-fox-explain.mp3",
+   "dur": 4.79,
+   "speaker": "girl",
+   "theme": "polar",
+   "id": "arctic-fox",
+   "part": "explain"
+  },
+  "polar-walrus-ask": {
+   "file": "polar-walrus-ask.mp3",
+   "dur": 7.42,
+   "speaker": "boy",
+   "theme": "polar",
+   "id": "walrus",
+   "part": "ask"
+  },
+  "polar-walrus-explain": {
+   "file": "polar-walrus-explain.mp3",
+   "dur": 4.11,
+   "speaker": "girl",
+   "theme": "polar",
+   "id": "walrus",
+   "part": "explain"
+  },
+  "farm-capybara-ask": {
+   "file": "farm-capybara-ask.mp3",
+   "dur": 8.84,
+   "speaker": "boy",
+   "theme": "farm",
+   "id": "capybara",
+   "part": "ask"
+  },
+  "farm-capybara-explain": {
+   "file": "farm-capybara-explain.mp3",
+   "dur": 5.79,
+   "speaker": "girl",
+   "theme": "farm",
+   "id": "capybara",
+   "part": "explain"
+  },
+  "farm-aldabra-giant-tortoise-ask": {
+   "file": "farm-aldabra-giant-tortoise-ask.mp3",
+   "dur": 8.21,
+   "speaker": "boy",
+   "theme": "farm",
+   "id": "aldabra-giant-tortoise",
+   "part": "ask"
+  },
+  "farm-aldabra-giant-tortoise-explain": {
+   "file": "farm-aldabra-giant-tortoise-explain.mp3",
+   "dur": 4.11,
+   "speaker": "girl",
+   "theme": "farm",
+   "id": "aldabra-giant-tortoise",
+   "part": "explain"
+  },
+  "aviary-black-necked-swan-ask": {
+   "file": "aviary-black-necked-swan-ask.mp3",
+   "dur": 7.16,
+   "speaker": "boy",
+   "theme": "aviary",
+   "id": "black-necked-swan",
+   "part": "ask"
+  },
+  "aviary-black-necked-swan-explain": {
+   "file": "aviary-black-necked-swan-explain.mp3",
+   "dur": 4.17,
+   "speaker": "girl",
+   "theme": "aviary",
+   "id": "black-necked-swan",
+   "part": "explain"
+  },
+  "aviary-emu-ask": {
+   "file": "aviary-emu-ask.mp3",
+   "dur": 9.76,
+   "speaker": "boy",
+   "theme": "aviary",
+   "id": "emu",
+   "part": "ask"
+  },
+  "aviary-emu-explain": {
+   "file": "aviary-emu-explain.mp3",
+   "dur": 4.04,
+   "speaker": "girl",
+   "theme": "aviary",
+   "id": "emu",
+   "part": "explain"
+  },
+  "aquarium-scalloped-hammerhead-ask": {
+   "file": "aquarium-scalloped-hammerhead-ask.mp3",
+   "dur": 7.05,
+   "speaker": "boy",
+   "theme": "aquarium",
+   "id": "scalloped-hammerhead",
+   "part": "ask"
+  },
+  "aquarium-scalloped-hammerhead-explain": {
+   "file": "aquarium-scalloped-hammerhead-explain.mp3",
+   "dur": 5.16,
+   "speaker": "girl",
+   "theme": "aquarium",
+   "id": "scalloped-hammerhead",
+   "part": "explain"
+  },
+  "ocean-horned-sea-star-ask": {
+   "file": "ocean-horned-sea-star-ask.mp3",
+   "dur": 8.26,
+   "speaker": "boy",
+   "theme": "ocean",
+   "id": "horned-sea-star",
+   "part": "ask"
+  },
+  "ocean-horned-sea-star-explain": {
+   "file": "ocean-horned-sea-star-explain.mp3",
+   "dur": 4.45,
+   "speaker": "girl",
+   "theme": "ocean",
+   "id": "horned-sea-star",
+   "part": "explain"
+  },
+  "ocean-sea-urchin-ask": {
+   "file": "ocean-sea-urchin-ask.mp3",
+   "dur": 8.7,
+   "speaker": "boy",
+   "theme": "ocean",
+   "id": "sea-urchin",
+   "part": "ask"
+  },
+  "ocean-sea-urchin-explain": {
+   "file": "ocean-sea-urchin-explain.mp3",
+   "dur": 4.55,
+   "speaker": "girl",
+   "theme": "ocean",
+   "id": "sea-urchin",
+   "part": "explain"
+  },
+  "savanna-giraffe-ask": {
+   "file": "savanna-giraffe-ask.mp3",
+   "dur": 8.56,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "giraffe",
+   "part": "ask"
+  },
+  "savanna-giraffe-explain": {
+   "file": "savanna-giraffe-explain.mp3",
+   "dur": 4.35,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "giraffe",
+   "part": "explain"
+  },
+  "savanna-zebra-ask": {
+   "file": "savanna-zebra-ask.mp3",
+   "dur": 9.3,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "zebra",
+   "part": "ask"
+  },
+  "savanna-zebra-explain": {
+   "file": "savanna-zebra-explain.mp3",
+   "dur": 5.74,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "zebra",
+   "part": "explain"
+  },
+  "savanna-white-rhino-ask": {
+   "file": "savanna-white-rhino-ask.mp3",
+   "dur": 8.84,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "white-rhino",
+   "part": "ask"
+  },
+  "savanna-white-rhino-explain": {
+   "file": "savanna-white-rhino-explain.mp3",
+   "dur": 5.51,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "white-rhino",
+   "part": "explain"
+  },
+  "savanna-asian-elephant-ask": {
+   "file": "savanna-asian-elephant-ask.mp3",
+   "dur": 8.84,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "asian-elephant",
+   "part": "ask"
+  },
+  "savanna-asian-elephant-explain": {
+   "file": "savanna-asian-elephant-explain.mp3",
+   "dur": 4.12,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "asian-elephant",
+   "part": "explain"
+  },
+  "savanna-hippopotamus-ask": {
+   "file": "savanna-hippopotamus-ask.mp3",
+   "dur": 10.13,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "hippopotamus",
+   "part": "ask"
+  },
+  "savanna-hippopotamus-explain": {
+   "file": "savanna-hippopotamus-explain.mp3",
+   "dur": 7.12,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "hippopotamus",
+   "part": "explain"
+  },
+  "savanna-african-lion-ask": {
+   "file": "savanna-african-lion-ask.mp3",
+   "dur": 9.73,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "african-lion",
+   "part": "ask"
+  },
+  "savanna-african-lion-explain": {
+   "file": "savanna-african-lion-explain.mp3",
+   "dur": 4.21,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "african-lion",
+   "part": "explain"
+  },
+  "savanna-ostrich-ask": {
+   "file": "savanna-ostrich-ask.mp3",
+   "dur": 8.55,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "ostrich",
+   "part": "ask"
+  },
+  "savanna-ostrich-explain": {
+   "file": "savanna-ostrich-explain.mp3",
+   "dur": 6.08,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "ostrich",
+   "part": "explain"
+  },
+  "savanna-oryx-ask": {
+   "file": "savanna-oryx-ask.mp3",
+   "dur": 8.61,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "oryx",
+   "part": "ask"
+  },
+  "savanna-oryx-explain": {
+   "file": "savanna-oryx-explain.mp3",
+   "dur": 3.81,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "oryx",
+   "part": "explain"
+  },
+  "savanna-meerkat-ask": {
+   "file": "savanna-meerkat-ask.mp3",
+   "dur": 8.84,
+   "speaker": "boy",
+   "theme": "savanna",
+   "id": "meerkat",
+   "part": "ask"
+  },
+  "savanna-meerkat-explain": {
+   "file": "savanna-meerkat-explain.mp3",
+   "dur": 5.78,
+   "speaker": "girl",
+   "theme": "savanna",
+   "id": "meerkat",
    "part": "explain"
   }
  }

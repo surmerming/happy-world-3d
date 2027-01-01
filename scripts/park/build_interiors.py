@@ -71,7 +71,7 @@ def main():
         reset_scene()
         fn()
         import pavilion
-        if name.endswith("_theater") or name=="center_lake":
+        if name in ("dolphin_theater", "sea_lion_theater", "center_lake"):
             pavilion.theater(name)
         if name=="kids_driving_school":
             pavilion.village()

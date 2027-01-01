@@ -1,0 +1,54 @@
+{
+ "model": "Qwen3-TTS-1.7B-Base",
+ "speaker": "girl",
+ "clips": {
+  "gate": {
+   "file": "gate.mp3",
+   "dur": 3.08,
+   "speaker": "girl",
+   "text": "下一站，入口广场站。"
+  },
+  "cinema_5d": {
+   "file": "cinema_5d.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，五迪影院站。"
+  },
+  "family_zone": {
+   "file": "family_zone.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，亲子乐园站。"
+  },
+  "petting_zoo": {
+   "file": "petting_zoo.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，萌宠牧场站。"
+  },
+  "jungle_coaster": {
+   "file": "jungle_coaster.mp3",
+   "dur": 3.48,
+   "speaker": "girl",
+   "text": "下一站，丛林过山车站。"
+  },
+  "polar_world": {
+   "file": "polar_world.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，极地世界站。"
+  },
+  "dolphin_theater": {
+   "file": "dolphin_theater.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，海豚剧场站。"
+  },
+  "river_rafting": {
+   "file": "river_rafting.mp3",
+   "dur": 3.06,
+   "speaker": "girl",
+   "text": "下一站，雨林漂流站。"
+  }
+ }
+}

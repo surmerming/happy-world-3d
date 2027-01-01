@@ -1,3 +1,4 @@
+import { tr } from "../../locale";
 /* 5D 影院控制器：VideoTexture 银幕 + 动感座椅 + 水雾 + 5D 时间轴特效。 */
 import * as THREE from "three";
 import { easeInOut, type InteriorContext, type InteriorController } from "../common";
@@ -9,7 +10,17 @@ type Phase = "loading" | "idle" | "seating" | "playing" | "paused" | "ended";
 
 export class CinemaController implements InteriorController {
   private ctx!: InteriorContext;
-  private screen: THREE.Mesh | null = null;
+  private effects = false;
+  private immersive = false;
+  private hideTimer = 0;
+  private screenSize = new THREE.Vector3();
+  private projection?: THREE.Mesh;
+  private readonly fitFilm = () => {
+    const video = this.video;
+    if (!video?.videoWidth || !video.videoHeight || !this.projection) return;
+    const scale = Math.min(this.screenSize.x / video.videoWidth, this.screenSize.y / video.videoHeight);
+    this.projection.scale.set(video.videoWidth * scale, video.videoHeight * scale, 1);
+  };
   private seats: THREE.Object3D | null = null;
   private video: HTMLVideoElement | null = null;
   private videoTexture: THREE.VideoTexture | null = null;
@@ -37,27 +48,63 @@ export class CinemaController implements InteriorController {
   private elProgress: HTMLElement | null = null;
   private elTime: HTMLElement | null = null;
   private elPlayBtn: HTMLButtonElement | null = null;
-  private elHint: HTMLElement | null = null;
+
   private elEnd: HTMLElement | null = null;
   private readonly onEnded = () => {
+    this.setImmersive(false);
+    this.resetEffects();
     this.phase = "ended";
     this.updatePlaybarUi();
     if (this.elEnd) this.elEnd.hidden = false;
   };
-  private readonly onPlayState = () => this.updatePlaybarUi();
+  private readonly onPlayState = () => {
+    if (!this.video || this.video.ended) return;
+    if (this.video.paused) this.resetEffects();
+    this.phase = this.video.paused ? "paused" : "playing";
+    this.updatePlaybarUi();
+    this.showReturn();
+  };
+  private readonly showReturn = () => {
+    window.clearTimeout(this.hideTimer);
+    this.ctx.root.classList.remove("cinema-quiet");
+    if (this.immersive && !this.video?.paused) {
+      this.hideTimer = window.setTimeout(() => this.ctx.root.classList.add("cinema-quiet"), 2600);
+    }
+  };
+  private readonly onKey = (event: KeyboardEvent) => {
+    if (!this.immersive || event.key !== "Escape") return;
+    event.stopImmediatePropagation();
+    if (!event.repeat) this.setImmersive(false);
+  };
+  private setImmersive(enabled: boolean): void {
+    if (!this.video || enabled === this.immersive) return;
+    this.immersive = enabled;
+    this.resetEffects();
+    this.ctx.root.classList.toggle("cinema-immersive", enabled);
+    this.video.controls = enabled;
+    // 在原生播放器里拖动进度后，跳过已经过去的闪光事件。
+    if (!enabled) {
+      const time = this.video.currentTime;
+      this.fired = this.events.map(event => event.at <= time);
+    }
+    this.showReturn();
+  }
   private readonly onClick = (ev: MouseEvent) => {
     const target = (ev.target as HTMLElement).closest("[data-act]") as HTMLElement | null;
     if (!target) return;
     const act = target.dataset.act;
-    if (act === "seat") void this.startSeating();
+    if (act === "seat") this.startSeating();
     else if (act === "exit") this.ctx.exit();
     else if (act === "toggle") this.togglePlay();
-    else if (act === "replay") void this.replay();
+    else if (act === "replay") this.replay();
+    else if (act === "immerse" || act === "return") this.setImmersive(act === "immerse");
+    else if (act === "effects") {
+      this.effects = !this.effects;
+      target.setAttribute("aria-pressed", String(this.effects));
+      target.textContent = this.effects ? tr("动感开", "Motion on") : tr("动感关", "Motion off");
+      this.resetEffects();
+    }
   };
-  private readonly onDblClick = () => {
-    if (this.phase === "paused") this.togglePlay();
-  };
-
   mount(ctx: InteriorContext): void {
     this.ctx = ctx;
     const { scene, camera, glb, cfg, baseUrl } = ctx;
@@ -84,13 +131,20 @@ export class CinemaController implements InteriorController {
     }
 
     const screenObj = cfg.screen ? glb.getObjectByName(cfg.screen) : null;
-    if ((screenObj as THREE.Mesh)?.isMesh) this.screen = screenObj as THREE.Mesh;
+
     this.seats = (cfg.motion ? glb.getObjectByName(cfg.motion) : null) ?? null;
     const mistAnchor = new THREE.Vector3(0, 1, -6.5);
     const mistObj = cfg.mistAnchor ? glb.getObjectByName(cfg.mistAnchor) : null;
     if (mistObj) mistAnchor.copy(mistObj.getWorldPosition(new THREE.Vector3()));
     const screenCenter = new THREE.Vector3(0, 5, -9);
-    if (this.screen) new THREE.Box3().setFromObject(this.screen).getCenter(screenCenter);
+    if (screenObj instanceof THREE.Mesh) {
+      const bounds = new THREE.Box3().setFromObject(screenObj);
+      bounds.getSize(this.screenSize);
+      bounds.getCenter(screenCenter);
+      // 弧幕作为黑色遮幅，影片在弧幕最前沿的平面上等比放映，避免边缘变形。
+      screenCenter.z = bounds.max.z + 0.01;
+      screenObj.material = new THREE.MeshBasicMaterial({ color: 0, side: THREE.DoubleSide });
+    }
 
     const camEntry = glb.getObjectByName(cfg.cameras.entry ?? "");
     const camSeat = glb.getObjectByName(cfg.cameras.seat ?? "");
@@ -98,7 +152,7 @@ export class CinemaController implements InteriorController {
     this.seatPos.copy(camSeat ? camSeat.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 2.3, 4.9));
     this.entryLook.copy(screenCenter);
     this.seatLook.copy(screenCenter);
-    this.seatLook.y = screenCenter.y - 0.35;
+    this.seatPos.y = screenCenter.y;
     this.camPos.copy(this.entryPos);
     this.camLook.copy(this.entryLook);
     camera.position.copy(this.camPos);
@@ -113,11 +167,14 @@ export class CinemaController implements InteriorController {
     this.video = video;
     this.videoTexture = new THREE.VideoTexture(video);
     this.videoTexture.colorSpace = THREE.SRGBColorSpace;
-    this.videoTexture.flipY = false;
+
     this.videoTexture.minFilter = THREE.LinearFilter;
     this.videoTexture.magFilter = THREE.LinearFilter;
-    if (this.screen) {
-      this.screen.material = new THREE.MeshBasicMaterial({ map: this.videoTexture, toneMapped: false, side: THREE.DoubleSide });
+    if (screenObj) {
+      const material = new THREE.MeshBasicMaterial({ map: this.videoTexture, toneMapped: false });
+      this.projection = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+      this.projection.position.copy(screenCenter);
+      scene.add(this.projection);
     }
     this.spill = new THREE.PointLight(0x9fd8ff, this.baseSpill, 42, 1.6);
     this.spill.position.set(0, 4.8, -5.2);
@@ -132,21 +189,27 @@ export class CinemaController implements InteriorController {
     video.addEventListener("play", this.onPlayState);
     video.addEventListener("pause", this.onPlayState);
 
-    const dom = buildCinemaDom(ctx.content, cfg.film ?? { title: "深海奇遇", titleEn: "THE DEEP SEA ADVENTURE", duration: 12 });
+    const dom = buildCinemaDom(ctx.content, cfg.film ?? { title: tr("深海奇遇", "Deep Sea Adventure"), titleEn: "THE DEEP SEA ADVENTURE", duration: 12 });
     this.flashEl = dom.flashEl;
     this.elIntro = dom.elIntro;
     this.elPlaybar = dom.elPlaybar;
     this.elProgress = dom.elProgress;
     this.elTime = dom.elTime;
     this.elPlayBtn = dom.elPlayBtn;
-    this.elHint = dom.elHint;
+    video.className = "cinema-film";
+    ctx.content.prepend(video);
+    video.addEventListener("resize", this.fitFilm);
+    video.addEventListener("loadedmetadata", this.fitFilm);
+    ctx.content.addEventListener("pointermove", this.showReturn);
+    ctx.content.addEventListener("pointerdown", this.showReturn);
+    window.addEventListener("keydown", this.onKey, true);
     this.elEnd = dom.elEnd;
     ctx.content.addEventListener("click", this.onClick);
-    ctx.content.addEventListener("dblclick", this.onDblClick);
+
     this.phase = "idle";
   }
 
-  private async startSeating(): Promise<void> {
+  private startSeating(): void {
     if (this.phase !== "idle") return;
     this.phase = "seating";
     if (this.elIntro) this.elIntro.classList.add("leaving");
@@ -158,37 +221,16 @@ export class CinemaController implements InteriorController {
       fromLook: this.camLook.clone(),
       toLook: this.seatLook.clone(),
     };
-    window.setTimeout(() => {
-      if (this.phase !== "seating") return;
-      if (this.elIntro) this.elIntro.hidden = true;
-      if (this.elPlaybar) this.elPlaybar.hidden = false;
-      if (this.elHint) this.elHint.classList.add("show");
-      window.setTimeout(() => this.elHint?.classList.remove("show"), 3600);
-      void this.beginPlayback();
-    }, 1150);
   }
 
-  private async beginPlayback(): Promise<void> {
-    const video = this.video;
-    if (!video) return;
-    this.fired = this.events.map(() => false);
-    this.EventsReset();
-    video.currentTime = 0;
-    try {
-      await video.play();
-    } catch {
-      video.muted = true;
-      try {
-        await video.play();
-      } catch {
-        this.phase = "paused";
-      }
-    }
-    if (this.phase !== "ended") this.phase = "playing";
-    this.updatePlaybarUi();
+  private play(): void {
+    // 浏览器拦截延迟播放时，让观众点击播放，避免自动静音。
+    void this.video?.play().catch(() => {
+      if (this.video?.paused) this.onPlayState();
+    });
   }
 
-  private EventsReset(): void {
+  private resetEffects(): void {
     this.flash = null;
     if (this.flashEl) this.flashEl.style.opacity = "0";
     this.mist?.reset();
@@ -197,39 +239,24 @@ export class CinemaController implements InteriorController {
   private togglePlay(): void {
     const video = this.video;
     if (!video) return;
-    if (video.paused) {
-      if (video.ended) {
-        video.currentTime = 0;
-        this.fired = this.events.map(() => false);
-      }
-      void video.play();
-      this.phase = "playing";
-    } else {
-      video.pause();
-      this.phase = "paused";
-    }
-    this.updatePlaybarUi();
+    if (video.ended) this.replay();
+    else if (video.paused) this.play();
+    else video.pause();
   }
 
-  private async replay(): Promise<void> {
+  private replay(): void {
     if (this.elEnd) this.elEnd.hidden = true;
     if (!this.video) return;
     this.video.currentTime = 0;
     this.fired = this.events.map(() => false);
-    this.EventsReset();
-    try {
-      await this.video.play();
-    } catch {
-      /* ignore */
-    }
-    this.phase = "playing";
-    this.updatePlaybarUi();
+    this.resetEffects();
+    this.play();
   }
 
   private updatePlaybarUi(): void {
     const video = this.video;
     if (!video) return;
-    if (this.elPlayBtn) this.elPlayBtn.textContent = video.paused ? "播放" : "暂停";
+    if (this.elPlayBtn) this.elPlayBtn.textContent = video.paused ? tr("播放", "Play") : tr("暂停", "Pause");
   }
 
   private fireEvent(ev: TimedEvent): void {
@@ -247,23 +274,31 @@ export class CinemaController implements InteriorController {
     const video = this.video;
     const vt = video?.currentTime ?? 0;
 
+    const active = this.effects && !this.immersive && this.phase === "playing" && !video?.paused;
     if (this.phase === "playing" || this.phase === "paused") {
       for (let i = 0; i < this.events.length; i++) {
         if (!this.fired[i] && vt >= this.events[i].at) {
           this.fired[i] = true;
-          this.fireEvent(this.events[i]);
+          if (active) this.fireEvent(this.events[i]);
         }
       }
     }
 
+    let entryWeight = this.phase === "idle" ? 1 : 0;
     if (this.tween) {
       this.tween.t += dt / this.tween.dur;
       const k = easeInOut(Math.min(1, this.tween.t));
       this.camPos.lerpVectors(this.tween.fromPos, this.tween.toPos, k);
       this.camLook.lerpVectors(this.tween.fromLook, this.tween.toLook, k);
-      if (this.tween.t >= 1) this.tween = null;
+      entryWeight = 1 - k;
+      if (this.tween.t >= 1) {
+        this.tween = null;
+        if (this.elIntro) this.elIntro.hidden = true;
+        if (this.elPlaybar) this.elPlaybar.hidden = false;
+        this.play();
+      }
     }
-    const shake = activeShake(this.events, vt);
+    const shake = active ? activeShake(this.events, vt) : 0;
     const pos = this.camPos.clone();
     const look = this.camLook.clone();
     if (shake > 0.001) {
@@ -272,14 +307,17 @@ export class CinemaController implements InteriorController {
       pos.y += Math.sin(t * 29.0 + 1.2) * 0.09 * shake;
       look.x += Math.sin(t * 23.0 + 0.4) * 0.16 * shake;
       look.y += Math.cos(t * 31.0) * 0.12 * shake;
-    } else if (this.phase === "idle") {
-      pos.x += Math.sin(this.time * 0.5) * 0.12;
-      pos.y += Math.sin(this.time * 0.7) * 0.04;
     }
     camera.position.copy(pos);
     camera.lookAt(look);
     camera.rotation.z += shake * Math.sin(this.time * 21.0) * 0.014;
-    camera.fov = this.phase === "idle" ? 60 : 66;
+    // 为上下工具栏预留空间，竖屏时以银幕宽度为准。
+    const height = this.ctx.renderer.domElement.clientHeight;
+    const usable = Math.max(0.45, 1 - 160 / Math.max(1, height));
+    const halfHeight = Math.max(this.screenSize.y / usable, this.screenSize.x / (camera.aspect * 0.94)) / 2;
+    const distance = this.camPos.z - this.seatLook.z;
+    const fit = THREE.MathUtils.radToDeg(2 * Math.atan2(halfHeight, distance));
+    camera.fov = THREE.MathUtils.lerp(fit || 60, Math.max(60, fit), entryWeight);
     camera.updateProjectionMatrix();
 
     if (this.seats) {
@@ -302,26 +340,29 @@ export class CinemaController implements InteriorController {
 
     if (this.ambient) this.ambient.intensity = this.baseAmbient * (1 - flashAmp * 0.3) + flashAmp * 0.55;
     if (this.spill) {
-      const playing = this.phase === "playing";
+      const playing = active;
       const flicker = playing ? 0.86 + 0.16 * Math.sin(vt * 9.0) + 0.08 * Math.sin(vt * 23.0) : 0.6;
       this.spill.intensity = this.baseSpill * flicker + flashAmp * 60;
       this.spill.color.set(this.flash ? this.flash.color : "#9fd8ff");
     }
     for (const pl of this.warmLights) pl.intensity = 70 * (1 - flashAmp * 0.75);
 
-    this.mist?.update(activeMist(this.events, vt), this.time);
+    this.mist?.update(active ? activeMist(this.events, vt) : 0, this.time);
 
     if (this.elProgress && this.elTime && video) {
-      const dur = video.duration || this.ctx.cfg.film?.duration || 12;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : this.ctx.cfg.film?.duration || 12;
       const ratio = Math.max(0, Math.min(1, vt / dur));
       this.elProgress.style.width = `${ratio * 100}%`;
-      this.elTime.textContent = `${fmtTime(vt)} / ${fmtTime(dur)}`;
+      const label = `${fmtTime(vt)} / ${fmtTime(dur)}`;
+      if (this.elTime.textContent !== label) this.elTime.textContent = label;
     }
   }
 
   dispose(): void {
     const video = this.video;
     if (video) {
+      video.removeEventListener("resize", this.fitFilm);
+      video.removeEventListener("loadedmetadata", this.fitFilm);
       video.removeEventListener("ended", this.onEnded);
       video.removeEventListener("play", this.onPlayState);
       video.removeEventListener("pause", this.onPlayState);
@@ -337,6 +378,9 @@ export class CinemaController implements InteriorController {
     this.mist?.dispose();
     this.mist = null;
     this.ctx.content.removeEventListener("click", this.onClick);
-    this.ctx.content.removeEventListener("dblclick", this.onDblClick);
+    this.ctx.content.removeEventListener("pointermove", this.showReturn);
+    this.ctx.content.removeEventListener("pointerdown", this.showReturn);
+    window.removeEventListener("keydown", this.onKey, true);
+    window.clearTimeout(this.hideTimer);
   }
 }

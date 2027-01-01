@@ -1,0 +1,200 @@
+[
+  {
+    "quality": "high",
+    "view": "lake",
+    "eye": [
+      -116,
+      52,
+      130
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "high",
+    "view": "bank",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "high",
+    "view": "bridge",
+    "eye": [
+      -119,
+      10.000000000000002,
+      135
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "high",
+    "view": "night",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 1
+  },
+  {
+    "quality": "high",
+    "view": "still",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  },
+  {
+    "quality": "high",
+    "view": "later",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  },
+  {
+    "quality": "medium",
+    "view": "lake",
+    "eye": [
+      -116,
+      52,
+      130
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "medium",
+    "view": "bank",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "medium",
+    "view": "bridge",
+    "eye": [
+      -119,
+      10.000000000000002,
+      135
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "medium",
+    "view": "night",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 1
+  },
+  {
+    "quality": "medium",
+    "view": "still",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  },
+  {
+    "quality": "medium",
+    "view": "later",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  },
+  {
+    "quality": "low",
+    "view": "lake",
+    "eye": [
+      -116,
+      52,
+      130
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "low",
+    "view": "bank",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "low",
+    "view": "bridge",
+    "eye": [
+      -119,
+      10.000000000000002,
+      135
+    ],
+    "time": 8,
+    "night": 0
+  },
+  {
+    "quality": "low",
+    "view": "night",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 8,
+    "night": 1
+  },
+  {
+    "quality": "low",
+    "view": "still",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  },
+  {
+    "quality": "low",
+    "view": "later",
+    "eye": [
+      -120.99999999999997,
+      23,
+      114
+    ],
+    "time": 0,
+    "night": 0
+  }
+]

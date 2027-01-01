@@ -1,4 +1,5 @@
 """欢乐天地：步行游览类内部场景包（鲸鲨馆 whale_shark.glb / 百鸟园 bird_paradise.glb）。"""
+import json
 import math
 import random
 
@@ -196,9 +197,16 @@ def build_bird_paradise():
             ground.cyl((rx_ + ox, ry_ + rng.uniform(-0.3, 0.3), 0), (rx_ + ox + rng.uniform(-0.25, 0.25), ry_, h), 0.06, 0.02, "#5fae5a", seg=4)
     # 树、竹丛与栖架
     tree_spots = [(-13.5, 9.5), (-16.5, 1.5), (-12.5, -7.5), (13.5, 8.5), (16.5, 0.5), (12.8, -8.5), (-8.0, 14.5), (8.5, 14.5)]
+    # Separate fallback mesh with the planting plan shared by map and walk.
+    trees = Part()
+    plan = []
     for i, (x, y) in enumerate(tree_spots):
-        leaf_tree(ground, x, y, height=6.0 + (i % 3) * 1.1, crown=2.6 + (i % 2) * 0.5, seed=i + 5,
+        species = "acacia" if i in (2, 5, 6) else "oak"
+        width = (.64, .61, .69, .67, .63, .71, .62, .66)[i]
+        plan.append([species, x, -y, width, .69 + .045*(i%3), i*2.4, i%3])
+        leaf_tree(trees, x, y, height=6.0 + (i % 3) * 1.1, crown=2.6 + (i % 2) * 0.5, seed=i + 5,
                   colors=[("#4f9a4a", "#63b45a", "#3f8a44"), ("#3f8f5a", "#58ab6e", "#357f4f"), ("#5aa24a", "#74bf5e", "#4a9140")][i % 3])
+    trees.to_object("ENV__aviary_trees", {"treePlan": json.dumps(plan)})
     for cx, cy in [(-11.0, 5.5), (10.8, 6.4), (-10.5, -3.0)]:
         for j in range(6):
             ox, oy = rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8)

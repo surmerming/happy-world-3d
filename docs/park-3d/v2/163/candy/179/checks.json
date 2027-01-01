@@ -1,0 +1,527 @@
+[
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "coach",
+    "bounds": [
+      [
+        -1.0865000486373901,
+        1.2999999523162842,
+        -1.7799999713897705
+      ],
+      [
+        1.0865000486373901,
+        3.447000026702881,
+        1.7799999713897705
+      ]
+    ],
+    "eye": [
+      131.2027446885579,
+      5.46,
+      106.00831368013132
+    ],
+    "triangles": 5954640
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "whale",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 8493361
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "whale-night",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 8782223
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 6672291
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 7922666
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 7029590
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 7564747
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 7599230
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 7360136
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6947693
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 7083068
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6977741
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.055667877197265625,
+      "count": 32,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241,
+      "spray": [
+        {
+          "name": "Whale bubbles",
+          "count": 30,
+          "moved": true
+        },
+        {
+          "name": "SplashPadDrops",
+          "count": 216,
+          "moved": true
+        }
+      ]
+    }
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "coach",
+    "bounds": [
+      [
+        -1.0865000486373901,
+        1.2999999523162842,
+        -1.7799999713897705
+      ],
+      [
+        1.0865000486373901,
+        3.447000026702881,
+        1.7799999713897705
+      ]
+    ],
+    "eye": [
+      131.2027446885579,
+      5.46,
+      106.00831368013132
+    ],
+    "triangles": 4892736
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "whale",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 7362259
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "whale-night",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 7651121
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 5651617
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 6907766
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 6001416
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 6553523
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 6579936
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 6346406
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5850925
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 5992672
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5887729
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.05535125732421875,
+      "count": 22,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241,
+      "spray": [
+        {
+          "name": "Whale bubbles",
+          "count": 20,
+          "moved": true
+        },
+        {
+          "name": "SplashPadDrops",
+          "count": 216,
+          "moved": true
+        }
+      ]
+    }
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "coach",
+    "bounds": [
+      [
+        -1.0865000486373901,
+        1.2999999523162842,
+        -1.7799999713897705
+      ],
+      [
+        1.0865000486373901,
+        3.447000026702881,
+        1.7799999713897705
+      ]
+    ],
+    "eye": [
+      131.2027446885579,
+      5.46,
+      106.00831368013132
+    ],
+    "triangles": 849899
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "whale",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 3003451
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "whale-night",
+    "eye": [
+      104,
+      4,
+      70
+    ],
+    "triangles": 3108405
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 1195287
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 2193886
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 1093422
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 1616675
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 1644876
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 1404186
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 984879
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 1127151
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 1020016
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0,
+      "count": 12,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241,
+      "spray": [
+        {
+          "name": "Whale bubbles",
+          "count": 10,
+          "moved": false
+        },
+        {
+          "name": "SplashPadDrops",
+          "count": 216,
+          "moved": false
+        }
+      ]
+    }
+  }
+]

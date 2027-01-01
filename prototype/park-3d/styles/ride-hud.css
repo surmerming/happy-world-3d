@@ -14,8 +14,26 @@
 .ride-hud[hidden] {
   display: none;
 }
-#trainSound {
+.ride-status button {
   pointer-events: auto;
+}
+#trainNonstop[aria-pressed="true"] {
+  background: #ffd166;
+  color: #23483a;
+}
+#trainNonstop[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+@media (max-width: 480px) {
+  .ride-status {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 22px;
+  }
+  #rideStatus {
+    flex-basis: calc(100% - 20px);
+    text-align: center;
+  }
 }
 .ride-status {
   width: max-content;
@@ -61,6 +79,17 @@
   font-size: 14px;
   font-weight: 700;
   color: #23483a;
+}
+#rideAlternate[hidden] { display: none; }
+.ride-prompt-actions:has(#rideAlternate:not([hidden])) {
+  flex-wrap: wrap;
+  width: min(420px, 81vw);
+}
+@media (max-width: 540px) {
+  .ride-prompt-actions:has(#rideAlternate:not([hidden])) button {
+    flex: 1 1 42%;
+    padding: 10px 6px;
+  }
 }
 .ride-prompt-actions {
   display: flex;

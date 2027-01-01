@@ -1,6 +1,7 @@
 import { createServer } from "vite";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+const output = "docs/park-3d/" + (process.argv[2] || "rail") + "/";
 const server = await createServer({
   server: { host: "127.0.0.1", port: 5234, hmr: false },
 });
@@ -16,12 +17,15 @@ p.on("console", (m) => {
 });
 p.on("pageerror", (e) => errors.push(e.message));
 try {
+  if (process.env.PARK_GARDEN) {
+    await p.route("**/garden.glb*", route => route.fulfill({path: process.env.PARK_GARDEN}));
+  }
   await p.goto(server.resolvedUrls.local[0] + "prototype/park-3d.html");
   await p.waitForFunction(() => window.__park?.world.train);
   await p.addStyleTag({
     content: "body *:not(:has(#gl)):not(#gl){visibility:hidden!important}",
   });
-  const { stops, hits } = await p.evaluate(async () => {
+  const { stops, hits } = await p.evaluate(async (queues) => {
     const { world: w } = __park,
       t = w.train;
     w.setActive(false);
@@ -30,6 +34,12 @@ try {
     top.position.set(0, 420, 0);
     top.lookAt(0, 0, 0);
     const camera = w.camera;
+    if(queues){
+      for(const site of w.crowds.byId.values())site.people=4
+      w.sky.weather=1
+      w.updateRides(3,0)
+      if(w.scene.getObjectByName("Queue umbrellas").count!==148)throw Error("Missing umbrellas")
+    }
     // Sweep train, roof camera and footpaths through the rendered meshes.
     // Grid buckets keep large terrain meshes out of unrelated corridor tests.
     w.scene.updateMatrixWorld(true);
@@ -43,15 +53,25 @@ try {
     for (let i = 0; i < 3200; i++) {
       const pt = t.curve.getPointAt(i / 3200),
         tangent = t.curve.getTangentAt(i / 3200);
-      probe(pt.x, pt.z, 1.32, 0.55, 4.55, "rail", tangent);
-      probe(pt.x, pt.z, 0.52, 4.55, 6.35, "camera", tangent);
+      probe(pt.x, pt.z, 1.32, pt.y+.15, pt.y+4.15, "rail", tangent);
+      probe(pt.x, pt.z, 0.52, pt.y+4.15, pt.y+5.95, "camera", tangent);
     }
     const paths = JSON.parse(
       w.scene.getObjectByName("ENV__roads").userData.paths,
     );
     for (const [k, path] of paths.entries())
-      for (const [x, y] of path)
-        probe(x, -y, 0.82, 0.51, 2.42, "walk" + (k + 1));
+      for (const [x, y] of path) {
+        // The arched footbridge in meltwater.py rises above the creek.
+        const dx = x + 55.8, dy = y - 50;
+        const along = dx * Math.cos(2.6) + dy * Math.sin(2.6);
+        const across = dy * Math.cos(2.6) - dx * Math.sin(2.6);
+        const deck = Math.abs(along) <= 7 && Math.abs(across) < 2.6
+          ? 0.405 + 1.13 * (1 - (along / 7) ** 2) : 0.156;
+        // Use a cross section on the slope so the uphill planks do not count as walls.
+        const axis = Math.abs(along) < 8 && Math.abs(across) < 2.6
+          ? { x: Math.cos(2.6), z: -Math.sin(2.6) } : undefined;
+        probe(x, -y, 0.82, deck + 0.354, deck + 2.264, "walk" + (k + 1), axis);
+      }
     const tri = new T.Triangle(),
       box = new T.Box3(),
       hits = {};
@@ -86,7 +106,7 @@ try {
         at(tri.b, i + 1);
         at(tri.c, i + 2);
         const { a, b, c } = tri;
-        if (Math.max(a.y, b.y, c.y) < 0.51 || Math.min(a.y, b.y, c.y) > 6.35)
+        if (Math.max(a.y, b.y, c.y) < -8.2 || Math.min(a.y, b.y, c.y) > 13.7)
           continue;
         const x0 = Math.floor((Math.min(a.x, b.x, c.x) - 1.6) / 5),
           x1 = Math.floor((Math.max(a.x, b.x, c.x) + 1.6) / 5);
@@ -119,10 +139,12 @@ try {
                 if (!box.intersectsTriangle(tri)) continue;
               }
               const key =
-                  kind + ":" + (o.userData.poiId || o.name || "landscaping"),
+                  kind + ":" + (o.name || o.userData.poiId || "landscaping"),
                 prev = (hits[key] ??= []);
-              if (!prev.some(([u, y]) => Math.hypot(u - x, y + z) < 4))
+              if (!prev.some(([u, y]) => Math.hypot(u - x, y + z) < 4)) {
                 prev.push([Math.round(x), Math.round(-z)]);
+                console.log(JSON.stringify({ key, parent: o.parent.name, point: a.toArray(), origin: transform.elements.slice(12, 15) }));
+              }
             }
           }
       }
@@ -176,7 +198,7 @@ try {
       w.renderer.render(w.scene, camera);
     };
     return { stops, hits };
-  });
+  },process.argv.includes("--queues"));
   console.log(stops);
   const expected = await p.evaluate(() =>
     __park.config.stations.map((s) => s.id),
@@ -186,7 +208,7 @@ try {
   for (const id of ["map", "portal", "inside", "exit", ...stops]) {
     await p.evaluate((id) => draw(id), id);
     await p.screenshot({
-      path: "docs/park-3d/rail/" + id + ".jpg",
+      path: output + id + ".jpg",
       quality: 92,
     });
   }
@@ -211,7 +233,7 @@ try {
   await p.click("#viewToggle");
   await p.waitForTimeout(850);
   await p.screenshot({
-    path: "docs/park-3d/rail/petting-arrival.jpg",
+    path: output + "petting-arrival.jpg",
     quality: 92,
   });
   await p.click("#rideGetOff");
@@ -219,7 +241,7 @@ try {
   assert.match(await p.innerText("#detail"), /萌宠互动牧场/);
   await p.waitForFunction(() => !__park.world.tween);
   await p.screenshot({
-    path: "docs/park-3d/rail/petting-arrival-focus.jpg",
+    path: output + "petting-arrival-focus.jpg",
     quality: 92,
   });
   assert.deepEqual(errors, []);

@@ -1,4 +1,6 @@
-import { globeHeight, oceanRoute } from "./ocean";
+import { residentByKey } from "./residents";
+import { tr, english } from "../../locale";
+import { constrainOcean, oceanRoute } from "./ocean";
 import { lessons } from "./lessons";
 /* 展区向导：一只 3D 卡通吉祥物「小柚」，沿着自动生成的游览路线在前面带路，
    相机跟在它身后，走到讲解点会停下来说一句介绍，省得游客自己按前后左右找路。
@@ -17,16 +19,49 @@ export interface TourStop {
   pos: THREE.Vector3;
 }
 
+// 从拱门穿过道口，沿大街两侧往返，在湖边掉头。
+const gateRoute = [
+  { id: "arches", x: -2, z: 15 },
+  { id: "clock", x: -2, z: 10 },
+  { id: "towers", x: -1, z: 5 },
+  { id: "", x: -1, z: -4 },
+  { id: "", x: -5, z: -18 },
+  { id: "avenue", x: -5, z: -31 },
+  { id: "market", x: -5, z: -66 },
+  { id: "", x: -5, z: -107 },
+  { id: "lakeside", x: -2, z: -115 },
+  { id: "", x: 5, z: -107 },
+  { id: "", x: 5, z: -65 },
+  { id: "", x: 5, z: -20 },
+  { id: "balloon", x: 4, z: -9 },
+  { id: "", x: 2, z: -3 },
+  { id: "portrait", x: 2, z: 6 },
+  { id: "", x: 3, z: 15 },
+  { id: "ticket", x: 0, z: 18 },
+];
+
 type Avoid = [number, number, number, number];
+
+// Keep the guide on the ten-metre boardwalk, including at the two pond stops.
+const savannaRoute = ([
+  ["", 0], ["african-lion", 38], ["asian-elephant", 64], ["white-rhino", 91],
+  ["zebra", 126], ["giraffe", 165], ["hippopotamus", 190], ["ostrich", 213],
+  ["oryx", 264], ["meerkat", 309],
+] as const).map(([id, degrees]) => {
+  const angle = degrees * Math.PI / 180;
+  return { id, x: -10 * Math.sin(angle), z: 10 * Math.cos(angle)};
+});
 
 // 跟 forest.glb 的林间环路一致，空站点只用于控制转弯。
 const forestRoute = [
   { id: "tree", x: -1, z: 8.5 },
+  { id: "giant-panda", x: -2, z: 8 },
   { id: "butterfly", x: -3, z: 7.2 },
   { id: "mushroom", x: -6.5, z: 4.2 },
-  { id: "", x: -4, z: 3 },
+  { id: "koala", x: -4, z: 3 },
   { id: "treehouse", x: -1.8, z: 3.8 },
   { id: "slide", x: 5, z: 4.8 },
+  { id: "golden-snub-nosed-monkey", x: 4.8, z: 6.5 },
   { id: "lantern", x: 4, z: 8 },
 ];
 
@@ -64,7 +99,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 export class WalkGuide {
   readonly group = new THREE.Group();
-  readonly name = "小柚";
+  readonly name = tr("小柚", "Yuzu");
 
   private curve: THREE.CatmullRomCurve3 | null = null;
   private length = 1;
@@ -226,8 +261,10 @@ export class WalkGuide {
   // ---------------- 路线 ----------------
   /** 用讲解点串出一条闭合游览路线：按就近顺序连点、向中心收一点、避开障碍物 */
   planRoute(stops: TourStop[]): void {
-    const route = this.cfg.theme === "restaurant" ? diningRoute
+    const route = this.cfg.avenue ? gateRoute
+      : this.cfg.theme === "restaurant" ? diningRoute
       : this.cfg.theme === "splash" ? splashRoute
+      : this.cfg.theme === "savanna" ? savannaRoute
       : this.cfg.theme === "forest" ? forestRoute
       : this.cfg.theme === "ocean" ? oceanRoute
       : this.cfg.theme === "polar" ? polarRoute : null;
@@ -330,6 +367,11 @@ export class WalkGuide {
         z = cz + (z - cz) * s;
       }
     }
+    if (this.cfg.theme === "ocean") return constrainOcean(x, z);
+    const street = this.cfg.avenue;
+    if (street && z < 0 && Math.abs(x) <= street.halfWidth) {
+      return { x, z: Math.max(street.endZ, z) };
+    }
     const b = this.cfg.boundsCircle;
     if (b) {
       const dx = x - b[0];
@@ -418,7 +460,7 @@ export class WalkGuide {
     this.pos.set(p.x, 0, p.z);
     this.heading.lerp(t, dt > 0 ? Math.min(1, dt * 6) : 1).normalize();
     const yaw = Math.atan2(this.heading.x, this.heading.z);
-    const floor = this.cfg.theme === "splash" ? (Math.abs(p.x) < .6 || Math.abs(p.z) < .4 ? .13 : .24) : 0;
+    const floor = this.cfg.theme === "savanna" ? .16 : this.cfg.theme === "splash" ? (Math.abs(p.x) < .6 || Math.abs(p.z) < .4 ? .13 : .24) : 0;
     this.group.position.set(this.pos.x, this.cfg.theme === "restaurant" ? .12 : floor, this.pos.z);
     this.group.rotation.y = yaw;
   }
@@ -444,7 +486,8 @@ export class WalkGuide {
           this.u = next.u;
           this.placeOnCurve(dt);
           // The ocean close-up card plays its own guide clip.
-          if (this.cfg.theme === "ocean" && next.id !== "jelly") {
+          if (this.cfg.theme === "ocean" && next.id !== "coral" && next.id !== "moon" &&
+              !residentByKey.has("ocean/" + next.id)) {
             this.stopIndex = (this.stopIndex + 1) % this.stops.length;
             return next.id;
           }
@@ -522,10 +565,19 @@ export class WalkGuide {
     const fixed = this.pushOut(desired.x, desired.z, 1.0);
     desired.set(fixed.x, desired.y, fixed.z);
     const look = this.pos.clone().addScaledVector(UP, 0.82);
+    if (this.cfg.avenue && this.pos.z < -20) {
+      look.y += THREE.MathUtils.smoothstep(-this.pos.z, 20, 30) * 0.72;
+    }
     if (this.cfg.theme === "ocean") {
       // Look over the guide's shoulder toward the tank along the curved walk.
       desired.x += this.pos.x * 0.24;
       desired.z += (this.pos.z - 0.5) * 0.24;
+      if (this.pos.z > 9 && Math.abs(this.pos.x) < 3) {
+        desired.x = 0;
+        desired.z = this.pos.z + 4.5;
+        look.x = 0;
+        look.z = 1;
+      }
       desired.y = 2.25;
       look.y = 2.75;
       const outside = this.pushOut(desired.x, desired.z, 1);
@@ -567,13 +619,23 @@ export class WalkGuide {
       if (camera.aspect < 0.85 && this.cfg.theme === "ocean") {
         desired
           .sub(look)
-          .setLength(Math.min(19.6, Math.max(14, 9 / camera.aspect)))
+          .setLength(this.stopShot === venueViews["ocean/moon"] ? 11 : 10)
           .add(look);
       }
-      if (camera.aspect < 0.85 && this.cfg.theme === "gate") {
-        desired.set(0, 8, 25);
-        look.set(0, 6, -2);
+      if (camera.aspect < 0.85 && this.cfg.theme === "gate" && desired.z > 0) {
+        if (this.stopShot === venueViews["gate/arches"]) {
+          desired.set(0, 6.5, 30);
+          look.set(0, 10, -3);
+        } else if (!this.cfg.avenue) {
+          desired.set(0, 8, 25);
+          look.set(0, 6, -2);
+        }
       }
+    }
+    if (this.cfg.theme === "savanna" && this.holdT > 0 && this.talkTarget) {
+      look.copy(this.talkTarget);
+      look.y *= .56;
+      desired.y = 2.4;
     }
     if (!this.camReady) {
       this.camReady = true;
@@ -594,7 +656,7 @@ export class WalkGuide {
     const t = this.bubbleWrap.querySelector("[data-guide-title]");
     const d = this.bubbleWrap.querySelector("[data-guide-desc]");
     if (t) t.textContent = title;
-    if (d) d.textContent = this.scenicTour ? desc : this.clip(desc, 52);
+    if (d) d.textContent = this.scenicTour ? desc : this.clip(desc, english ? 180 : 52);
     this.bubbleWrap.classList.add("show");
     // 有配音就跟着配音走，没有就按默认时长显示
     this.bubbleT = speech > 0 ? speech + 1.4 : 4.6;
@@ -675,14 +737,25 @@ export class WalkGuide {
 
 // Camera and target for stops whose facades or counters block a trailing camera.
 const venueViews: Record<string, number[]> = {
+  "forest/giant-panda": [-3.7, 1.6, 13, -6.1, .75, 10.7],
+  "forest/koala": [-4.7, 1.25, 3.3, -5.7, .55, 1.1],
+  "forest/golden-snub-nosed-monkey": [4.6, 1.55, 12, 4.85, .95, 10.3],
   "forest/tree": [-1.6, 4.7, 12.3, 1.7, 6.25, -1],
   "forest/treehouse": [6.6, 10, 6.65, 3.4, 9, 0],
   "forest/slide": [3.8, 4.8, 8.3, 7.35, 3.65, 1.75],
   "forest/lantern": [2.6, 3, 11, 6.4, 3.2, 9.2],
   "forest/mushroom": [-6.4, 1.3, 5.3, -8.6, .94, 2.4],
   "forest/butterfly": [-1.2, 2.5, 10.2, -4.2, 1.45, 8.4],
+  "gate/arches": [0, 7, 32, 0, 11, -3],
+  "gate/clock": [0, 9, 15, 0, 14, 0],
+  "gate/towers": [0, 8, 22, 9, 13, -3],
+  "gate/portrait": [3, 2, 10, 5.4, 2, 4.2],
+  "gate/avenue": [-4, 3, -27, 0, 3, -60],
+  "gate/market": [-5, 3, -61, 14, 5, -70],
+  "gate/lakeside": [-2, 3.6, -111, 0, 5, -144],
   "gate/ticket": [1, 6, 21, -1, 5.6, 0],
-  "ocean/jelly": [13, 2.7, 4, 0, globeHeight, 0.5],
+  "ocean/coral": [-14.4, 3.6, 0, -23.7, 4.25, 0],
+  "ocean/moon": [13.2, 3.4, -3, 24, 4.2, -1],
   "aquarium/school": [0, 1.58, 13.5, 0, 1.66, -5],
   "aquarium/coral": [0, 1.58, 10, 1.4, 1.8, 5],
   "aquarium/turtle": [0, 1.58, 5, -1.3, 2, 1],

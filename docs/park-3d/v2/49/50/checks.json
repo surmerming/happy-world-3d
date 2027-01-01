@@ -1,0 +1,56 @@
+[
+  {
+    "quality": "high",
+    "mode": "day",
+    "calls": 970,
+    "probe": 128,
+    "night": 0,
+    "warmth": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "dawn",
+    "calls": 1003,
+    "probe": 128,
+    "night": 0,
+    "warmth": -1,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "sunset",
+    "calls": 1010,
+    "probe": 128,
+    "night": 0,
+    "warmth": 1,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "night",
+    "calls": 1013,
+    "probe": 128,
+    "night": 1,
+    "warmth": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "rain",
+    "calls": 1005,
+    "probe": 128,
+    "night": 0,
+    "warmth": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "show",
+    "calls": 1012,
+    "probe": 128,
+    "night": 1,
+    "warmth": 0,
+    "pressure": 0.9336985351943253
+  }
+]

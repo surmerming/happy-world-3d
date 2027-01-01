@@ -1,0 +1,134 @@
+[
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7119994
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 7813610
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7367892
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "result": {
+      "bottom": 15.15457282385086,
+      "top": 18.01693551698471,
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 5974398
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 6841228
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 6403990
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "result": {
+      "bottom": 15.15457282385086,
+      "top": 18.01693551698471,
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1181973
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 1896289
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1217279
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "result": {
+      "bottom": 15.45051152229309,
+      "top": 17.72099681854248,
+      "horses": 10,
+      "cups": 6,
+      "changed": 0
+    }
+  }
+]

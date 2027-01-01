@@ -1,55 +1,64 @@
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import * as T from "three";
+import { softDotTexture } from "../common/effects";
 import { shallowReef } from "./coral";
 import { lightShafts } from "./reef";
 
-// The glass and swimmers use the same local coordinates as the exported model.
-// Scale around the lowest point so the tank stays clear of the coral base.
-export const globeScale = 1.3;
-const localRadius = 4.3;
-export const globeRadius = localRadius * globeScale;
-export const globeHeight = 0.8 + globeRadius;
+export const tankScale = 1.3;
+export const tankHeight = 6;
 
-// Keep the guide on the dry ring, including the narrow passage by the reef.
+// Shared by the guide camera and free walking. The porch opens at the south wall.
+export function constrainOcean(x: number, z: number) {
+  x = T.MathUtils.clamp(x, -19.5, 20.75);
+  z = T.MathUtils.clamp(z, -13.9, Math.abs(x) < 4 ? 23 : 13.9);
+  const dz = z - 0.5;
+  if (Math.abs(x) < 12.35 && Math.abs(dz) < 6.35) {
+    if (12.35 - Math.abs(x) < 6.35 - Math.abs(dz)) x = Math.sign(x || 1) * 12.35;
+    else z = 0.5 + Math.sign(dz || 1) * 6.35;
+  }
+  return { x, z };
+}
+
 export const oceanRoute = [
-  { id: "earth", x: 0, z: 10 },
-  { id: "coral", x: -7, z: 7 },
-  { id: "manta", x: -9, z: -1 },
+  { id: "entry", x: 0, z: 18.5 },
+  { id: "tank", x: -1, z: 9 },
+  { id: "giant", x: -8, z: 9 },
+  { id: "west", x: -14, z: 8 },
+  { id: "horned-sea-star", x: -16, z: 3 },
+  { id: "coral", x: -16, z: 0 },
+  { id: "sea-urchin", x: -16, z: -3 },
+  { id: "manta", x: -14, z: -7.5 },
   { id: "shark", x: 0, z: -9 },
-  { id: "jelly", x: 9, z: 1 },
+  { id: "east", x: 13, z: -9 },
+  { id: "moon", x: 17, z: -6.6 },
+  { id: "nettle", x: 17, z: 0 },
+  { id: "egg", x: 17, z: 6.6 },
+  { id: "south", x: 14, z: 9 },
+  { id: "front", x: 8, z: 9 },
+  { id: "turn", x: 3, z: 12 },
+  { id: "porch", x: 2, z: 16 },
 ];
 
-export function oceanTank(glb: T.Group, globe: T.Object3D) {
+export function oceanTank(glb: T.Group, tank: T.Object3D) {
   const tide = { value: 0 };
-  // The original opaque continents and luminous hoops cover the swimmers.
-  for (const child of globe.children) child.visible = false;
+  const left = glb.getObjectByName("ENV__door_left");
+  const right = glb.getObjectByName("ENV__door_right");
   const glass = new T.Mesh(
-    new T.SphereGeometry(localRadius, 64, 40),
-    new T.ShaderMaterial({
+    new T.BoxGeometry(23 / tankScale, 8, 11 / tankScale),
+    new T.MeshPhysicalMaterial({
+      color: 0x76eaff,
       transparent: true,
+      opacity: 0.12,
       depthWrite: false,
-      vertexShader: `varying vec3 n,eye,p;
-      void main(){
-        vec4 v=modelViewMatrix*vec4(position,1.);
-        n=normalMatrix*normal; eye=-v.xyz; p=normal;
-        gl_Position=projectionMatrix*v;
-      }`,
-      fragmentShader: `varying vec3 n,eye,p;
-      void main(){
-        float rim=pow(1.-max(0.,dot(normalize(n),normalize(eye))),2.);
-        float meridian=abs(sin(6.*atan(p.x,p.z)));
-        float grid=1.-smoothstep(.0,.025,min(meridian,abs(sin(6.283*p.y))));
-        float gleam=pow(max(0.,dot(normalize(n),normalize(vec3(-.5,.65,.55)))),48.);
-        gl_FragColor=vec4(mix(vec3(.02,.53,.82),vec3(.8,1.,1.),rim+gleam),.13+.82*rim+.48*gleam+.2*grid);
-      }`,
+      roughness: 0.18,
     }),
   );
   glass.renderOrder = 2;
-  globe.add(glass);
+  tank.add(glass);
 
   // Underwater backdrop for tracking shots, independent of the hall doors.
   const blue = new T.Mesh(
-    new T.SphereGeometry(12, 48, 32),
+    new T.SphereGeometry(32, 48, 32),
     new T.ShaderMaterial({
       side: T.BackSide,
       uniforms: { tide },
@@ -67,15 +76,27 @@ export function oceanTank(glb: T.Group, globe: T.Object3D) {
       }`,
     }),
   );
-  // Stop bright ceiling hoops from shining through the back of the tank.
-  globe.add(new T.Mesh(glass.geometry, blue.material));
-  blue.position.set(0, globeHeight, 0.5);
+  // Stop the ceiling from shining through the back of the tank.
+  tank.add(new T.Mesh(glass.geometry, blue.material));
+  blue.position.set(0, tankHeight, 0.5);
   blue.name = "OceanDepth";
   blue.visible = false;
   glb.add(blue);
   lightShafts(glb, tide);
+  const drift = jellyGallery(glb);
   const shoal = shallowReef(glb, tide, blue);
-  return { tide, shoal };
+  let openedAt: number | undefined;
+  return {
+    tide,
+    update(time: number) {
+      openedAt ??= time;
+      const slide = 4.55 * T.MathUtils.smoothstep(time - openedAt, 0, 1.1);
+      if (left) left.position.x = -slide;
+      if (right) right.position.x = slide;
+      drift(time);
+      shoal(time);
+    },
+  };
 }
 
 // Relative morphs leave the torso rigid. Two phase-shifted shapes send a
@@ -153,9 +174,100 @@ export function swimCycle(node: T.Object3D, phase: number) {
   };
 }
 
+// Each column shares one bell and tentacle mesh across its inhabitants.
+function jellyGallery(root: T.Group) {
+  const visitors: Array<(time: number) => void> = [];
+  const haze = softDotTexture();
+  const row = new T.Group();
+  row.name = "ENV__jelly_gallery";
+  root.add(row);
+  for (const [kind, tint] of [0x54eaff, 0xff703d, 0xcd83ff].entries()) {
+    const column = new T.Group();
+    column.position.set(24, 4.3, (kind - 1) * 6.6);
+    row.add(column);
+    const shell = new T.CylinderGeometry(2.45, 2.45, 7.28, 64);
+    const color = new T.Color(tint);
+    column.add(
+      new T.Mesh(
+        shell,
+        new T.ShaderMaterial({
+          side: T.BackSide,
+          uniforms: { color: { value: color } },
+          vertexShader: `varying vec3 p;
+        void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+          fragmentShader: `uniform vec3 color;varying vec3 p;
+        void main(){float h=abs(p.y)/3.64;
+          gl_FragColor=vec4(vec3(.007,.018,.074)+color*(.035+.36*pow(h,5.)+.08*pow(abs(p.z)/2.45,3.)),1.);}`,
+        }),
+      ),
+    );
+    const sheen = new T.Mesh(
+      shell,
+      new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `varying vec3 n,e;
+        void main(){vec4 v=modelViewMatrix*vec4(position,1.);e=-v.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
+        fragmentShader: `varying vec3 n,e;
+        void main(){float a=1.-abs(dot(normalize(n),normalize(e)));
+          gl_FragColor=vec4(.59,.9,1.,.025+.42*pow(a,3.)+.09*exp(-900.*pow(abs(n.x)-.63,2.)));}`,
+      }),
+    );
+    sheen.renderOrder = 4;
+    column.add(sheen);
+    const glow = new T.SpriteMaterial({
+      map: haze,
+      color,
+      transparent: true,
+      opacity: 0.29,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+    });
+    shell.addEventListener("dispose", () => {
+      glow.dispose();
+      if (kind === 0) haze.dispose();
+    });
+    const proto = new T.Group();
+    proto.name = "jelly_" + kind;
+    swimCycle(proto, 0);
+    for (let i = 0; i < 7; i++) {
+      const animal = proto.clone();
+      column.add(animal);
+      const phase = i * 2.4 + kind;
+      const scale = (i === 3 ? 1.52 : 0.84 + (i % 3) * 0.22) * (kind === 1 ? 0.84 : 1);
+      const parts = animal.children.filter((child) => child instanceof T.Mesh);
+      const halo = new T.Sprite(glow);
+      halo.renderOrder = 2;
+      halo.position.y = 0.32;
+      animal.add(halo);
+      visitors.push((time) => {
+        const beat = time * (1.83 + i * 0.057) + phase;
+        const pulse = Math.sin(beat);
+        animal.position.set(
+          0.68 * Math.sin(phase + time * 0.28),
+          (i - 3) * 0.72 + 0.24 * Math.sin(time * 0.68 + phase) - 0.12 * pulse + (kind === 1 ? 0.34 : 0),
+          (i === 3 ? 0 : (i % 2 ? -1 : 1) * 1.04) + 0.26 * Math.cos(phase + time * 0.37),
+        );
+        animal.rotation.set(0.21 * Math.sin(phase + time * 0.55), time * 0.22 + phase, (kind === 0 ? 0.58 : 0.2) + 0.17 * pulse);
+        animal.scale.setScalar(scale);
+        halo.scale.setScalar(1.95 + 0.17 * pulse);
+        parts[0].scale.set(1 + 0.13 * pulse, 1 - 0.14 * pulse, 1 + 0.13 * pulse);
+        for (const mesh of parts) {
+          mesh.morphTargetInfluences![0] = Math.cos(beat);
+          mesh.morphTargetInfluences![1] = pulse;
+        }
+      });
+    }
+  }
+  return (time: number) => {
+    for (const move of visitors) move(time);
+  };
+}
+
 // A scalloped bell with radial canals and a separate skirt of flexible filaments.
 function jellyfish(node: T.Object3D) {
-  const tint = new T.Color([0xff69b8, 0xb086ff, 0x57deff, 0xff99a8, 0x967dff][Number(node.name.slice(-1))]);
+  const kind = Number(node.name.slice(-1));
+  const tint = new T.Color([0x61eaff, 0xff713e, 0xcca0ff][kind]);
   for (const child of node.children) child.visible = false;
   const bell = new T.SphereGeometry(0.42, 64, 20, 0, 2 * Math.PI, 0, 1.87);
   const p = bell.getAttribute("position");
@@ -163,9 +275,12 @@ function jellyfish(node: T.Object3D) {
   for (let i = 0; i < p.count; i++) {
     const a = Math.atan2(p.getZ(i), p.getX(i)),
       v = 1 - bell.attributes.uv.getY(i);
-    p.setY(i, 0.23 + 0.84 * p.getY(i) + 0.021 * Math.sin(16 * a) * v ** 6);
+    p.setY(i, 0.23 + [0.49, 0.97, 0.55][kind] * p.getY(i) + 0.021 * Math.sin(16 * a) * v ** 6);
     const glow = 0.29 * Math.abs(Math.cos(8 * a)) ** 12 + 0.62 * v ** 15 + 0.34 * (1 - v) ** 3;
-    colors.push(...tint.clone().lerp(new T.Color(0xfffaff), glow).toArray());
+    const c = tint.clone().lerp(new T.Color(0xfffaff), glow);
+    if (kind === 1 && Math.cos(16 * a) > 0.73) c.setHex(0xc13528);
+    if (kind === 2 && v < 0.31) c.setHex(0xffaf29);
+    colors.push(...c.toArray());
   }
   bell.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   bell.computeVertexNormals();
@@ -176,7 +291,7 @@ function jellyfish(node: T.Object3D) {
       emissive: tint,
       emissiveIntensity: 0.55,
       transparent: true,
-      opacity: 0.8,
+      opacity: kind === 0 ? 0.46 : 0.74,
       depthWrite: false,
       side: T.DoubleSide,
     }),
@@ -194,20 +309,39 @@ function jellyfish(node: T.Object3D) {
       path.push(
         new T.Vector3(
           Math.cos(a) * r + 0.04 * t * Math.sin(a + t * 6),
-          0.22 - t * (0.79 + 0.23 * Math.cos(5 * a)),
+          0.22 - t * [0.33, 1.68, 0.49][kind] * (1 + 0.24 * Math.cos(5 * a)),
           Math.sin(a) * r,
         ),
       );
     }
     strands.push(new T.TubeGeometry(new T.CatmullRomCurve3(path), 16, inner ? 0.024 : 0.006, 5, false));
   }
-  const core = new T.SphereGeometry(0.245, 24, 14);
-  core.scale(1, 0.66, 1).translate(0, 0.26, 0);
-  strands.push(core);
+  if (kind === 0) {
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const petal = new T.TorusGeometry(0.083, 0.016, 6, 22);
+      petal.rotateX(Math.PI / 2).translate(0.132 * Math.cos(a), 0.34, 0.132 * Math.sin(a));
+      strands.push(petal);
+    }
+  } else if (kind === 2) {
+    const yolk = new T.SphereGeometry(0.2, 24, 14).scale(1, 0.83, 1).translate(0, 0.43, 0);
+    node.add(new T.Mesh(yolk, new T.MeshBasicMaterial({ color: 0xffb619 })));
+    const dots = Array.from({ length: 24 }, (_, i) => {
+      const a = (i * Math.PI) / 12;
+      return new T.SphereGeometry(0.047, 8, 6).translate(
+        0.32 * Math.cos(a),
+        0.22 - 0.49 * (1 + 0.24 * Math.cos(5 * a)),
+        0.32 * Math.sin(a),
+      );
+    });
+    node.add(new T.Mesh(mergeGeometries(dots), new T.MeshBasicMaterial({ color: 0x9836ff })));
+  } else {
+    strands.push(new T.SphereGeometry(0.245, 24, 14).scale(1, 0.66, 1).translate(0, 0.26, 0));
+  }
   node.add(
     new T.Mesh(
       mergeGeometries(strands),
-      new T.MeshPhongMaterial({ color: tint, emissive: tint, emissiveIntensity: 0.7, transparent: true, opacity: 0.85 }),
+      new T.MeshPhongMaterial({ color: tint, emissive: tint, emissiveIntensity: 1.35, transparent: true, opacity: 0.85 }),
     ),
   );
 }

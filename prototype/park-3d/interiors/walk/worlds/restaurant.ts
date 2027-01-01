@@ -1,10 +1,11 @@
+import { Wildlife } from "../wildlife";
 import { diningReef } from "../coral";
 import { schoolingFish, waterColumn } from "../school";
 /* 海底观察餐厅：穹顶外的蝠鲼、海龟、礁鲨、鱼群与水母巡游，吊灯轻摆，厨师晃动招呼。 */
 import * as THREE from "three";
 import { getNode, SplashSystem } from "../../common";
 import type { OrbitActor } from "../types";
-import { isActing, rootNodes, type WalkThemeWorld } from "./types";
+import { rootNodes, type WalkThemeWorld } from "./types";
 
 interface Lamp {
   node: THREE.Object3D;
@@ -65,7 +66,7 @@ function diningShadows(glb: THREE.Group) {
 export class RestaurantWorld implements WalkThemeWorld {
   private water?: (time: number) => void;
   private school?: (time: number) => void;
-  private swimTime = 0;
+  private wildlife?: Wildlife;
   private meal: THREE.Object3D | null = null;
   private serving = 0;
   private orbit: OrbitActor[] = [];
@@ -76,10 +77,9 @@ export class RestaurantWorld implements WalkThemeWorld {
   private chefYaw = Math.PI;
   private sparkle: SplashSystem | null = null;
 
-  seek(t: number) {
-    this.swimTime = t;
-  }
   setup(scene: THREE.Scene, glb: THREE.Group): void {
+    this.wildlife = new Wildlife(glb);
+    this.wildlife.swimmers();
     const tide = { value: 0 };
     this.water = waterColumn(glb, tide);
     diningReef(glb, tide);
@@ -176,10 +176,9 @@ export class RestaurantWorld implements WalkThemeWorld {
     mat.size = 0.4;
   }
 
-  update(dt: number, time: number, actionUntil: Map<string, number>): void {
-    const acting = isActing(actionUntil, time);
-    this.swimTime += dt * (acting ? 1.25 : 1);
-    this.school?.(this.swimTime);
+  update(dt: number, time: number): void {
+    this.wildlife?.update(time);
+    this.school?.(time);
     this.water?.(time);
     this.sparkle?.update(dt);
     if (this.meal?.visible) {
@@ -187,7 +186,7 @@ export class RestaurantWorld implements WalkThemeWorld {
       this.meal.position.z = -9.94 + THREE.MathUtils.smoothstep(this.serving, 0, 0.94);
     }
     for (const a of this.orbit) {
-      const ang = a.phase + this.swimTime * a.speed * a.dir;
+      const ang = a.phase + time * a.speed * a.dir;
       const x = a.cx + a.rx * Math.cos(ang);
       // 南侧绕过露台，保持过渡处速度连续。
       const south = Math.max(0, Math.sin(ang));
@@ -197,7 +196,7 @@ export class RestaurantWorld implements WalkThemeWorld {
       const dz = (a.rz + 22.8 * south ** 2) * Math.cos(ang) * a.dir;
       const dy = Math.cos(time * 0.4 + a.phase) * 0.4 * a.bob;
       const yaw = Math.atan2(-dx, -dz);
-      const pitch = Math.atan2(dy, Math.hypot(dx, dz) || 1) * 0.8;
+      const pitch = Math.atan2(dy, Math.hypot(dx, dz) * a.speed);
       a.node.position.set(x, y, z);
       a.node.rotation.set(pitch, yaw, a.bank * a.dir * Math.sin(ang + 0.6));
       if (a.wiggle) a.node.rotation.z += Math.sin(time * 3.4 + a.phase) * a.wiggle * 0.2;
@@ -235,6 +234,7 @@ export class RestaurantWorld implements WalkThemeWorld {
   }
 
   dispose(): void {
+    this.wildlife?.dispose();
     this.sparkle?.dispose();
     this.sparkle = null;
   }

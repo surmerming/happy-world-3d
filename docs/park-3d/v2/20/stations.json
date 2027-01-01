@@ -1,0 +1,234 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lang": "zh",
+    "browser": "159.0.8154.113",
+    "visits": [
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      },
+      {
+        "station": "family_zone",
+        "destination": "fossil_dig",
+        "next": "petting_zoo"
+      },
+      {
+        "station": "petting_zoo",
+        "destination": "petting_zoo",
+        "next": "jungle_coaster"
+      },
+      {
+        "station": "jungle_coaster",
+        "destination": "jungle_coaster",
+        "next": "polar_world"
+      },
+      {
+        "station": "polar_world",
+        "destination": "polar_world",
+        "next": "dolphin_theater"
+      },
+      {
+        "station": "dolphin_theater",
+        "destination": "dolphin_theater",
+        "next": "river_rafting"
+      },
+      {
+        "station": "river_rafting",
+        "destination": "river_rafting",
+        "next": "gate"
+      },
+      {
+        "station": "gate",
+        "destination": "gate",
+        "next": "cinema_5d"
+      },
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      }
+    ],
+    "crossing": true,
+    "before": 0.43775600002050397,
+    "after": 0.412214000005126
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lang": "en",
+    "browser": "159.0.8154.113",
+    "visits": [
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      },
+      {
+        "station": "family_zone",
+        "destination": "fossil_dig",
+        "next": "petting_zoo"
+      },
+      {
+        "station": "petting_zoo",
+        "destination": "petting_zoo",
+        "next": "jungle_coaster"
+      },
+      {
+        "station": "jungle_coaster",
+        "destination": "jungle_coaster",
+        "next": "polar_world"
+      },
+      {
+        "station": "polar_world",
+        "destination": "polar_world",
+        "next": "dolphin_theater"
+      },
+      {
+        "station": "dolphin_theater",
+        "destination": "dolphin_theater",
+        "next": "river_rafting"
+      },
+      {
+        "station": "river_rafting",
+        "destination": "river_rafting",
+        "next": "gate"
+      },
+      {
+        "station": "gate",
+        "destination": "gate",
+        "next": "cinema_5d"
+      },
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      }
+    ],
+    "crossing": true,
+    "before": 0.41311699998974794,
+    "after": 0.387058999979496
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lang": "zh",
+    "browser": "159.0.8154.113",
+    "visits": [
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      },
+      {
+        "station": "family_zone",
+        "destination": "fossil_dig",
+        "next": "petting_zoo"
+      },
+      {
+        "station": "petting_zoo",
+        "destination": "petting_zoo",
+        "next": "jungle_coaster"
+      },
+      {
+        "station": "jungle_coaster",
+        "destination": "jungle_coaster",
+        "next": "polar_world"
+      },
+      {
+        "station": "polar_world",
+        "destination": "polar_world",
+        "next": "dolphin_theater"
+      },
+      {
+        "station": "dolphin_theater",
+        "destination": "dolphin_theater",
+        "next": "river_rafting"
+      },
+      {
+        "station": "river_rafting",
+        "destination": "river_rafting",
+        "next": "gate"
+      },
+      {
+        "station": "gate",
+        "destination": "gate",
+        "next": "cinema_5d"
+      },
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      }
+    ],
+    "crossing": true,
+    "before": 0.4337569999897479,
+    "after": 0.40451699998974794
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lang": "en",
+    "browser": "159.0.8154.113",
+    "visits": [
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      },
+      {
+        "station": "family_zone",
+        "destination": "fossil_dig",
+        "next": "petting_zoo"
+      },
+      {
+        "station": "petting_zoo",
+        "destination": "petting_zoo",
+        "next": "jungle_coaster"
+      },
+      {
+        "station": "jungle_coaster",
+        "destination": "jungle_coaster",
+        "next": "polar_world"
+      },
+      {
+        "station": "polar_world",
+        "destination": "polar_world",
+        "next": "dolphin_theater"
+      },
+      {
+        "station": "dolphin_theater",
+        "destination": "dolphin_theater",
+        "next": "river_rafting"
+      },
+      {
+        "station": "river_rafting",
+        "destination": "river_rafting",
+        "next": "gate"
+      },
+      {
+        "station": "gate",
+        "destination": "gate",
+        "next": "cinema_5d"
+      },
+      {
+        "station": "cinema_5d",
+        "destination": "cinema_5d",
+        "next": "family_zone"
+      }
+    ],
+    "crossing": true,
+    "before": 0.40670999999999996,
+    "after": 0.38090999999999997
+  }
+]

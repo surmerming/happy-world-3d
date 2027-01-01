@@ -1,10 +1,14 @@
-import { rapidsSurface, cascades } from "../water/rapids";
+import { icefall } from "../water/icefall";
+import {pavement} from "../realm/finishes"
+import { playCourt } from "../surfaces/play-court";
+import type { TideShow } from "./tide";
+import { rapidsSurface, cascades, meltwater } from "../water/rapids";
 /* garden 园区外观处理：地面投影 AO、草地纹理、溪流/瀑布着色器与局部材质微调。 */
 import * as THREE from "three";
 import { gardenSurfaces } from "../surfaces";
 
 // Projected ground cover, soft contact shadows and a cutaway island silhouette.
-export function dressGarden(root: THREE.Group, trees: number[][]) {
+export function dressGarden(root: THREE.Group, trees: number[][], tide: TideShow) {
   const time = { value: 0 };
   const surface = gardenSurfaces();
   let seed = 335;
@@ -43,17 +47,22 @@ export function dressGarden(root: THREE.Group, trees: number[][]) {
     if (!(obj instanceof THREE.Mesh)) return;
     const name = obj.name;
     if (name.startsWith("LAKE__")) return;
+    if (name === "ENV__meltwater") {
+      obj.material = meltwater(time, tide.night);
+      obj.castShadow = false;
+      return;
+    }
     if (name === "ENV__rapids") {
-      rapidsSurface(obj,time,false);
+      rapidsSurface(obj,time,false).mat.uniforms.night = tide.night;
       return;
     }
     if (name === "ENV__river_cascades") {
-      obj.material=cascades(time);
+      obj.material=cascades(time, tide.night);
       return;
     }
     if (name === "ENV__falls") {
       obj.material = new THREE.ShaderMaterial({
-        uniforms: { time },
+        uniforms: { time, tide: tide.phase, night: tide.night },
         side: THREE.DoubleSide,
         vertexShader: `
           varying vec3 p;
@@ -63,7 +72,7 @@ export function dressGarden(root: THREE.Group, trees: number[][]) {
           }`,
         fragmentShader: `
           varying vec3 p;
-          uniform float time;
+          uniform float time, tide, night;
           float riverHash(vec2 q){
             vec3 s=fract(q.xyx*vec3(.1031,.1030,.0973));
             s+=dot(s,s.yzx+33.33);
@@ -80,28 +89,33 @@ export function dressGarden(root: THREE.Group, trees: number[][]) {
             flow.x+=.65*flowNoise(flow*.43);
             float froth=.55*flowNoise(flow)+.31*flowNoise(flow*2.7)+.14*flowNoise(flow*5.);
             vec3 col=mix(vec3(.21,.55,.66),vec3(.91,.99,1.),smoothstep(.2,.77,froth));
+            float impact=1.-smoothstep(.3,4.2,p.y+froth*2.);
+            float ribbons=smoothstep(.61,.83,froth+.18*impact);
+            col=mix(col,vec3(.85,.985,1.),.42*impact+.45*ribbons);
+            float front=3.+(33.-p.y)*.087;
+            float beam=(1.-smoothstep(.0,.86,abs(tide-front)))*(1.-smoothstep(5.,9.,abs(p.x+10.)));
+            col=mix(col*(1.-.49*night),vec3(.02,.94,1.)+froth*.32,beam);
             gl_FragColor=vec4(col,1.);
           }`,
       });
       obj.castShadow = false;
       return;
     }
-    const mat = obj.material.clone() as THREE.MeshStandardMaterial;
+    // Cloning a live shader disconnects its uniforms from the animation loop.
+    if (!(obj.material instanceof THREE.MeshStandardMaterial)) return;
+    const mat = obj.material.clone();
     obj.material = mat;
     obj.receiveShadow = true;
     if (name.startsWith("POI__")) mat.roughness = 0.62;
     if (name === "ENV__palms" || name === "ENV__river_plants") mat.side = THREE.DoubleSide;
     if (/crags|ledge|polar_world|river_rafting|market|gate|underwater_restaurant|petting_zoo|roads|center_lake/.test(name)) {
       surface(obj, mat);
+      if(name.startsWith("ENV__roads"))pavement(mat)
       return;
     }
-    if (name === "ENV__whale" || name === "POI__ocean_wonder") {
-      mat.roughness = 0.32;
-      if (name === "ENV__whale") {
-        mat.emissive.setHex(0x0d3450);
-        mat.color.multiplyScalar(1.75);
-      }
-      mat.metalness = 0.09;
+    if (name.startsWith("ENV__tide") || name === "POI__ocean_wonder") {
+      tide.style(name === "POI__ocean_wonder" ? "Facade" : name.slice("ENV__tide".length), mat);
+      if (name === "ENV__tideGem" || name === "ENV__tidePearl") tide.halo(obj);
       return;
     }
     if (name.startsWith("POI__cinema_5d")) {
@@ -125,16 +139,32 @@ export function dressGarden(root: THREE.Group, trees: number[][]) {
     mat.color.multiplyScalar(1.13);
     {
       mat.aoMap = ao;
-      mat.aoMapIntensity = 0.88;
+      mat.aoMapIntensity = 0.73;
       const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1100, 1100), new THREE.ShadowMaterial({ opacity: 0.19 }));
       // The terrain itself casts the silhouette on the cream page.
       obj.castShadow = true;
 
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.y = -9;
+      // Composite the silhouette behind translucent coastal water.
+      shadow.material.depthWrite = false;
+      shadow.renderOrder = -1;
+      // Do not project the paper backdrop shadow across the falling river.
+      shadow.material.onBeforeCompile = (shader) => {
+        shader.vertexShader = "varying vec2 page;\n" + shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\npage=(modelMatrix*vec4(position,1.)).xz;",
+        );
+        shader.fragmentShader = "varying vec2 page;\n" + shader.fragmentShader.replace(
+          "#include <tonemapping_fragment>",
+          "gl_FragColor.a*=smoothstep(10.,16.,length(page-vec2(-207.,45.)));\n#include <tonemapping_fragment>",
+        );
+      };
       shadow.receiveShadow = true;
       root.parent?.add(shadow);
     }
   });
+  playCourt(root);
+  icefall(root,time,tide);
   return time;
 }

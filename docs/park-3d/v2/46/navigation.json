@@ -1,0 +1,217 @@
+[
+  {
+    "width": 390,
+    "lang": "zh",
+    "overview": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "jungle_coaster",
+      "cheer_playland",
+      "treehouse",
+      "kitty",
+      "flower_wheel",
+      "lighthouse",
+      "cable_east"
+    ],
+    "filters": {
+      "landmark": 2,
+      "ocean": 7,
+      "ride": 12,
+      "family": 7,
+      "nature": 7,
+      "service": 2
+    },
+    "services": [
+      "underwater_restaurant",
+      "family_service"
+    ],
+    "districts": 8,
+    "zoom": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "dolphin_theater",
+      "aquarium",
+      "river_rafting",
+      "jungle_coaster",
+      "cheer_playland",
+      "kitty",
+      "balloon",
+      "cable_west",
+      "cable_east"
+    ],
+    "family": [
+      "polar_teacups",
+      "cheer_playland",
+      "family_service"
+    ]
+  },
+  {
+    "width": 390,
+    "lang": "en",
+    "overview": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "jungle_coaster",
+      "cheer_playland",
+      "treehouse",
+      "kitty",
+      "flower_wheel",
+      "lighthouse",
+      "cable_east"
+    ],
+    "filters": {
+      "landmark": 2,
+      "ocean": 7,
+      "ride": 12,
+      "family": 7,
+      "nature": 7,
+      "service": 2
+    },
+    "services": [
+      "underwater_restaurant",
+      "family_service"
+    ],
+    "districts": 8,
+    "zoom": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "dolphin_theater",
+      "river_rafting",
+      "jungle_coaster",
+      "cheer_playland",
+      "kitty",
+      "balloon",
+      "cable_west",
+      "cable_east"
+    ],
+    "family": [
+      "polar_teacups",
+      "cheer_playland",
+      "family_service"
+    ]
+  },
+  {
+    "width": 1440,
+    "lang": "zh",
+    "overview": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "river_rafting",
+      "jungle_coaster",
+      "cheer_playland",
+      "treehouse",
+      "kitty",
+      "flower_wheel",
+      "lighthouse",
+      "cable_east"
+    ],
+    "filters": {
+      "landmark": 2,
+      "ocean": 7,
+      "ride": 12,
+      "family": 7,
+      "nature": 7,
+      "service": 2
+    },
+    "services": [
+      "underwater_restaurant",
+      "family_service"
+    ],
+    "districts": 8,
+    "zoom": [
+      "gate",
+      "center_lake",
+      "polar_world",
+      "dolphin_theater",
+      "aquarium",
+      "wetlands",
+      "river_rafting",
+      "forest",
+      "savanna",
+      "petting_zoo",
+      "jungle_coaster",
+      "cinema_5d",
+      "cheer_playland",
+      "kids_driving_school",
+      "kitty",
+      "flower_wheel",
+      "balloon"
+    ],
+    "family": [
+      "petting_zoo",
+      "polar_teacups",
+      "splash_pad",
+      "cheer_playland",
+      "kids_driving_school",
+      "family_service"
+    ]
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "overview": [
+      "tide_eye",
+      "gate",
+      "center_lake",
+      "polar_world",
+      "river_rafting",
+      "jungle_coaster",
+      "cheer_playland",
+      "treehouse",
+      "kitty",
+      "flower_wheel",
+      "lighthouse",
+      "cable_east"
+    ],
+    "filters": {
+      "landmark": 2,
+      "ocean": 7,
+      "ride": 12,
+      "family": 7,
+      "nature": 7,
+      "service": 2
+    },
+    "services": [
+      "underwater_restaurant",
+      "family_service"
+    ],
+    "districts": 8,
+    "zoom": [
+      "gate",
+      "center_lake",
+      "polar_world",
+      "dolphin_theater",
+      "aquarium",
+      "wetlands",
+      "river_rafting",
+      "forest",
+      "savanna",
+      "petting_zoo",
+      "jungle_coaster",
+      "cinema_5d",
+      "cheer_playland",
+      "kids_driving_school",
+      "kitty",
+      "flower_wheel",
+      "balloon"
+    ],
+    "family": [
+      "petting_zoo",
+      "polar_teacups",
+      "splash_pad",
+      "cheer_playland",
+      "kids_driving_school",
+      "family_service"
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { bout, variation } from "./behavior";
 import * as T from "three";
 
 // Clumps of curved blades, with pale sunlit tips and dark bases.
@@ -79,11 +80,31 @@ export function rabbit(node: T.Object3D, white: boolean) {
   const skin = white ? 0xefebe1 : 0xbf8b60,
     cream = 0xffeed8;
   const geo = new T.SphereGeometry(1, 22, 16);
+  // A tapered rump, flattened ear tips and a darker dorsal coat.
+  function coat(profile: "body" | "ear" | "head") {
+    const shape = new T.SphereGeometry(1, 42, 30);
+    const pos = shape.attributes.position;
+    const colors = new T.BufferAttribute(new Float32Array(pos.count * 3), 3);
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      if (profile === "body") pos.setXYZ(i, x * (1 + 0.24 * z), y * (1 + 0.15 * z) + 0.1 * z, z);
+      if (profile === "ear") pos.setXYZ(i, x * (1 + 0.25 * y), y, z * 0.78 + 0.15 * y * y);
+      if (profile === "head") pos.setXYZ(i, x * (1 + 0.16 * z), y + 0.14 * z, z);
+      const shade = 1 - (white ? 0.11 : 0.31) * T.MathUtils.smoothstep(y, -0.26, 0.98);
+      const grain = 0.96 + 0.08 * variation(x + y, z);
+      colors.setXYZ(i, grain * shade, grain * shade ** 1.2, grain * shade ** 1.32);
+    }
+    shape.setAttribute("color", colors);
+    shape.computeVertexNormals();
+    return shape;
+  }
+  const earShape = coat("ear");
   const materials = new Map<number, T.MeshStandardMaterial>();
-  function part(parent: T.Object3D, color: number, x: number, y: number, z: number, w: number, h: number, d: number) {
-    if (!materials.has(color))
-      materials.set(color, new T.MeshStandardMaterial({ color, roughness: color === 0x241a18 ? 0.24 : 0.9 }));
-    const m = new T.Mesh(geo, materials.get(color));
+  function part(parent: T.Object3D, color: number, x: number, y: number, z: number, w: number, h: number, d: number, shape = geo) {
+    const key = shape === geo ? color : -color;
+    if (!materials.has(key))
+      materials.set(key, new T.MeshStandardMaterial({ color, vertexColors: shape !== geo, roughness: color === 0x241a18 ? 0.24 : 0.9 }));
+    const m = new T.Mesh(shape, materials.get(key));
     m.scale.set(w, h, d);
     m.position.set(x, y, z);
     m.castShadow = true;
@@ -91,28 +112,29 @@ export function rabbit(node: T.Object3D, white: boolean) {
     parent.add(m);
     return m;
   }
-  part(node, skin, 0, 0.275, 0.052, 0.214, 0.227, 0.33);
+  const body = part(node, skin, 0, 0.265, 0.052, 0.20, 0.218, 0.345, coat("body"));
   part(node, cream, 0, 0.24, 0.374, 0.086, 0.094, 0.088);
   const head = new T.Group();
   node.add(head);
-  head.position.set(0, 0.417, -0.207);
-  part(head, skin, 0, 0, 0, 0.176, 0.168, 0.191);
+  head.position.set(0, 0.4, -0.218);
+  head.name = "RabbitHead";
+  part(head, skin, 0, 0, 0, 0.165, 0.151, 0.19, coat("head"));
   part(head, cream, 0, -0.035, -0.153, 0.099, 0.075, 0.07);
   const nose = part(head, 0xb76461, 0, -0.015, -0.222, 0.028, 0.016, 0.014);
   const sides = [-1, 1].map((side) => {
     const ear = new T.Group();
     head.add(ear);
     ear.position.set(side * 0.074, 0.119, 0.03);
-    part(ear, skin, 0, 0.17, 0, 0.062, 0.208, 0.039);
-    part(ear, 0xe39191, 0, 0.182, -0.018, 0.042, 0.17, 0.026);
-    const eye = part(head, 0x241a18, side * 0.128, 0.025, -0.114, 0.035, 0.039, 0.034);
-    const glint = part(head, 0xffffff, side * 0.137, 0.038, -0.144, 0.008, 0.008, 0.007);
+    part(ear, skin, 0, 0.17, 0, 0.053, 0.202, 0.037, earShape);
+    part(ear, 0xe39191, 0, 0.182, -0.018, 0.032, 0.167, 0.023, earShape);
+    const eye = part(head, 0x241a18, side * 0.116, 0.019, -0.105, 0.029, 0.032, 0.028);
+    const glint = part(head, 0xffffff, side * 0.127, 0.03, -0.128, 0.006, 0.006, 0.005);
     part(head, cream, side * 0.058, -0.061, -0.172, 0.05, 0.04, 0.042);
     const leg = part(node, skin, side * 0.155, 0.203, 0.124, 0.097, 0.17, 0.146);
     const foot = part(node, cream, side * 0.155, 0.039, 0.049, 0.075, 0.043, 0.146);
     part(node, skin, side * 0.086, 0.132, -0.134, 0.052, 0.138, 0.052);
     part(node, cream, side * 0.086, 0.034, -0.191, 0.054, 0.039, 0.093);
-    const strands = [];
+    const strands = [0, -0.023, -0.224, 0, -0.052, -0.222, 0, -0.052, -0.222, side * 0.023, -0.065, -0.216];
     for (let j = -1; j <= 1; j++)
       strands.push(side * 0.068, -0.047 + j * 0.012, -0.198, side * 0.238, -0.038 + j * 0.038, -0.225);
     head.add(
@@ -123,14 +145,21 @@ export function rabbit(node: T.Object3D, white: boolean) {
     );
     return { ear, eye, glint, leg, foot, side };
   });
-  return (t: number, hop: number, fed: boolean) => {
-    head.rotation.x = (fed ? -0.34 : 0.04) + Math.sin(t * (fed ? 11 : 2.2)) * (fed ? 0.08 : 0.047);
-    nose.position.y = -0.015 + 0.004 * Math.sin(t * 17);
+  return (t: number, hop: number, attention: number, rest: number) => {
+    const listen = rest * bout(t % 8, 5.1, 7.93, 0.52) * (1 - attention);
+    const sniff = rest * (1 - listen) + attention * (1 - rest);
+    const turn = listen * (variation(white ? 1 : 2, Math.floor(t / 8)) > 0.5 ? 1 : -1);
+    body.scale.y = 0.218 + 0.004 * Math.sin(t * 4.8);
+    head.position.y = 0.4 + 0.045 * listen - 0.115 * sniff;
+    head.position.z = -0.218 - 0.048 * sniff;
+    head.rotation.set(0.16 * listen - 0.62 * sniff + 0.042 * Math.sin(t * 11) * sniff, turn * 0.49, -0.085 * turn, "YXZ");
+    nose.position.y = -0.015 + (0.002 + 0.004 * sniff) * Math.sin(t * 21);
     for (const { ear, eye, glint, leg, foot, side } of sides) {
-      ear.rotation.z = -side * (0.19 + 0.16 * Math.sin(t * 1.67 + side));
-      ear.rotation.x = 0.16 + 0.57 * hop + 0.24 * Math.max(0, Math.sin(t * 3 + side)) ** 8;
+      ear.rotation.z = -side * (0.21 + 0.09 * Math.sin(t * 1.67 + side) + 0.12 * turn * side);
+      ear.rotation.y = 0.5 * turn + 0.19 * side * Math.sin(t * 2 + side);
+      ear.rotation.x = 0.19 + 0.57 * hop + 0.72 * sniff - 0.15 * listen + 0.2 * Math.max(0, Math.sin(t * 3 + side)) ** 8;
       const blink = Math.max(0, Math.cos(t * 1.7)) ** 110;
-      eye.scale.y = 0.039 * (1 - 0.94 * blink);
+      eye.scale.y = 0.032 * (1 - 0.94 * blink);
       glint.visible = blink < 0.4;
       foot.position.z = 0.049 + 0.189 * hop;
       foot.rotation.x = 0.56 * hop;
@@ -178,17 +207,25 @@ export function grazer(node: T.Object3D, kind: string) {
   node.traverse((m) => {
     if (m instanceof T.Mesh) m.material = material;
   });
-  return (t: number, _hop: number, fed: boolean) => {
-    const grazing = fed ? 0 : T.MathUtils.smoothstep(Math.sin(t * 0.77), -0.14, 0.88);
-    const bite = Math.sin(t * 10);
-    neck.rotation.x = -angle * grazing + 0.034 * Math.sin(t * 2.4);
-    neck.rotation.y = 0.13 * Math.sin(t * 1.1) * (1 - 0.7 * grazing);
-    head.rotation.x = 0.037 * Math.sin(t * 3) + grazing * (angle - 1.02) + (fed ? 0.16 : 0);
-    head.rotation.y = 0.14 * Math.sin(t * 1.43);
-    jaw.rotation.x = -(0.07 + 0.067 * bite) * (fed || grazing > 0.55 ? 1 : 0.28);
-    jaw.position.x = 0.006 * Math.sin(t * 10 + 0.7);
-    left.rotation.z = 0.32 * Math.max(0, Math.cos(t * 2.4)) ** 18;
-    right.rotation.z = -0.3 * Math.max(0, Math.cos(t * 1.7 + 2)) ** 21;
+  const seed = [...key].reduce((sum, char) => sum * 1.17 + char.charCodeAt(0), 0);
+  const period = 6.8 + 1.7 * variation(seed, 2);
+  return (t: number, _hop: number, attention: number) => {
+    const cycle = Math.floor(t / period);
+    const local = t % period;
+    const biteEnd = period * (0.51 + 0.18 * variation(seed, cycle));
+    const grazing = bout(local, 0, biteEnd, 0.94) * (1 - attention);
+    const watch = bout(local, biteEnd - 0.3, period, 0.65) * (1 - attention);
+    const turn = watch * (variation(seed + 3, cycle) - 0.5);
+    const chewing = Math.max(attention, bout(local, 0.85, biteEnd + 0.92, 0.4));
+    const bite = Math.sin(t * (wool ? 8.9 : 10.2) + 0.32 * Math.sin(t * 3.1));
+    neck.rotation.x = -angle * grazing + 0.031 * Math.sin(t * 2.4);
+    neck.rotation.y = 0.1 * Math.sin(t * 1.1) * (1 - 0.7 * grazing) + turn * 0.6;
+    head.rotation.x = 0.034 * Math.sin(t * 3) + grazing * (angle - 1.02) + attention * 0.16;
+    head.rotation.y = 0.105 * Math.sin(t * 1.43) + turn * 0.47;
+    jaw.rotation.x = -(0.07 + 0.067 * bite) * chewing;
+    jaw.position.x = 0.006 * Math.sin(t * 10 + 0.7) * chewing;
+    left.rotation.z = 0.32 * Math.max(0, Math.cos(t * 2.4)) ** 18 + Math.max(0, turn);
+    right.rotation.z = -0.3 * Math.max(0, Math.cos(t * 1.7 + 2)) ** 21 + Math.min(0, turn);
     head.rotation.z = (wool ? 0.066 : 0.042) * Math.sin(t * 1.38);
   };
 }

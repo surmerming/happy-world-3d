@@ -48,16 +48,22 @@ export function schoolingFish(root: T.Object3D) {
     for (let i = 0; i < 14; i++) {
       const row = Math.floor(i / 3),
         slot = (i % 3) - 1;
-      const phase = time * 1.65 - row * 0.35 - slot * 0.16;
+      // The shoal changes direction from the front row back. At the
+      // tightest point each fish tucks closer to its neighbours.
+      const delayed = time - row * 0.19 - Math.abs(slot) * 0.055;
+      const phase = delayed * 1.32 + 0.32 * Math.sin(delayed * 0.72);
+      const turn = Math.cos(phase);
+      const width = 0.57 - 0.12 * turn ** 2;
+      const lateral = 0.43 * Math.sin(phase) + 0.18 * Math.sin(delayed * 0.51);
       const beat = time * (8.1 + 0.14 * i) + i * 2.4;
       body.position.set(
-        0.52 * slot + 0.21 * Math.sin(phase),
+        width * slot + lateral,
         0.58 * Math.sin(i * 2.4) + 0.09 * Math.sin(phase),
-        0.81 * (row - 2) + slot * 0.18,
+        0.81 * (row - 2) + slot * 0.18 + 0.055 * Math.sin(phase + i),
       );
-      body.rotation.set(0.07 * Math.cos(phase), -0.25 * Math.cos(phase) + 0.09 * Math.sin(beat), 0.12 * Math.sin(phase), "YXZ");
+      body.rotation.set(0.07 * Math.cos(phase), -0.3 * turn + 0.052 * Math.sin(beat), 0.12 * Math.sin(phase), "YXZ");
       body.scale.setScalar(0.89 + 0.13 * Math.cos(i * 7));
-      tail.rotation.y = 0.63 * Math.sin(beat - 0.7);
+      tail.rotation.y = (0.31 + 0.32 * Math.abs(turn)) * Math.sin(beat - 0.7);
       body.updateMatrixWorld(true);
       bodies.setMatrixAt(i, body.matrixWorld);
       tails.setMatrixAt(i, tail.matrixWorld);

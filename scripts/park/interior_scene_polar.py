@@ -1,6 +1,6 @@
 """欢乐天地：极地世界内部场景（polar_world.glb）。
 
-冰雪展厅：左侧企鹅冰池（浮冰上的企鹅 + 游泳企鹅）、右侧白鲸池与海豹浮冰、
+冰雪展厅：左侧企鹅冰池（浮冰上的企鹅 + 游泳企鹅）、右侧海豹池与浮冰、
 北侧北极熊雪丘、东侧冰屋、西北侧发光冰洞，四周雪松环绕。
 """
 import math
@@ -8,7 +8,6 @@ import random
 
 from park_lib import Part, add_empty, export_glb, reset_scene
 from interior_build_lib import ellipse_disc, ellipse_tube
-from interior_actors import beluga
 from interior_actors_extras import penguin, polar_bear, seal
 
 tau = math.tau
@@ -49,13 +48,13 @@ def build_polar_world():
     ellipse_disc(pw, -7.5, 0.0, 0.05, 6.24, 4.44, 0.06, "#4fc3e8", top_color="#54c8ee", seg=56)
     pw.to_object("WATER__pond")
 
-    # 右侧白鲸池
+    # 右侧海豹池
     bel = Part()
     ellipse_disc(bel, 8.0, 1.0, -0.36, 6.1, 4.7, 0.42, "#8fcbe8", top_color="#a6d8f0", seg=56)
     ellipse_tube(bel, 8.0, 1.0, 0.14, 6.12, 4.72, 0.3, "#f7fcff", seg=60, minor=7)
     for cx, cy, rx, ry in [(11.8, 3.4, 1.9, 1.4), (5.4, -1.6, 1.3, 0.95)]:
         ellipse_disc(bel, cx, cy, 0.1, rx, ry, 0.16, "#dff2fc", top_color="#ffffff", seg=28)
-    bel.to_object("ENV__polar_beluga_pool")
+    bel.to_object("ENV__polar_seal_pool")
     bw = Part()
     ellipse_disc(bw, 8.0, 1.0, 0.05, 5.66, 4.26, 0.06, "#4fc3e8", top_color="#54c8ee", seg=56)
     bw.to_object("WATER__pool")
@@ -138,7 +137,6 @@ def build_polar_world():
     # 讲解点
     for name, (x, y, z) in {
         "penguin": (-7.5, -5.6, 1.95),
-        "beluga": (8.0, -4.2, 1.95),
         "bear": (0.2, 10.6, 2.55),
         "igloo": (14.8, 8.0, 2.4),
         "ice_cave": (-15.5, 10.4, 2.6),
@@ -165,14 +163,6 @@ def build_polar_world():
         ob.location = (x, y, 0.0)
         ob.rotation_euler = (0, 0, yaw)
 
-    # 白鲸
-    for i, (x, y, yaw) in enumerate([(6.5, 2.0, 1.2), (9.5, 0.2, -0.8)]):
-        p = Part()
-        beluga(p, 1.2)
-        ob = p.to_object(f"ACTOR__beluga_{i}")
-        ob.location = (x, y, 0.12)
-        ob.rotation_euler = (0, 0, yaw)
-
     # 北极熊母子
     p = Part()
     polar_bear(p)
@@ -185,7 +175,7 @@ def build_polar_world():
     ob.location = (3.0, 12.2, 1.12)
     ob.rotation_euler = (0, 0, -0.6)
 
-    # 海豹（白鲸池浮冰上晒太阳）
+    # 海豹（海豹池浮冰上晒太阳）
     for i, (x, y, yaw) in enumerate([(11.8, 3.5, 2.7), (11.1, 2.9, 2.3)]):
         p = Part()
         seal(p, "#8a99a8" if i == 0 else "#7f90a0")

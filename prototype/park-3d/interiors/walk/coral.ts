@@ -159,14 +159,85 @@ function reefMaterial(tide: Tide) {
 }
 
 export function shallowReef(glb: T.Group, tide: Tide, water: T.Mesh) {
-  const old = glb.getObjectByName("ENV__ocean_reef");
-  if (old) old.visible = false;
+
   const west = new T.Group(),
     ring = new T.Group();
   west.name = "ShallowReef";
-  west.position.set(-13.2, 0.17, 5.6);
+  west.position.set(-23.7, 2.52, 0);
+  west.rotation.y = Math.PI / 2;
+  west.scale.setScalar(0.7);
+  const shell = new T.Group();
+  shell.name = "ENV__reef_globe";
+  shell.position.set(-23.7, 4.25, 0);
+  const radius = 3.55;
+  const sphere = new T.SphereGeometry(radius, 96, 64);
+  // The player can walk right up to the side. Bridge the recessed wall
+  // socket to the equator so the rear hemisphere never floats off the wall.
+  const collar = new T.Mesh(
+    new T.CylinderGeometry(radius + .035, 3.87, 2.55, 96, 1, true),
+    new T.MeshStandardMaterial({ color: 0x267694, metalness: .24, roughness: .39 }),
+  );
+  collar.rotation.z = -Math.PI / 2;
+  collar.position.x = -1.275;
+  shell.add(collar);
+  for (const [x, r, thickness, color] of [
+    [0, radius, .105, 0xb9e9ee],
+    [-.23, radius + .08, .038, 0xffc475],
+    [-2.34, 3.84, .065, 0x93edf8],
+  ]) {
+    const rim = new T.Mesh(new T.TorusGeometry(r, thickness, 12, 96),
+      new T.MeshStandardMaterial({ color, roughness: .32, metalness: .23 }));
+    rim.rotation.y = Math.PI / 2;
+    rim.position.x = x;
+    shell.add(rim);
+  }
+  // Stop the underwater backdrop before the wall's original mounting rings.
+  const waterShell = sphere.clone();
+  const back = waterShell.attributes.position;
+  for (let i = 0; i < back.count; i++) back.setX(i, Math.max(-.95, back.getX(i)));
+  shell.add(new T.Mesh(waterShell, water.material));
+
+  // Extend the sandy shelf down the glass. The undulating edge is shared by
+  // the upper and lower surfaces, even when the viewer is below the shelf.
+  const innerRadius = radius - .025;
+  const sandY = west.position.y - shell.position.y;
+  const latitude = Math.acos(sandY / innerRadius);
+  const edge = innerRadius * Math.sin(latitude);
+  const bed = new T.SphereGeometry(innerRadius, 96, 24, 0, tau, latitude, Math.PI - latitude);
+  const sand = new T.CircleGeometry(edge, 96);
+  sand.rotateX(-Math.PI / 2);
+  sand.translate(0, sandY, 0);
+  for (const geo of [bed, sand]) {
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const a = Math.atan2(z, x);
+      const wave = .15 * Math.sin(5*a) + .075 * Math.cos(9*a);
+      const r = Math.hypot(x,z);
+      if (r < .01) continue;
+      const height = y + wave * (r / edge) ** 5;
+      const k = Math.sqrt(Math.max(0, innerRadius ** 2 - height ** 2)) / r;
+      p.setXYZ(i, x*k, height, z*k);
+    }
+    geo.computeVertexNormals();
+  }
+  shell.add(new T.Mesh(bed, rippleSand(tide, 0xb39263)), new T.Mesh(sand, rippleSand(tide, 0xe3cc99)));
+  const globe = new T.Mesh(sphere, new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    vertexShader: `varying vec3 n,eye;
+      void main(){vec4 v=modelViewMatrix*vec4(position,1.);
+        eye=-v.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
+    fragmentShader: `varying vec3 n,eye;
+      void main(){vec3 N=normalize(n);
+        float edge=pow(1.-max(0.,dot(N,normalize(eye))),2.);
+        float glint=pow(max(0.,dot(N,normalize(vec3(-.5,.67,.65)))),68.);
+        gl_FragColor=vec4(mix(vec3(.12,.74,.93),vec3(.9,1.,1.),glint+edge),.06+.85*edge+.62*glint);}`,
+  }));
+  globe.renderOrder = 3;
+  shell.add(globe);
+  glb.add(shell);
   ring.name = "ReefFans";
-  ring.position.set(0, 0.19, 0.5);
+  ring.position.set(0, 0.86, 0.5);
   glb.add(west, ring);
   const close = new T.Group();
   close.name = "ReefDepth";
@@ -303,23 +374,36 @@ export function shallowReef(glb: T.Group, tide: Tide, water: T.Mesh) {
       grass(side * (0.85 + 2.56 * Math.sin(a + 0.57)), 0, 1.56 * Math.cos(a), 1, 0.6 + 0.64 * random(), 1, 0x3cd6a3);
     }
   }
+  const seabed = new T.Mesh(new T.PlaneGeometry(22.98, 10.98), rippleSand(tide, 0x84c9ca));
+  seabed.rotation.x = -Math.PI / 2;
+  seabed.position.y = -.02;
+  ring.add(seabed);
+  const ridges = batch(ring, stone, 56);
+  const seaFans = batch(ring, horn, 18);
+  const caps = batch(ring, plate, 18);
+  for (let i = 0; i < 28; i++) {
+    const x = -10.25 + (i%14)*1.57;
+    const z = (i<14 ? -1 : 1)*(4.04 + random()*.56);
+    const h = .15 + (.45 + random()*.9) * Math.pow(Math.abs(x)/10, 2) + (i<14 ? .38 : 0);
+    ridges(x, 0, z, 1.02, h, .75, stones[i%4]);
+    ridges(x+.36, 0, z*.86, .62, h*.61, .55, 0x325576);
+    if (Math.abs(x)>5.5) {
+      seaFans(x, h*.58, z, .62, .53+h*.24, .53, hues[i%5]);
+      caps(x-.36, h*.45, z*.92, .55, .48, .56, hues[(i+2)%5]);
+    }
+  }
   const edgeRock = batch(ring, pebble, 48),
     edgeCoral = batch(ring, horn, 12),
     edgePlate = batch(ring, plate, 12);
   for (let i = 0; i < 12; i++) {
     const a = (tau * i) / 12,
-      x = 4.62 * Math.cos(a),
+      x = 10.37 * Math.cos(a),
       z = 4.62 * Math.sin(a);
     for (let j = 0; j < 4; j++) edgeRock(x + 0.57 * Math.cos(j * 1.7), 0, z + 0.52 * Math.sin(j * 1.7), 0.42, 0.29, 0.4, stones[j]);
     edgeCoral(x, 0.08, z, 0.46, 0.45 + 0.22 * random(), 0.46, hues[i % 5]);
     edgePlate(x + 0.55 * Math.sin(a), 0.08, z - 0.55 * Math.cos(a), 0.55, 0.47, 0.55, hues[(i + 2) % 5]);
   }
-  const sand = new T.Mesh(new T.CylinderGeometry(1, 1, 0.24, 80), new T.MeshStandardMaterial({ color: 0xe3cc99 }));
-  sand.scale.set(4.19, 1, 2.79);
-  sand.position.y = -0.12;
-  west.add(sand);
   // In the close-up, extend the seabed past the rim of the exhibit.
-  sand.name = "ReefPlinth";
   const sandBed = new T.CircleGeometry(30, 96);
   const floor = new T.Mesh(sandBed, rippleSand(tide, 0x62a2ac));
   floor.rotation.x = -Math.PI / 2;
@@ -354,11 +438,16 @@ export function shallowReef(glb: T.Group, tide: Tide, water: T.Mesh) {
   const shoal = new T.Group();
   shoal.scale.setScalar(0.36);
   const animate = schoolingFish(shoal);
-  close.add(shoal);
+  west.add(shoal);
+  const fill = new T.PointLight(0xffedd0, 17, 5);
+  fill.position.set(0, 3.6, 1.5);
+  west.add(fill);
   return (time: number) => {
-    if (!close.visible) return;
+    if (!west.visible) return;
+    fill.visible = !close.visible;
+    west.scale.y = close.visible ? 0.7 : 1.13;
     const a = time * 0.41;
-    shoal.position.set(1.21 * Math.sin(a), 1.92 + 0.09 * Math.sin(a * 2), 0.65 + 0.31 * Math.cos(a));
+    shoal.position.set(1.21 * Math.sin(a), (close.visible ? 1.92 : 2.85) + 0.09 * Math.sin(a * 2), 0.65 + 0.31 * Math.cos(a));
     shoal.rotation.y = Math.atan2(-1.21 * Math.cos(a), 0.31 * Math.sin(a));
     animate(time);
   };

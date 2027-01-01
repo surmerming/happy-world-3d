@@ -1,0 +1,42 @@
+[
+  {
+    "quality": "high",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 6132344
+  },
+  {
+    "quality": "high",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 6819310
+  },
+  {
+    "quality": "high",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 6858916
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 7010074
+  }
+]

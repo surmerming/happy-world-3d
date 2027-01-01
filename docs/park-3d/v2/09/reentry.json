@@ -1,0 +1,170 @@
+[
+  {
+    "lap": 0,
+    "key": "dolphin_theater",
+    "loadMs": 55,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 127,
+    "textures": 14
+  },
+  {
+    "lap": 0,
+    "key": "sea_lion_theater",
+    "loadMs": 92,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 163,
+    "textures": 13
+  },
+  {
+    "lap": 0,
+    "key": "beluga_theater",
+    "loadMs": 56,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 114,
+    "textures": 10
+  },
+  {
+    "lap": 0,
+    "key": "petting_zoo",
+    "loadMs": 50,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 116,
+    "textures": 6
+  },
+  {
+    "lap": 0,
+    "key": "polar_world",
+    "loadMs": 53,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 62,
+    "textures": 28
+  },
+  {
+    "lap": 0,
+    "firstPass": [
+      "polar_world"
+    ],
+    "retained": [],
+    "usedSize": 24183060,
+    "backingStorageSize": 162511186,
+    "nodes": 891,
+    "jsEventListeners": 221
+  },
+  {
+    "lap": 1,
+    "key": "dolphin_theater",
+    "loadMs": 51,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 127,
+    "textures": 14
+  },
+  {
+    "lap": 1,
+    "key": "sea_lion_theater",
+    "loadMs": 76,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 163,
+    "textures": 13
+  },
+  {
+    "lap": 1,
+    "key": "beluga_theater",
+    "loadMs": 57,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 114,
+    "textures": 10
+  },
+  {
+    "lap": 1,
+    "key": "petting_zoo",
+    "loadMs": 46,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 116,
+    "textures": 6
+  },
+  {
+    "lap": 1,
+    "key": "polar_world",
+    "loadMs": 55,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 62,
+    "textures": 28
+  },
+  {
+    "lap": 1,
+    "firstPass": [
+      "polar_world"
+    ],
+    "retained": [],
+    "usedSize": 25729488,
+    "backingStorageSize": 162511186,
+    "nodes": 891,
+    "jsEventListeners": 221
+  },
+  {
+    "lap": 2,
+    "key": "dolphin_theater",
+    "loadMs": 51,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 127,
+    "textures": 14
+  },
+  {
+    "lap": 2,
+    "key": "sea_lion_theater",
+    "loadMs": 71,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 163,
+    "textures": 13
+  },
+  {
+    "lap": 2,
+    "key": "beluga_theater",
+    "loadMs": 56,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 114,
+    "textures": 10
+  },
+  {
+    "lap": 2,
+    "key": "petting_zoo",
+    "loadMs": 50,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 116,
+    "textures": 6
+  },
+  {
+    "lap": 2,
+    "key": "polar_world",
+    "loadMs": 58,
+    "p50": 17,
+    "p95": 17,
+    "geometries": 62,
+    "textures": 28
+  },
+  {
+    "lap": 2,
+    "firstPass": [
+      "polar_world"
+    ],
+    "retained": [],
+    "usedSize": 25838008,
+    "backingStorageSize": 162511186,
+    "nodes": 891,
+    "jsEventListeners": 221
+  }
+]

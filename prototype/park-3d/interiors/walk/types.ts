@@ -6,7 +6,7 @@ import type { HotspotConfig } from "../../core/types";
 export type MoveKey = "fwd" | "back" | "left" | "right";
 
 export interface FarmAnimal {
-  pose?:(t:number,hop:number,fed:boolean)=>void;
+  pose?: (t: number, hop: number, attention: number, rest: number) => void;
   node: THREE.Object3D;
   base: THREE.Vector3;
   baseRotX: number;
@@ -29,6 +29,7 @@ export interface OrbitActor {
   dir: number;
   bank: number;
   wiggle?: number;
+  fins?: { index: number; ray: boolean };
 }
 
 export interface BirdActor extends OrbitActor {

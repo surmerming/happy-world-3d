@@ -1,0 +1,56 @@
+[
+  {
+    "quality": "high",
+    "ice": true,
+    "hits": [],
+    "clearance": 3.6394160193032783,
+    "distances": {
+      "ENV__glacier": 4.623204339202361,
+      "ENV__glacierRidge": 3.6394160193032783,
+      "ENV__glacierCrystals": 3.9620665015428607
+    },
+    "samples": 1296,
+    "triangles": [
+      220,
+      288,
+      324
+    ],
+    "reduced": false
+  },
+  {
+    "quality": "medium",
+    "ice": true,
+    "hits": [],
+    "clearance": 3.6394160193032783,
+    "distances": {
+      "ENV__glacier": 4.623204339202361,
+      "ENV__glacierRidge": 3.6394160193032783,
+      "ENV__glacierCrystals": 3.9620665015428607
+    },
+    "samples": 1296,
+    "triangles": [
+      220,
+      288,
+      324
+    ],
+    "reduced": false
+  },
+  {
+    "quality": "low",
+    "ice": true,
+    "hits": [],
+    "clearance": 3.6394160193032783,
+    "distances": {
+      "ENV__glacier": 4.623204339202361,
+      "ENV__glacierRidge": 3.6394160193032783,
+      "ENV__glacierCrystals": 3.9620665015428607
+    },
+    "samples": 1296,
+    "triangles": [
+      220,
+      144,
+      216
+    ],
+    "reduced": true
+  }
+]

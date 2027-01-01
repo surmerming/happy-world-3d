@@ -1,0 +1,236 @@
+[
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "balloon",
+    "eye": [
+      49,
+      19,
+      154
+    ],
+    "triangles": 6638698
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "landing",
+    "eye": [
+      66,
+      13,
+      131
+    ],
+    "triangles": 6148288
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7316390
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 8066676
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 8234844
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7368336
+  },
+  {
+    "quality": "high",
+    "reduced": true,
+    "result": {
+      "bottom": 15.45051152229309,
+      "gap": 0.11993837356567383,
+      "top": 17.72099681854248,
+      "horses": 10,
+      "cups": 6,
+      "changed": 0
+    }
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "balloon",
+    "eye": [
+      49,
+      19,
+      154
+    ],
+    "triangles": 6007330
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "landing",
+    "eye": [
+      66,
+      13,
+      131
+    ],
+    "triangles": 5249620
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 6347080
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 7164298
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 7325658
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 6474438
+  },
+  {
+    "quality": "medium",
+    "reduced": true,
+    "result": {
+      "bottom": 15.45051152229309,
+      "gap": 0.11993837356567383,
+      "top": 17.72099681854248,
+      "horses": 10,
+      "cups": 6,
+      "changed": 0
+    }
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "balloon",
+    "eye": [
+      49,
+      19,
+      154
+    ],
+    "triangles": 1875301
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "landing",
+    "eye": [
+      66,
+      13,
+      131
+    ],
+    "triangles": 998387
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1185347
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 1966907
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 2123208
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1219183
+  },
+  {
+    "quality": "low",
+    "reduced": false,
+    "result": {
+      "bottom": 15.15457282385086,
+      "gap": 0.11993837356567383,
+      "top": 18.01693551698471,
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  }
+]

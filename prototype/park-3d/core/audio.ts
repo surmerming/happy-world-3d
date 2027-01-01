@@ -1,9 +1,25 @@
 /* 程序化音效引擎：风声、轨道轰鸣、水花、链条卡嗒、旋转木马八音盒与园区鸟鸣，
-   全部用 WebAudio 实时合成，不依赖任何音频文件。首次播放必须在用户手势里调用 ensure()。 */
+   剧场采样与实时合成共用 Web Audio 总线。首次播放必须在用户手势里调用 ensure()。 */
 
 type Ctx = AudioContext;
 
 const MUTE_KEY = "park3d.muted";
+
+// 伴奏三音用 Hz，右侧主旋律用 MIDI 音高。两小节对应木马一次起伏。
+const C = [130.81, 329.63, 392];
+const F = [174.61, 349.23, 440];
+const G = [196, 293.66, 493.88];
+const Am = [110, 261.63, 329.63];
+const PONY_SONG = [
+  [...C, 76, 0, 79, 76, 72, 0], [...G, 74, 0, 79, 0, 79, 0],
+  [...F, 77, 0, 81, 79, 77, 0], [...C, 76, 0, 0, 0, 72, 0],
+  [...C, 76, 0, 79, 76, 72, 0], [...Am, 76, 0, 81, 0, 81, 0],
+  [...F, 81, 79, 77, 0, 72, 0], [...G, 74, 0, 0, 0, 79, 0],
+  [...Am, 81, 0, 84, 0, 81, 79], [...C, 76, 0, 79, 0, 0, 0],
+  [...F, 77, 0, 81, 0, 79, 77], [...G, 74, 0, 79, 0, 0, 0],
+  [...C, 76, 0, 79, 76, 72, 0], [...F, 77, 0, 81, 0, 79, 77],
+  [...G, 74, 0, 79, 0, 74, 76], [...C, 72, 0, 0, 0, 0, 0],
+];
 
 export class AudioEngine {
   private ctx: Ctx | null = null;
@@ -19,11 +35,12 @@ export class AudioEngine {
   private rumbleGain: GainNode | null = null;
 
   private musicTimer = 0;
-  private musicOn = false;
+  private musicBus: GainNode | null = null;
   private musicStep = 0;
   private musicNext = 0;
 
   private ambTimer = 0;
+  private district=-1;
   private ambience: "aviary" | "farm" | "aquarium" | "park" | null = null;
   private ambClock = 0;
 
@@ -203,6 +220,34 @@ export class AudioEngine {
     src.stop(now + opts.dur + 0.05);
   }
 
+  /** Decode on the existing user-activated context. The venue owns the buffer. */
+  decodeClip(bytes: ArrayBuffer): Promise<AudioBuffer> {
+    if (!this.ctx) return Promise.reject(new Error("Audio context unavailable"));
+    return this.ctx.decodeAudioData(bytes);
+  }
+
+  playClip(buffer: AudioBuffer, offset: number, level: number, rate = 1, length = buffer.duration) {
+    if (!this.ctx || !this.master || offset >= buffer.duration) return;
+    const ctx = this.ctx;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    const now = ctx.currentTime;
+    const duration = Math.min(length, (buffer.duration - offset) / rate);
+    source.buffer = buffer;
+    source.playbackRate.value = rate;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(level, now + Math.min(0.01, duration / 2));
+    if (duration < (buffer.duration - offset) / rate) {
+      gain.gain.setValueAtTime(level, now + duration * 0.58);
+      gain.gain.linearRampToValueAtTime(0, now + duration);
+    }
+    source.connect(gain).connect(this.master);
+    this.trackEffect(source);
+    source.start(now, offset);
+    source.stop(now + duration);
+    return { source, gain, origin: now - offset };
+  }
+
   private trackEffect(source: AudioScheduledSourceNode): void {
     this.effects.add(source);
     source.onended = () => this.effects.delete(source);
@@ -222,6 +267,11 @@ export class AudioEngine {
   ballTap(): void {
     this.tone(294, 0.22, 0.16, "sine", 124);
     this.burst({ dur: 0.11, gain: 0.22, type: "bandpass", from: 840, to: 350 });
+  }
+
+  bridgeWhistle(){
+    this.burst({dur:1.15,gain:.07,type:"bandpass",from:760,to:630,q:2,attack:.14})
+    this.tone(528,.9,.043,"sine",454)
   }
 
   trainBell(): void {
@@ -309,38 +359,43 @@ export class AudioEngine {
 
   /** 环境音：按主题随机播放鸟鸣，update 里驱动定时 */
   startAmbience(kind: "aviary" | "farm" | "aquarium" | "park"): void {
+    this.district=-1;
     this.ambience = kind;
     this.ambClock = 0;
     this.ambTimer = 1.2 + Math.random() * 1.8;
   }
 
+  districtSound(i:number){
+    if(i===this.district)return
+    this.startAmbience("park")
+    this.district=i
+    this.ambTimer=.12
+  }
+
   stopAmbience(): void {
+    this.district=-1
     this.ambience = null;
   }
 
-  /** 旋转木马八音盒：3/4 拍圆舞曲，边走边循环 */
-  startMusic(): void {
-    if (!this.ctx || this.musicOn) return;
-    this.musicOn = true;
+  startMusic(track: "carousel" | "teacups"): void {
+    if (!this.ctx || !this.master || this.musicBus) return;
+    this.musicBus = this.ctx.createGain();
+    this.musicBus.connect(this.master);
     this.musicStep = 0;
-    this.musicNext = this.ctx.currentTime + 0.15;
+    this.musicNext = this.ctx.currentTime + 0.08;
     const tick = () => {
-      if (!this.musicOn || !this.ctx) return;
-      const beat = 0.34;
-      const melody = [
-        587.3, 698.5, 880.0, 698.5, 587.3, 523.3, 587.3, 0,
-        659.3, 784.0, 987.8, 784.0, 659.3, 587.3, 659.3, 0,
-        698.5, 880.0, 1046.5, 880.0, 698.5, 659.3, 587.3, 523.3,
-        587.3, 698.5, 659.3, 587.3, 523.3, 493.9, 523.3, 0,
-      ];
-      const bass = [146.8, 196.0, 174.6, 130.8];
-      while (this.musicNext < this.ctx.currentTime + 0.45) {
-        const t = this.musicNext;
-        const step = this.musicStep % melody.length;
-        const f = melody[step];
-        if (f > 0) this.note(f, t, beat * 1.5, 0.075, "triangle");
-        if (step % 8 === 0) this.note(bass[Math.floor(step / 8) % bass.length], t, beat * 3.4, 0.06, "sine");
-        if (step % 4 === 2) this.note(f * 2, t + beat * 0.5, beat * 0.5, 0.028, "sine");
+      if (!this.musicBus || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      // 后台标签页的定时器可能被暂停，恢复时跳过错过的拍子。
+      const beat = track === "carousel" ? 0.25 : 0.34;
+      if (this.musicNext < now) {
+        const skipped = Math.ceil((now - this.musicNext) / beat);
+        this.musicNext += skipped * beat;
+        this.musicStep += skipped;
+      }
+      while (this.musicNext < now + 0.45) {
+        if (track === "carousel") this.ponyNote(this.musicStep, this.musicNext, beat);
+        else this.cupNote(this.musicStep, this.musicNext, beat);
         this.musicNext += beat;
         this.musicStep += 1;
       }
@@ -349,15 +404,54 @@ export class AudioEngine {
     this.musicTimer = window.setInterval(tick, 180);
   }
 
+  /** 原创儿歌《小马追彩虹》：每小节六个八分音符，0 留给前一音延长。 */
+  private ponyNote(step: number, t: number, beat: number): void {
+    const [root, third, fifth, ...tune] = PONY_SONG[Math.floor(step / 6) % PONY_SONG.length];
+    const slot = step % 6;
+    const pitch = tune[slot];
+    if (pitch) {
+      let length = 1;
+      while (tune[slot + length] === 0) length++;
+      const hz = 440 * 2 ** ((pitch - 69) / 12);
+      this.note(hz, t, beat * length + 0.32, 0.12, "triangle");
+      this.note(hz * 2, t, 0.22, 0.022, "sine");
+    }
+    if (slot === 0) this.note(root, t, 0.88, 0.078, "sine");
+    if (slot === 2 || slot === 4) {
+      this.note(third, t, 0.43, 0.035, "sine");
+      this.note(fifth, t, 0.43, 0.035, "sine");
+    }
+  }
+
+  private cupNote(index: number, t: number, beat: number): void {
+    const melody = [
+      587.3, 698.5, 880.0, 698.5, 587.3, 523.3, 587.3, 0,
+      659.3, 784.0, 987.8, 784.0, 659.3, 587.3, 659.3, 0,
+      698.5, 880.0, 1046.5, 880.0, 698.5, 659.3, 587.3, 523.3,
+      587.3, 698.5, 659.3, 587.3, 523.3, 493.9, 523.3, 0,
+    ];
+    const bass = [146.8, 196.0, 174.6, 130.8];
+    const step = index % melody.length;
+    const f = melody[step];
+    if (f > 0) this.note(f, t, beat * 1.5, 0.075, "triangle");
+    if (step % 8 === 0) this.note(bass[Math.floor(step / 8) % bass.length], t, beat * 3.4, 0.06, "sine");
+    if (step % 4 === 2) this.note(f * 2, t + beat * 0.5, beat * 0.5, 0.028, "sine");
+  }
+
   stopMusic(): void {
-    this.musicOn = false;
+    if (this.musicBus && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.musicBus.gain.setValueAtTime(1, now);
+      this.musicBus.gain.linearRampToValueAtTime(0, now + 0.05);
+      this.musicBus = null;
+    }
     if (this.musicTimer) window.clearInterval(this.musicTimer);
     this.musicTimer = 0;
   }
 
   private note(freq: number, at: number, dur: number, gain: number, type: OscillatorType): void {
     const ctx = this.ctx;
-    if (!ctx || !this.master) return;
+    if (!ctx || !this.musicBus) return;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = type;
@@ -365,7 +459,7 @@ export class AudioEngine {
     g.gain.setValueAtTime(0.0001, at);
     g.gain.linearRampToValueAtTime(gain, at + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    osc.connect(g).connect(this.master);
+    osc.connect(g).connect(this.musicBus);
     osc.start(at);
     osc.stop(at + dur + 0.03);
   }
@@ -377,7 +471,13 @@ export class AudioEngine {
       this.ambClock += dt;
       this.ambTimer -= dt;
       if (this.ambTimer <= 0) {
-        if (this.ambience === "aviary" || this.ambience === "farm") this.chirp();
+        if(this.district>=0){
+          // Footsteps, surf, ice wind, high breeze, lava, birds, bubbles, leaves.
+          const [from,to,dur,gain,q]=districtNoise[this.district]
+          this.burst({from,to,dur,gain,q,type:"bandpass",attack:dur*.32})
+          if(this.district===5||this.district===7)this.chirp()
+          if(this.district===6)this.tone(420+Math.random()*150,.14,.024,"sine",1060)
+        }else if (this.ambience === "aviary" || this.ambience === "farm") this.chirp();
         else if (this.ambience === "aquarium") this.tone(320 + Math.random() * 200, 0.5, 0.02, "sine", 180);
         this.ambTimer = 1.6 + Math.random() * 3.4;
       }
@@ -405,3 +505,8 @@ export class AudioEngine {
 }
 
 export const audio = new AudioEngine();
+
+const districtNoise=[
+ [380,170,.22,.055,.72],[460,1570,3.3,.085,.45],[2800,740,2.6,.038,2.2],[550,1300,3.5,.041,.65],
+ [158,64,2.6,.18,1.3],[3400,1800,1.8,.028,.5],[1250,2410,.29,.032,2],[1800,610,2.4,.042,.52]
+]

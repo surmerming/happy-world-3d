@@ -26,17 +26,26 @@ export function rootNodes(root: THREE.Object3D, re: RegExp): THREE.Object3D[] {
 }
 
 export function disposeObject(root: THREE.Object3D): void {
+  // A flock, its backdrop and its atlas meshes can reuse the same handles.
+  const released = new Set<THREE.BufferGeometry | THREE.Material | THREE.Texture>();
   root.traverse((obj) => {
     const m = obj as THREE.Mesh;
     if(obj instanceof THREE.InstancedMesh)obj.dispose();
     if (!m.isMesh && !(obj instanceof THREE.Points) && !(obj instanceof THREE.Line)) return;
-    m.geometry?.dispose();
+    if (m.geometry && !released.has(m.geometry)) {
+      released.add(m.geometry);
+      m.geometry.dispose();
+    }
     const mats = Array.isArray(m.material) ? m.material : [m.material];
     for (const mat of mats) {
-      if (!mat) continue;
+      if (!mat || released.has(mat)) continue;
+      released.add(mat);
       for (const key of Object.keys(mat)) {
         const val = (mat as unknown as Record<string, unknown>)[key];
-        if (val && (val as THREE.Texture).isTexture) (val as THREE.Texture).dispose();
+        if (val instanceof THREE.Texture && !released.has(val)) {
+          released.add(val);
+          val.dispose();
+        }
       }
       mat.dispose();
     }

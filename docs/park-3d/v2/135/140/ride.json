@@ -1,0 +1,28 @@
+[
+  {
+    "quality": "high",
+    "width": 1440,
+    "height": 900,
+    "frames": 269,
+    "inside": 97,
+    "hits": 0,
+    "exitSpeed": 14.264522806223221,
+    "reduced": false,
+    "views": 4,
+    "exited": true,
+    "errors": []
+  },
+  {
+    "quality": "low",
+    "width": 390,
+    "height": 844,
+    "frames": 269,
+    "inside": 97,
+    "hits": 0,
+    "exitSpeed": 14.266042646331739,
+    "reduced": true,
+    "views": 4,
+    "exited": true,
+    "errors": []
+  }
+]

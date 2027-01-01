@@ -1,0 +1,35 @@
+[
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "facade",
+    "eye": [
+      37.97006265533879,
+      49.68170030944413,
+      140.10691908807576
+    ],
+    "triangles": 7456869
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "roof",
+    "eye": [
+      45,
+      24,
+      93
+    ],
+    "triangles": 8376770
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      45,
+      24,
+      93
+    ],
+    "triangles": 8412290
+  }
+]

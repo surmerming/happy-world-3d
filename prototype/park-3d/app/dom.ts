@@ -4,4 +4,4 @@ export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 
 // 资产目录跟随模块位置（prototype/park-3d/assets），页面放根目录 index.html 或 prototype/park-3d.html 均可
 const SELF_DIR = import.meta.url.split("/").slice(0, -1).join("/") + "/";
-export const ASSET_BASE = new URL("../assets/", SELF_DIR).href;
+export const ASSET_BASE = new URL(import.meta.env.PROD ? "../" : "../assets/", SELF_DIR).href;

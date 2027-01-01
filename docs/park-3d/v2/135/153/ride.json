@@ -1,0 +1,28 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "quality": "high",
+    "frames": 956,
+    "hits": 0,
+    "lit": 210,
+    "near": 302,
+    "passes": 2,
+    "travel": 338.61964210794144,
+    "away": 8,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "quality": "low",
+    "frames": 954,
+    "hits": 0,
+    "lit": 0,
+    "near": 300,
+    "passes": 2,
+    "travel": 338.3021887115076,
+    "away": 0,
+    "errors": []
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 6153773
+  },
+  {
+    "quality": "high",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 7515888
+  },
+  {
+    "quality": "high",
+    "name": "street",
+    "eye": [
+      83,
+      3,
+      39
+    ],
+    "triangles": 7006050
+  },
+  {
+    "quality": "high",
+    "name": "bubbles",
+    "eye": [
+      89,
+      3,
+      69
+    ],
+    "triangles": 7907448
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      103,
+      5,
+      45
+    ],
+    "triangles": 8121839
+  },
+  {
+    "quality": "high",
+    "gate": 225
+  },
+  {
+    "quality": "medium",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 5409705
+  },
+  {
+    "quality": "medium",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 6505540
+  },
+  {
+    "quality": "medium",
+    "name": "street",
+    "eye": [
+      83,
+      3,
+      39
+    ],
+    "triangles": 5991034
+  },
+  {
+    "quality": "medium",
+    "name": "bubbles",
+    "eye": [
+      89,
+      3,
+      69
+    ],
+    "triangles": 6662978
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      103,
+      5,
+      45
+    ],
+    "triangles": 6862891
+  },
+  {
+    "quality": "medium",
+    "gate": 225
+  },
+  {
+    "quality": "low",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 1188227
+  },
+  {
+    "quality": "low",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 2006014
+  },
+  {
+    "quality": "low",
+    "name": "street",
+    "eye": [
+      83,
+      3,
+      39
+    ],
+    "triangles": 1086072
+  },
+  {
+    "quality": "low",
+    "name": "bubbles",
+    "eye": [
+      89,
+      3,
+      69
+    ],
+    "triangles": 1756021
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      103,
+      5,
+      45
+    ],
+    "triangles": 2000789
+  },
+  {
+    "quality": "low",
+    "gate": 225
+  }
+]

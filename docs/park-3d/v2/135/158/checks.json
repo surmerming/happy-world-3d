@@ -1,0 +1,143 @@
+[
+  {
+    "quality": "high",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 6305881
+  },
+  {
+    "quality": "high",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 7068381
+  },
+  {
+    "quality": "high",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 7123527
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 6991531,
+    "movement": {
+      "samples": 97,
+      "dx": 3.7,
+      "dy": 0.10494558887748795,
+      "tail": 0.5551055617788906,
+      "loop": true
+    }
+  },
+  {
+    "quality": "medium",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 5411275
+  },
+  {
+    "quality": "medium",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 6054559
+  },
+  {
+    "quality": "medium",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 6082175
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 5833111,
+    "movement": {
+      "samples": 97,
+      "dx": 3.7,
+      "dy": 0.10494558887748795,
+      "tail": 0.5551055617788906,
+      "loop": true
+    }
+  },
+  {
+    "quality": "low",
+    "name": "tree",
+    "eye": [
+      157,
+      22,
+      49
+    ],
+    "triangles": 1096869
+  },
+  {
+    "quality": "low",
+    "name": "bridge",
+    "eye": [
+      164,
+      15,
+      7
+    ],
+    "triangles": 1287099
+  },
+  {
+    "quality": "low",
+    "name": "bough",
+    "eye": [
+      162,
+      16,
+      5
+    ],
+    "triangles": 1131444
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      153,
+      16,
+      33
+    ],
+    "triangles": 1003840,
+    "movement": {
+      "samples": 97,
+      "dx": 0,
+      "dy": 0,
+      "tail": 0,
+      "loop": true
+    }
+  }
+]

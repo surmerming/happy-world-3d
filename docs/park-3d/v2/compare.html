@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>欢乐天地 · 园区改造对照</title>
+  <style>
+    :root {
+      color: #173e37;
+      background: #faf6eb;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: clamp(14px, 3vw, 38px);
+    }
+    header,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(21px, 3vw, 32px);
+      margin: 0;
+    }
+    small {
+      letter-spacing: 0.15em;
+      color: #986138;
+      font-weight: bold;
+    }
+    nav {
+      gap: 6px;
+    }
+    button,
+    select {
+      background: #fffef9;
+      color: inherit;
+      border: 1px solid #ccd5cb;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover {
+      background: #dfefdf;
+    }
+    figure {
+      margin: 18px 0 10px;
+      position: relative;
+      aspect-ratio: 1200/760;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px #29463a18;
+      --split: 50%;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    img {
+      position: absolute;
+      width: 100%;
+      inset: 0;
+      pointer-events: none;
+    }
+    #before {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+    figure::after {
+      position: absolute;
+      content: "";
+      width: 2px;
+      background: #fff;
+      height: 100%;
+      left: var(--split);
+      box-shadow: 0 0 5px #0006;
+    }
+    span {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #153930dc;
+      color: white;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    span + span {
+      left: auto;
+      right: 12px;
+    }
+    input {
+      width: 100%;
+      margin: 0;
+      accent-color: #1c7460;
+      height: 32px;
+      cursor: ew-resize;
+    }
+    p {
+      margin: 0;
+      font-size: 15px;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      color: #6a796f;
+    }
+  </style>
+  <header>
+    <div>
+      <small>欢乐天地 · V2</small>
+      <h1>园区改造对照</h1>
+    </div>
+    <label
+      >对照阶段
+      <select id="phase">
+        <option value="fifth">V2-35 → V2-45</option>
+        <option value="total">初始版 → V2-45</option>
+        <option value="current">V2-27 → V2-35</option>
+        <option value="latest">V2-19 → V2-27</option>
+        <option value="middle">V2-09 → V2-19</option>
+        <option value="whole">初始版 → V2-35</option>
+        <option value="all">初始版 → V2-27</option>
+        <option value="early">初始版 → V2-09</option>
+      </select>
+    </label>
+    <nav>
+      <button id="prev" aria-label="上一处">←</button
+      ><select aria-label="对照机位"></select
+      ><button id="next" aria-label="下一处">→</button>
+    </nav>
+  </header>
+  <figure>
+    <img id="after" alt="改造后" /><img id="before" alt="改造前" />
+    <span>改造前</span><span>改造后</span>
+  </figure>
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label="改造前画面所占比例"
+  />
+  <footer>
+    <p>左右拖动对比。新版全景已调整构图，动态设施的位置随拍摄时间变化。</p>
+    <output></output>
+  </footer>
+  <script>
+    const shots = {
+      overview: "白天全景",
+      polar_world: "极地雪峰",
+      cable_west: "松林缆车站",
+      axis: "入口望向潮汐之眼",
+      kids: "儿童区",
+      avenue: "入口主街",
+      market: "沿街橱窗",
+      coast: "西岸",
+      west: "樱花湖畔",
+      grove: "樱花林与铁路",
+      east: "牧场与树屋",
+      ridge: "山脊与过山车",
+      night: "夜游全景",
+      "avenue-night": "主街灯带",
+      "grove-night": "夜间樱花林",
+    };
+    const phase = document.getElementById("phase"),
+      menu = document.querySelector("nav select"),
+      frame = document.querySelector("figure"),
+      bar = document.querySelector("input");
+    for (const [key, title] of Object.entries(shots))
+      menu.add(new Option(title, key));
+    function show() {
+      // The rail audit also has a polar_world.jpg taken from the train.
+      const first = menu.value === "polar_world" ? "07" : "09";
+      const from = phase.value === "fifth" ? "28/views" : phase.value === "current" ? "20/views" : phase.value === "latest" ? "10/views" : phase.value === "middle" ? first : "before";
+      const to = ["fifth","total"].includes(phase.value) ? "36/views" : ["current","whole"].includes(phase.value) ? "28/views" : phase.value === "early" ? first : phase.value === "middle" ? "10/views" : "20/views";
+      for (const [id, dir] of [
+        ["before", from],
+        ["after", to],
+      ]) {
+        const image = document.getElementById(id);
+        image.src = dir + "/" + menu.value + ".jpg";
+        image.alt =
+          menu.selectedOptions[0].text +
+          (id === "before" ? "改造前" : "改造后");
+      }
+      document.querySelector("output").value =
+        menu.selectedIndex + 1 + " / " + menu.length;
+    }
+    phase.onchange = menu.onchange = show;
+    for (const [id, step] of [
+      ["prev", -1],
+      ["next", 1],
+    ])
+      document.getElementById(id).onclick = () => {
+        menu.selectedIndex =
+          (menu.selectedIndex + step + menu.length) % menu.length;
+        show();
+      };
+    bar.oninput = () => frame.style.setProperty("--split", bar.value + "%");
+    function drag(e) {
+      const r = frame.getBoundingClientRect();
+      bar.value = (100 * (e.clientX - r.left)) / r.width;
+      bar.oninput();
+    }
+    frame.onpointerdown = (e) => {
+      frame.setPointerCapture(e.pointerId);
+      drag(e);
+    };
+    frame.onpointermove = (e) => {
+      if (frame.hasPointerCapture(e.pointerId)) drag(e);
+    };
+    show();
+  </script>
+</html>

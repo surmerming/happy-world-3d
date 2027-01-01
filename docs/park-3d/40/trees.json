@@ -1,0 +1,107 @@
+[
+  {
+    "query": "quality=high",
+    "readyMs": 928,
+    "bytes": 10341377,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 4011356,
+      "calls": 516
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 5391740,
+      "calls": 484
+    },
+    "lod": [
+      57,
+      294,
+      542
+    ],
+    "stats": {
+      "rows": [
+        {
+          "species": "oak",
+          "total": 366,
+          "near": 25,
+          "mid": 210,
+          "far": 131
+        },
+        {
+          "species": "shrub",
+          "total": 306,
+          "near": 10,
+          "mid": 16,
+          "far": 280
+        },
+        {
+          "species": "acacia",
+          "total": 92,
+          "near": 14,
+          "mid": 34,
+          "far": 44
+        },
+        {
+          "species": "blossom",
+          "total": 67,
+          "near": 8,
+          "mid": 34,
+          "far": 25
+        },
+        {
+          "species": "pine",
+          "total": 62,
+          "near": 0,
+          "mid": 0,
+          "far": 62
+        }
+      ],
+      "levels": [
+        {
+          "species": "oak",
+          "near": 8046,
+          "mid": 2475,
+          "far": 929
+        },
+        {
+          "species": "shrub",
+          "near": 3132,
+          "mid": 1040,
+          "far": 310
+        },
+        {
+          "species": "acacia",
+          "near": 7212,
+          "mid": 2180,
+          "far": 794
+        },
+        {
+          "species": "blossom",
+          "near": 8542,
+          "mid": 2560,
+          "far": 714
+        },
+        {
+          "species": "pine",
+          "near": 9428,
+          "mid": 3682,
+          "far": 1270
+        }
+      ],
+      "bytes": 1653236
+    },
+    "uv2": {
+      "flex": [
+        0,
+        0.9988397359848022
+      ],
+      "phase": [
+        0.00020056962966918945,
+        0.9996399879455566
+      ],
+      "vertices": 121145
+    },
+    "heapMB": 12.77,
+    "errors": []
+  }
+]

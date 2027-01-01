@@ -1,0 +1,326 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 6163529
+  },
+  {
+    "quality": "high",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 7526252
+  },
+  {
+    "quality": "high",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 7018366
+  },
+  {
+    "quality": "high",
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 7558875
+  },
+  {
+    "quality": "high",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 7593358
+  },
+  {
+    "quality": "high",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 7354264
+  },
+  {
+    "quality": "high",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6894069
+  },
+  {
+    "quality": "high",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 7067236
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 6924117
+  },
+  {
+    "quality": "high",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.055667877197265625,
+      "count": 32,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241
+    }
+  },
+  {
+    "quality": "medium",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 5416941
+  },
+  {
+    "quality": "medium",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 6513384
+  },
+  {
+    "quality": "medium",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 5990192
+  },
+  {
+    "quality": "medium",
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 6547651
+  },
+  {
+    "quality": "medium",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 6574064
+  },
+  {
+    "quality": "medium",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 6340534
+  },
+  {
+    "quality": "medium",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5799821
+  },
+  {
+    "quality": "medium",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 5979360
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 5836625
+  },
+  {
+    "quality": "medium",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0.05535125732421875,
+      "count": 22,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241
+    }
+  },
+  {
+    "quality": "low",
+    "name": "plot",
+    "eye": [
+      105,
+      68,
+      40
+    ],
+    "triangles": 1190113
+  },
+  {
+    "quality": "low",
+    "name": "entry",
+    "eye": [
+      108,
+      2,
+      41
+    ],
+    "triangles": 2008508
+  },
+  {
+    "quality": "low",
+    "name": "street",
+    "eye": [
+      83,
+      5,
+      39
+    ],
+    "triangles": 1090518
+  },
+  {
+    "quality": "low",
+    "name": "blocks",
+    "eye": [
+      97,
+      2.6,
+      33
+    ],
+    "triangles": 1616675
+  },
+  {
+    "quality": "low",
+    "name": "court",
+    "eye": [
+      90,
+      23,
+      43
+    ],
+    "triangles": 1644876
+  },
+  {
+    "quality": "low",
+    "name": "corner",
+    "eye": [
+      88,
+      2,
+      38
+    ],
+    "triangles": 1404186
+  },
+  {
+    "quality": "low",
+    "name": "bubbles",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 946335
+  },
+  {
+    "quality": "low",
+    "name": "robot",
+    "eye": [
+      115,
+      2,
+      39
+    ],
+    "triangles": 1123951
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      109,
+      2,
+      38
+    ],
+    "triangles": 981472
+  },
+  {
+    "quality": "low",
+    "gate": {
+      "rays": 225,
+      "road": 5.691094963923225,
+      "shift": 0,
+      "count": 12,
+      "heights": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.3700000101327896,
+        0.3700000101327896
+      ],
+      "peak": 4.749999980245241
+    }
+  }
+]

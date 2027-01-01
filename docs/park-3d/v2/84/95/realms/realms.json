@@ -1,0 +1,20 @@
+{
+  "views": [
+    "map",
+    "seat",
+    "cinema",
+    "bird",
+    "fp"
+  ],
+  "stamps": 30,
+  "events": [
+    "Dragon breath",
+    "Sky whale",
+    "Mist rainbow",
+    "Lantern parade"
+  ],
+  "collision": {},
+  "lakeGrowth": 33.7,
+  "shadow": 4096,
+  "errors": []
+}

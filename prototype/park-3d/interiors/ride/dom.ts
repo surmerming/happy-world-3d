@@ -1,3 +1,4 @@
+import { tr } from "../../locale";
 /* 乘骑类 DOM：开场卡、状态播放条（视角切换 / 音效开关 / 结束）与操作提示。 */
 export interface RideDomRefs {
   elIntro: HTMLElement | null;
@@ -29,14 +30,14 @@ export function buildRideDom(content: HTMLElement, opts: RideDomOptions): RideDo
         <p class="interior-sub">${opts.sub}</p>
         <div class="interior-actions">
           <button type="button" class="btn-primary" data-act="start">${opts.startLabel}</button>
-          <button type="button" class="btn-ghost" data-act="exit">先看外观</button>
+          <button type="button" class="btn-ghost" data-act="exit">${tr("先看外观", "Back to map")}</button>
         </div>
       </div>
       <div class="interior-playbar ride-bar" hidden>
-        <span class="ride-bar-status" data-status>准备出发</span>
-        <button type="button" class="play-toggle ride-view" data-act="view" ${opts.canChase === false ? "hidden" : ""}>座位视角</button>
-        <button type="button" class="play-toggle icon-only" data-act="sound" aria-pressed="${soundOn ? "false" : "true"}">${soundOn ? "音效 开" : "音效 关"}</button>
-        <button type="button" class="play-replay" data-act="stop">结束乘坐</button>
+        <span class="ride-bar-status" data-status>${tr("准备出发", "Ready")}</span>
+        <button type="button" class="play-toggle ride-view" data-act="view" ${opts.canChase === false ? "hidden" : ""}>${tr("座位视角", "Seat view")}</button>
+        <button type="button" class="play-toggle icon-only" data-act="sound" aria-pressed="${soundOn ? "false" : "true"}">${soundOn ? tr("音效 开", "Sound on") : tr("音效 关", "Sound off")}</button>
+        <button type="button" class="play-replay" data-act="stop">${tr("结束乘坐", "End ride")}</button>
       </div>
       <div class="interior-hint">${opts.hint}</div>`;
   return {

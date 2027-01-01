@@ -1,3 +1,8 @@
+import { rendererResources } from "../core/renderer-resources";
+import { tr } from "../locale";
+import { installSwimmers } from "./show/swimmers";
+import type { TreeLibrary } from "../world/props/tree-assets";
+import { buildLodTrees, planTrees, venueTrees, type LodTrees } from "../world/props/tree-lod";
 import { addAwnings, neighborhood } from "../world/garden/venues";
 import { pixelRatio } from "../core/quality";
 /* 设施内部场景壳：异步加载 assets/interiors/*.glb，按 kind 分发到影院 / 乘骑 / 演出 / 步行控制器，
@@ -12,12 +17,14 @@ import {
 } from "./common";
 import { setupInteriorEnvironment } from "./environment";
 import { CinemaController } from "./cinema";
+import { KartRace } from "./kart";
 import { RideController } from "./ride";
 import { ShowController } from "./show";
 import { WalkController } from "./walk";
 import type { InteriorConfig } from "../core/types";
 
 export interface InteriorHooks {
+  treeLibrary?: TreeLibrary;
   garden?: { scene: THREE.Scene; camera: THREE.PerspectiveCamera };
   onExit: () => void;
 }
@@ -30,6 +37,7 @@ const esc = (s: string) =>
   );
 
 export class InteriorScene {
+  private trees?: LodTrees;
   private readonly layer: HTMLElement;
   private readonly config: InteriorConfig;
   private readonly baseUrl: string;
@@ -68,10 +76,10 @@ export class InteriorScene {
   async enter(): Promise<void> {
     const cfg = this.config;
     const kind = cfg.kind ?? "cinema";
-    const title = cfg.title ?? "内部场景";
+    const title = cfg.title ?? tr("内部场景", "Inside");
     const root = document.createElement("div");
     root.className = "interior-root";
-    if (this.hooks.garden && /(_theater|river_rafting)\.glb$/.test(cfg.glb))
+    if (this.hooks.garden && /(_theater|river_rafting|gate)\.glb$/.test(cfg.glb))
       root.classList.add("garden-entry");
     root.innerHTML = `
       <div class="interior-canvas-host"></div>
@@ -81,11 +89,11 @@ export class InteriorScene {
             <span class="interior-badge">${esc(cfg.badge ?? "PLAY")}</span>
             <div><b>${esc(title)}</b><i>${esc(cfg.titleEn ?? "")}</i></div>
           </div>
-          <button type="button" class="interior-exit" data-interior-exit>${kind === "cinema" ? "退出影院" : kind === "walk" ? "离开这里" : "结束并离开"}</button>
+          <button type="button" class="interior-exit" data-interior-exit>${kind === "cinema" ? tr("退出影院", "Exit cinema") : kind === "walk" ? tr("离开这里", "Exit") : tr("结束并离开", "Exit")}</button>
         </header>
         <div class="interior-content"></div>
       </div>
-      <div class="interior-loading"><span class="spinner"></span><p>正在进入${esc(title)}…</p></div>`;
+      <div class="interior-loading"><span class="spinner"></span><p>${tr("正在进入", "Entering ")}${esc(title)}…</p></div>`;
     this.root = root;
     this.layer.appendChild(root);
     root
@@ -100,6 +108,7 @@ export class InteriorScene {
       const gltf = await loader
         .loadAsync(`${this.baseUrl}${cfg.glb}`)
         .finally(() => draco.dispose());
+      if (!this.disposed && cfg.show) await installSwimmers(gltf.scene, cfg.show.type);
       if (this.disposed) {
         disposeObject(gltf.scene);
         return;
@@ -129,13 +138,14 @@ export class InteriorScene {
 
       const id = cfg.glb.split("/").pop()!.replace(".glb", "");
       this.backdrop =
-        this.hooks.garden && neighborhood(this.hooks.garden.scene, id);
+        cfg.ride?.type === "kart" ? undefined : this.hooks.garden && neighborhood(this.hooks.garden.scene, id);
       if (this.backdrop) {
         root.classList.add("garden-venue");
         this.scene.add(this.backdrop);
         addAwnings(glb, id);
         const from = this.hooks.garden?.camera;
-        if (from && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Enter the enclosed dome directly to avoid flying through the roof.
+        if (id !== "beluga_theater" && from && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           const eye = from.position
             .clone()
             .multiply(this.backdrop.scale)
@@ -156,17 +166,26 @@ export class InteriorScene {
         const ground = glb.getObjectByName("ENV__raft_ground");
         if (ground) ground.visible = false;
       }
+      const library = this.hooks.treeLibrary;
+      const perimeter: number[][] | undefined =
+        library && (id === "forest" || id === "bird_paradise") ? [] : undefined;
       setupInteriorEnvironment(
         this.scene,
         this.renderer,
         glb,
         cfg,
         !!this.backdrop,
+        perimeter,
       );
+      if (library && perimeter) {
+        this.trees = buildLodTrees(this.scene, [...venueTrees(glb), ...planTrees(perimeter)], library);
+        const localize = rendererResources();
+        this.trees.meshes.forEach(localize);
+      }
 
       this.controller =
         kind === "ride"
-          ? new RideController()
+          ? (cfg.ride?.type === "kart" ? new KartRace() : new RideController())
           : kind === "show"
             ? new ShowController()
             : kind === "walk"
@@ -213,7 +232,9 @@ export class InteriorScene {
     this.raf = requestAnimationFrame(this.animate);
     const dt = Math.min(this.clock.getDelta(), 0.05);
     this.time += dt;
+    if (this.root?.classList.contains("cinema-immersive")) return;
     this.controller?.update(dt, this.time);
+    this.trees?.update(this.camera);
     let view = this.camera;
     if (!this.firstFrame) this.firstFrame = performance.now();
     if (this.approach) {
@@ -271,6 +292,8 @@ export class InteriorScene {
       if (this.scene.background instanceof THREE.Texture)
         this.scene.background.dispose();
       this.backdrop = undefined;
+      // disposeObject releases the local tree handles with the rest of the room.
+      this.trees = undefined;
       disposeObject(this.scene);
       this.scene.clear();
       this.scene = null;

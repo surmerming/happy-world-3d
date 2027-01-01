@@ -1,0 +1,298 @@
+{
+  "whale_shark/whale_shark": [
+    "Whale shark",
+    "The biggest fish in the sea can grow over ten meters long. It eats plankton and tiny fish. Each whale shark has its own pattern of white spots, like stars in the sky."
+  ],
+  "whale_shark/manta": [
+    "Manta ray",
+    "Those wide fins flap like wings. Watch the manta glide through the sea like a flying carpet."
+  ],
+  "whale_shark/turtle": [
+    "Green sea turtle",
+    "Sea turtles paddle with their flippers. After many years, females return to the beach where they hatched to lay eggs."
+  ],
+  "whale_shark/coral": [
+    "Coral reef",
+    "A coral colony is made up of tiny animals called polyps. Little fish find food and shelter among them."
+  ],
+  "whale_shark/school": [
+    "School of fish",
+    "The fish swim together in the same direction. In a tight group, they can confuse a hungry predator."
+  ],
+  "bird_paradise/swan": [
+    "Black swan",
+    "Black swans come from Australia. Look for a bright red bill against black feathers. The parents take turns warming their eggs and guarding their young."
+  ],
+  "bird_paradise/pelican": [
+    "White pelican",
+    "The pouch under a pelican’s bill works like a fishing net. It scoops up fish and water, drains the water, then swallows the fish."
+  ],
+  "bird_paradise/hornbill": [
+    "Great hornbill",
+    "The helmet on its bill is called a casque. A honeycomb structure keeps it light and strong. You can hear those wings from hundreds of meters away."
+  ],
+  "bird_paradise/toucan": [
+    "Toucan",
+    "Honeycomb bones keep this huge bill light. It helps the toucan reach fruit and cool down."
+  ],
+  "bird_paradise/conure": [
+    "Sun conure",
+    "Look at those sunny orange and yellow feathers. Can you spot the green on its wings?"
+  ],
+  "bird_paradise/lorikeet": [
+    "Rainbow lorikeet",
+    "Tiny bristles at the tip of its tongue brush up nectar and fruit juice. Listen for the flock chattering overhead."
+  ],
+  "petting_zoo/alpaca": [
+    "Alpaca",
+    "Thick curls protect alpacas from the cold winds of the Andes. Approach quietly. A startled alpaca might spit!"
+  ],
+  "petting_zoo/sheep": [
+    "Sheep",
+    "Look for rectangular pupils. They give sheep a wide view to spot danger. Their wool can be spun into warm sweaters."
+  ],
+  "petting_zoo/pony": [
+    "Pony",
+    "Ponies love hay and apples. Listen to those hooves clip clop and watch the mane bounce as the pony runs."
+  ],
+  "petting_zoo/goat": [
+    "Goat",
+    "Can you find the horns on top of the goat’s head?"
+  ],
+  "petting_zoo/rabbit": [
+    "Rabbit",
+    "A rabbit can turn its ears to hear distant sounds. A happy rabbit might leap and twist in the air. That’s called a binky!"
+  ],
+  "petting_zoo/duck": [
+    "Duckling",
+    "Webbed feet work like little paddles. Oil helps keep a duck’s feathers fluffy and dry."
+  ],
+  "ocean_wonder/tank": [
+    "Ocean window",
+    "Walk along the glass. At what depths can you spot manta rays, turtles and reef sharks?"
+  ],
+  "ocean_wonder/manta": [
+    "Manta ray",
+    "Manta rays flap their wide fins like wings. Watch these gentle swimmers circle the reef together."
+  ],
+  "ocean_wonder/giant": [
+    "Whale shark",
+    "Here comes a giant covered in white spots! This whale shark opens its wide mouth to filter tiny bits of food from the water."
+  ],
+  "ocean_wonder/moon": [
+    "Moon jelly",
+    "Under the blue lights, the moon jelly looks like a clear umbrella. Can you see four petals inside?"
+  ],
+  "ocean_wonder/nettle": [
+    "Pacific sea nettle",
+    "Long tentacles trail behind that orange bell. Watch them drift as the bell pulses."
+  ],
+  "ocean_wonder/egg": [
+    "Fried egg jelly",
+    "That golden dome looks like an egg yolk. Can you find the little purple dots underneath?"
+  ],
+  "ocean_wonder/shark": [
+    "Reef shark",
+    "Reef sharks are strong swimmers. When a tooth falls out, a new one moves up from the row behind it."
+  ],
+  "ocean_wonder/coral": [
+    "Coral reef",
+    "Coral reefs are the rainforests of the sea. They support about a quarter of all marine species."
+  ],
+  "polar_world/penguin": [
+    "Penguin",
+    "Emperor penguins waddle across Antarctic ice. In the water, their paddle-shaped wings make them speedy swimmers."
+  ],
+  "polar_world/seal": [
+    "Seal",
+    "Look at the seal on the ice. Can you see whiskers on each side of its nose? Now find its front flippers."
+  ],
+  "polar_world/bear": [
+    "Polar bear",
+    "A polar bear’s clear hairs scatter light and look white. Thick fat and dense fur keep the bear warm."
+  ],
+  "polar_world/igloo": [
+    "Igloo",
+    "Inuit builders use blocks of packed snow to make a dome. Air trapped in the snow keeps the inside warmer than the air outside."
+  ],
+  "polar_world/ice_cave": [
+    "Ice cave",
+    "Thick ice absorbs red light. Blue light shines through, making the cave glow like a gem."
+  ],
+  "gate/rainbow": [
+    "Rainbow arch",
+    "A rainbow stretches between two colorful towers above Main Street. A perfect spot for your first photo!"
+  ],
+  "gate/sun": [
+    "Sun emblem",
+    "The sun above the arch slowly brightens and fades to welcome every visitor."
+  ],
+  "gate/welcome": [
+    "Welcome sign",
+    "Five lights stand for the park’s five themes. Shows, oceans, rides, families and nature."
+  ],
+  "gate/ticket": [
+    "Ticket booth",
+    "Look for warm lights in the round windows. You can get tickets, pick up a map and store bags here."
+  ],
+  "gate/balloon": [
+    "Balloon stand",
+    "Watch the balloons sway. Can you spot red, yellow, blue, green and pink?"
+  ],
+  "gate/photo": [
+    "Rainbow frame",
+    "Stand behind the rainbow frame and fit the arch and the sun into your photo."
+  ],
+  "underwater_restaurant/dome": [
+    "Glass dome",
+    "White ribs curve around a giant glass bubble. Look up to spot a glowing ring and pearl lights."
+  ],
+  "underwater_restaurant/fish": [
+    "Fish overhead",
+    "Watch a ray glide past, a green turtle paddle slowly and a school of fish turn together above your table."
+  ],
+  "underwater_restaurant/chef": [
+    "Seafood bar",
+    "Find the shark fin behind the counter. The bar serves seafood and kids’ meals with fresh juice and fish-shaped crackers."
+  ],
+  "underwater_restaurant/patio": [
+    "Outdoor tables",
+    "Look by the south entrance. Two coral umbrellas shade a perfect spot for dessert in the lake breeze."
+  ],
+  "underwater_restaurant/lamps": [
+    "Coral lamps",
+    "Five shades of coral glow above the tables. Watch the lamps sway in the breeze."
+  ],
+  "forest/tree": [
+    "Ancient tree",
+    "Huge roots grip the soil like octopus arms. Birds nest in the canopy, where animals shelter from sun and rain."
+  ],
+  "forest/treehouse": [
+    "Treehouse",
+    "Follow the ladder up to the round window for a view across the forest. Little vents keep the treehouse cool."
+  ],
+  "forest/slide": [
+    "Forest slide",
+    "Follow the yellow and orange slide as it curves from the treehouse down to the sand."
+  ],
+  "forest/lantern": [
+    "Firefly lanterns",
+    "Six lanterns glow at dusk. Fireflies like quiet, damp grass, so keep your voice low as you watch."
+  ],
+  "forest/butterfly": [
+    "Butterfly",
+    "Watch the wings on both sides of the butterfly flap together."
+  ],
+  "forest/mushroom": [
+    "Mushrooms",
+    "Look for red caps with white spots. Wild mushrooms can be poisonous. Take a photo and leave them where they grow."
+  ],
+  "splash_pad/ball": [
+    "Fountain ball",
+    "Six jets arc out of the blue ball. Watch the drops sparkle in the sun."
+  ],
+  "splash_pad/arch": [
+    "Water arches",
+    "Water falls from two colorful arches. Run through the curtains of water to cool off."
+  ],
+  "splash_pad/jets": [
+    "Pop-up jets",
+    "Four jets hide in the ground. Watch for bubbles. Which one will splash next?"
+  ],
+  "splash_pad/shade": [
+    "Rest area",
+    "Two umbrellas shade the tables. Take a break, have a drink and let your towel dry."
+  ],
+  "splash_pad/pads": [
+    "Soft mats",
+    "Find the pink, blue, green and yellow mats. Their soft surfaces give little feet a better grip."
+  ],
+  "cheer_playland/tower": [
+    "Climbing tower",
+    "Look up at the climbing tower. Can you trace a path from the ground to the top?"
+  ],
+  "cheer_playland/slide": [
+    "Rainbow slide",
+    "Follow the bright slide from the top to the bottom. How many colors can you count?"
+  ],
+  "cheer_playland/ballpit": [
+    "Ball pit",
+    "Look for your favorite color among all the balls. Can you find two that match?"
+  ],
+  "cheer_playland/swing": [
+    "Swings",
+    "Watch the swings move back and forth. Can you see where the ropes meet the frame?"
+  ],
+  "cheer_playland/star": [
+    "Star arch",
+    "Look for the stars on the arch. Stand underneath for a photo."
+  ],
+  "fossil_dig/skeleton": [
+    "Dinosaur skeleton",
+    "Follow the long tail to the ribs and neck. This dinosaur was a plant-eating sauropod."
+  ],
+  "fossil_dig/skull": [
+    "Dinosaur skull",
+    "Find the eye sockets, nostrils and teeth. A skull can give scientists clues about what a dinosaur ate."
+  ],
+  "fossil_dig/tools": [
+    "Digging tools",
+    "Find the brushes, scoops and magnifying glass in the bucket. Digging up fossils takes patience."
+  ],
+  "fossil_dig/treasure": [
+    "Buried treasure",
+    "Little bones and shiny amber hide in the sand. Brush gently. How many treasures can you find?"
+  ],
+  "fossil_dig/canopy": [
+    "Striped canopy",
+    "Four posts support the red and yellow canopy. From the entrance, look for the tail, ribs and skull."
+  ],
+  "family_service/reception": [
+    "Help desk",
+    "Look for the bell and microphone on the pink desk. Staff can answer questions and help families find each other."
+  ],
+  "family_service/stroller": [
+    "Stroller rental",
+    "Three lightweight strollers are ready for families with little ones. Ask here about deposits and returns."
+  ],
+  "family_service/nursing": [
+    "Baby care room",
+    "Behind the pink curtain are a changing table, a bottle warmer and a quiet sofa. Ask staff for help."
+  ],
+  "family_service/firstaid": [
+    "First aid",
+    "The first aid kit holds bandages, cotton and ice packs. Staff can use the loudspeaker to help a lost child find family."
+  ],
+  "family_service/heart": [
+    "Heart sign",
+    "Look for the red heart on the white globe above the roof. It makes a handy meeting spot for families."
+  ],
+  "gate/arches": [
+    "Three arches",
+    "Count the arches between the four towers. The tallest and widest arch leads to Main Street."
+  ],
+  "gate/clock": [
+    "Golden clock",
+    "Look up at the clock above the main arch. Can you count twelve dots around its golden rim?"
+  ],
+  "gate/towers": [
+    "Welcome towers",
+    "The middle towers are taller than the outer ones. Which two red flags are closest to the sky?"
+  ],
+  "gate/portrait": [
+    "Rainbow frame",
+    "Stand behind the rainbow frame. Move a little to one side to get the golden clock in your photo."
+  ],
+  "gate/avenue": [
+    "Main Street",
+    "Cross the tracks and follow the colorful shops along Main Street to Central Lake."
+  ],
+  "gate/market": [
+    "Market street",
+    "Tap a shop name to go inside. In free walk mode, approach the entrance under the sign to open the glass doors."
+  ],
+  "gate/lakeside": [
+    "Lake overlook",
+    "Main Street ends here. Watch the fountains rise and look for the snowy peaks of Polar World in the distance."
+  ]
+}

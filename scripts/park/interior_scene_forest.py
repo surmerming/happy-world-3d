@@ -3,6 +3,7 @@
 一棵巨型古树撑起森林乐园：树屋、弯弯的滑梯、蘑菇家族、萤火灯笼与蝴蝶，
 原木拱门立在林间小路入口。
 """
+import json
 import math
 import random
 
@@ -62,7 +63,9 @@ def build_forest():
     for name, model in [("tree",oak),("treehouse",cabin),("slide",chute)]:
         part=Part()
         model(part)
-        part.to_object("ENV__forest_"+name)
+        # Turn the lower fork away from the roof and leave the front ladder clear.
+        props = {"treePlan": json.dumps([["oak", -.35, -4.6, 2.25, 2.44, math.pi/2, 0]])} if name == "tree" else None
+        part.to_object("ENV__forest_"+name, props)
 
     # 沙地着陆区
     landing = Part()
@@ -112,11 +115,18 @@ def build_forest():
             deco.sphere((fx+radius*math.cos(a),fy+radius*math.sin(a),.072+h),radius,col,
                         scale=(.81,.48,.21),rot=(0,-.25,a),seg=9,rings=5)
         deco.sphere((fx,fy,.094+h),radius*.52,"#ef9d24",scale=(1,1,.61),seg=10,rings=6)
+    trees = Part()
+    plan = []
     for bx, by, r in [(-13.0, 1.0, 1.7), (13.4, 8.8, 1.5), (12.0, -7.0, 1.4), (-9.0, 14.4, 1.8), (-4.8, -13.6, 1.2)]:
-        deco.sphere((bx, by, 0.75), r, "#5db058", scale=(1.2, 1.05, 0.72), seg=12, rings=7)
-        deco.sphere((bx + r * 0.5, by + r * 0.3, 0.95), r * 0.6, "#77c56c", scale=(1.1, 1.0, 0.72), seg=10, rings=6)
+        plan.append(["shrub", bx, -by, .8*r, .75*r, bx, 0])
+        trees.sphere((bx, by, 0.75), r, "#5db058", scale=(1.2, 1.05, 0.72), seg=12, rings=7)
+        trees.sphere((bx + r * 0.5, by + r * 0.3, 0.95), r * 0.6, "#77c56c", scale=(1.1, 1.0, 0.72), seg=10, rings=6)
     for i in (0,1,2,3,5):
-        leaf_tree(deco, 15.4 * math.cos(i * 1.05 + 0.4), 14.2 * math.sin(i * 1.05 + 0.4) + 1.0, height=5.6 + (i % 2) * 1.1, crown=2.4, seed=30 + i)
+        a = i*1.05 + .4
+        x, y = 15.4*math.cos(a), 14.2*math.sin(a) + 1
+        plan.append(["pine" if i in (1, 2) else "oak", x, -y, .73, .77 + .1*(i%2), a, i%3])
+        leaf_tree(trees, x, y, height=5.6 + (i % 2) * 1.1, crown=2.4, seed=30 + i)
+    trees.to_object("ENV__forest_grove", {"treePlan": json.dumps(plan)})
     deco.to_object("ENV__forest_deco")
 
     # 萤火灯笼：木杆 + 悬挂灯笼（单独节点，Three 端轻摆）

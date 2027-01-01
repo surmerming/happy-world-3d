@@ -21,6 +21,7 @@ export interface Station {
   name: string;
   nameEn: string;
   facility: string;
+  alternate?: string;
 }
 
 export interface TimelineEvent {
@@ -40,7 +41,7 @@ export interface HotspotConfig {
 }
 
 export interface RideConfig {
-  type: "spin" | "coaster" | "raft" | "tower" | "drive";
+  type: "spin" | "coaster" | "raft" | "tower" | "drive" | "kart";
   seat: string;
   rotor?: string;
   ponyPrefix?: string;
@@ -85,6 +86,7 @@ export interface WalkConfig {
   theme:
     | "aquarium"
     | "aviary"
+    | "savanna"
     | "farm"
     | "ocean"
     | "polar"
@@ -98,6 +100,8 @@ export interface WalkConfig {
   /** 向导路线离讲解点往场地中心收的比例（走廊式展区调大，默认 0.2） */
   tourInset?: number;
   speed?: number;
+  /** 圆形广场北侧连接的步行街，范围从广场中心向负 Z 延伸。 */
+  avenue?: { halfWidth: number; endZ: number };
   boundsCircle?: [number, number, number];
   avoid?: [number, number, number, number];
   avoids?: [number, number, number, number][];
@@ -151,11 +155,12 @@ export interface ParkConfig {
   interiors: Record<string, InteriorConfig>;
 }
 
-export type RideView = "fp" | "map";
+export type RideView = "fp" | "map" | "seat" | "bird" | "cinema";
 
 export interface RideState {
   riding: boolean;
   paused: boolean;
+  nonstop: boolean;
   view: RideView;
   nextStation: Station | null;
   station: Station | null;

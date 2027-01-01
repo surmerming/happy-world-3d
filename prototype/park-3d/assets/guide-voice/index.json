@@ -1,330 +1,576 @@
 {
- "speaker": "vivian",
+ "model": "Qwen3-TTS-1.7B-Base",
+ "speaker": "girl",
  "clips": {
-  "whale_shark/whale_shark": {
-   "file": "whale_shark/whale_shark.mp3",
-   "dur": 10.56,
-   "title": "鲸鲨"
-  },
-  "whale_shark/manta": {
-   "file": "whale_shark/manta.mp3",
-   "dur": 11.55,
-   "title": "蝠鲼"
-  },
-  "whale_shark/turtle": {
-   "file": "whale_shark/turtle.mp3",
-   "dur": 5.96,
-   "title": "绿海龟"
-  },
-  "whale_shark/coral": {
-   "file": "whale_shark/coral.mp3",
-   "dur": 7.57,
-   "title": "珊瑚礁"
-  },
-  "whale_shark/school": {
-   "file": "whale_shark/school.mp3",
-   "dur": 7.62,
-   "title": "鱼群"
-  },
-  "bird_paradise/swan": {
-   "file": "bird_paradise/swan.mp3",
-   "dur": 12.63,
-   "title": "黑天鹅"
-  },
-  "bird_paradise/pelican": {
-   "file": "bird_paradise/pelican.mp3",
-   "dur": 12.05,
-   "title": "白鹈鹕"
+  "bird_paradise/conure": {
+   "file": "bird_paradise/conure.mp3",
+   "dur": 9.69,
+   "speaker": "girl",
+   "title": "太阳锥尾鹦鹉"
   },
   "bird_paradise/hornbill": {
    "file": "bird_paradise/hornbill.mp3",
-   "dur": 13.02,
+   "dur": 18.29,
+   "speaker": "girl",
    "title": "双角犀鸟"
-  },
-  "bird_paradise/toucan": {
-   "file": "bird_paradise/toucan.mp3",
-   "dur": 11.99,
-   "title": "巨嘴鸟"
-  },
-  "bird_paradise/conure": {
-   "file": "bird_paradise/conure.mp3",
-   "dur": 4.63,
-   "title": "太阳锥尾鹦鹉"
   },
   "bird_paradise/lorikeet": {
    "file": "bird_paradise/lorikeet.mp3",
-   "dur": 13.42,
+   "dur": 19.45,
+   "speaker": "girl",
    "title": "彩虹吸蜜鹦鹉"
   },
-  "petting_zoo/alpaca": {
-   "file": "petting_zoo/alpaca.mp3",
-   "dur": 11.95,
-   "title": "羊驼"
+  "bird_paradise/pelican": {
+   "file": "bird_paradise/pelican.mp3",
+   "dur": 19.03,
+   "speaker": "girl",
+   "title": "白鹈鹕"
   },
-  "petting_zoo/sheep": {
-   "file": "petting_zoo/sheep.mp3",
-   "dur": 10.71,
-   "title": "绵羊"
+  "bird_paradise/swan": {
+   "file": "bird_paradise/swan.mp3",
+   "dur": 18.26,
+   "speaker": "girl",
+   "title": "黑天鹅"
   },
-  "petting_zoo/pony": {
-   "file": "petting_zoo/pony.mp3",
-   "dur": 13.68,
-   "title": "小马"
-  },
-  "petting_zoo/goat": {
-   "file": "petting_zoo/goat.mp3",
-   "dur": 3.39,
-   "title": "山羊"
-  },
-  "petting_zoo/rabbit": {
-   "file": "petting_zoo/rabbit.mp3",
-   "dur": 11.15,
-   "title": "兔子"
-  },
-  "petting_zoo/duck": {
-   "file": "petting_zoo/duck.mp3",
-   "dur": 9.94,
-   "title": "小鸭"
-  },
-  "ocean_wonder/earth": {
-   "file": "ocean_wonder/earth.mp3",
-   "dur": 12.18,
-   "title": "玻璃地球"
-  },
-  "ocean_wonder/manta": {
-   "file": "ocean_wonder/manta.mp3",
-   "dur": 8.87,
-   "title": "蝠鲼"
-  },
-  "ocean_wonder/jelly": {
-   "file": "ocean_wonder/jelly.mp3",
-   "dur": 11.06,
-   "title": "水母"
-  },
-  "ocean_wonder/shark": {
-   "file": "ocean_wonder/shark.mp3",
-   "dur": 6.16,
-   "title": "礁鲨"
-  },
-  "ocean_wonder/coral": {
-   "file": "ocean_wonder/coral.mp3",
-   "dur": 6.33,
-   "title": "珊瑚礁"
-  },
-  "polar_world/penguin": {
-   "file": "polar_world/penguin.mp3",
-   "dur": 10.1,
-   "title": "企鹅"
-  },
-  "polar_world/beluga": {
-   "file": "polar_world/beluga.mp3",
-   "dur": 10.84,
-   "title": "白鲸"
-  },
-  "polar_world/seal": {
-   "file": "polar_world/seal.mp3",
-   "dur": 10.65,
-   "title": "海豹"
-  },
-  "polar_world/bear": {
-   "file": "polar_world/bear.mp3",
-   "dur": 12.17,
-   "title": "北极熊"
-  },
-  "polar_world/igloo": {
-   "file": "polar_world/igloo.mp3",
-   "dur": 10.16,
-   "title": "雪屋"
-  },
-  "polar_world/ice_cave": {
-   "file": "polar_world/ice_cave.mp3",
-   "dur": 9.76,
-   "title": "发光冰洞"
-  },
-  "gate/rainbow": {
-   "file": "gate/rainbow.mp3",
-   "dur": 11.66,
-   "title": "彩虹迎宾拱门"
-  },
-  "gate/sun": {
-   "file": "gate/sun.mp3",
-   "dur": 10.05,
-   "title": "太阳徽章"
-  },
-  "gate/welcome": {
-   "file": "gate/welcome.mp3",
-   "dur": 8.38,
-   "title": "欢迎牌"
-  },
-  "gate/ticket": {
-   "file": "gate/ticket.mp3",
-   "dur": 7.75,
-   "title": "售票亭"
-  },
-  "gate/balloon": {
-   "file": "gate/balloon.mp3",
-   "dur": 8.58,
-   "title": "气球摊"
-  },
-  "gate/photo": {
-   "file": "gate/photo.mp3",
-   "dur": 7.92,
-   "title": "彩虹打卡相框"
-  },
-  "underwater_restaurant/dome": {
-   "file": "underwater_restaurant/dome.mp3",
-   "dur": 10.83,
-   "title": "玻璃穹顶"
-  },
-  "underwater_restaurant/fish": {
-   "file": "underwater_restaurant/fish.mp3",
-   "dur": 11.11,
-   "title": "穹顶观鱼"
-  },
-  "underwater_restaurant/chef": {
-   "file": "underwater_restaurant/chef.mp3",
-   "dur": 10.2,
-   "title": "招牌海鲜"
-  },
-  "underwater_restaurant/patio": {
-   "file": "underwater_restaurant/patio.mp3",
-   "dur": 9.65,
-   "title": "户外遮阳餐位"
-  },
-  "underwater_restaurant/lamps": {
-   "file": "underwater_restaurant/lamps.mp3",
-   "dur": 10.32,
-   "title": "珊瑚吊灯"
-  },
-  "forest/tree": {
-   "file": "forest/tree.mp3",
-   "dur": 10.31,
-   "title": "千年古树"
-  },
-  "forest/treehouse": {
-   "file": "forest/treehouse.mp3",
-   "dur": 10.58,
-   "title": "树屋"
-  },
-  "forest/slide": {
-   "file": "forest/slide.mp3",
-   "dur": 13.95,
-   "title": "森林滑梯"
-  },
-  "forest/lantern": {
-   "file": "forest/lantern.mp3",
-   "dur": 13.88,
-   "title": "萤火灯笼"
-  },
-  "forest/butterfly": {
-   "file": "forest/butterfly.mp3",
-   "dur": 4.06,
-   "title": "林间蝴蝶"
-  },
-  "forest/mushroom": {
-   "file": "forest/mushroom.mp3",
-   "dur": 9.92,
-   "title": "蘑菇家族"
-  },
-  "splash_pad/ball": {
-   "file": "splash_pad/ball.mp3",
-   "dur": 11.22,
-   "title": "喷泉球"
-  },
-  "splash_pad/arch": {
-   "file": "splash_pad/arch.mp3",
-   "dur": 10.84,
-   "title": "喷水拱环"
-  },
-  "splash_pad/jets": {
-   "file": "splash_pad/jets.mp3",
-   "dur": 12.05,
-   "title": "地面小水柱"
-  },
-  "splash_pad/shade": {
-   "file": "splash_pad/shade.mp3",
-   "dur": 10.85,
-   "title": "遮阳休息区"
-  },
-  "splash_pad/pads": {
-   "file": "splash_pad/pads.mp3",
-   "dur": 8.85,
-   "title": "彩色软垫"
-  },
-  "cheer_playland/tower": {
-   "file": "cheer_playland/tower.mp3",
-   "dur": 10.87,
-   "title": "攀爬塔"
-  },
-  "cheer_playland/slide": {
-   "file": "cheer_playland/slide.mp3",
-   "dur": 9.23,
-   "title": "彩虹滑梯"
+  "bird_paradise/toucan": {
+   "file": "bird_paradise/toucan.mp3",
+   "dur": 15.17,
+   "speaker": "girl",
+   "title": "巨嘴鸟"
   },
   "cheer_playland/ballpit": {
    "file": "cheer_playland/ballpit.mp3",
-   "dur": 11.13,
+   "dur": 18.0,
+   "speaker": "girl",
    "title": "彩球池"
   },
-  "cheer_playland/swing": {
-   "file": "cheer_playland/swing.mp3",
-   "dur": 10.04,
-   "title": "小秋千"
+  "cheer_playland/slide": {
+   "file": "cheer_playland/slide.mp3",
+   "dur": 16.66,
+   "speaker": "girl",
+   "title": "彩虹滑梯"
   },
   "cheer_playland/star": {
    "file": "cheer_playland/star.mp3",
-   "dur": 10.25,
+   "dur": 15.46,
+   "speaker": "girl",
    "title": "星星拱门"
   },
-  "fossil_dig/skeleton": {
-   "file": "fossil_dig/skeleton.mp3",
-   "dur": 12.07,
-   "title": "恐龙骨架"
+  "cheer_playland/swing": {
+   "file": "cheer_playland/swing.mp3",
+   "dur": 16.56,
+   "speaker": "girl",
+   "title": "小秋千"
   },
-  "fossil_dig/skull": {
-   "file": "fossil_dig/skull.mp3",
-   "dur": 10.56,
-   "title": "恐龙头骨"
-  },
-  "fossil_dig/tools": {
-   "file": "fossil_dig/tools.mp3",
-   "dur": 10.72,
-   "title": "考古小工具"
-  },
-  "fossil_dig/treasure": {
-   "file": "fossil_dig/treasure.mp3",
-   "dur": 10.46,
-   "title": "沙坑寻宝"
-  },
-  "fossil_dig/canopy": {
-   "file": "fossil_dig/canopy.mp3",
-   "dur": 12.01,
-   "title": "红色遮阳棚"
-  },
-  "family_service/reception": {
-   "file": "family_service/reception.mp3",
-   "dur": 11.43,
-   "title": "爱心服务台"
-  },
-  "family_service/stroller": {
-   "file": "family_service/stroller.mp3",
-   "dur": 11.53,
-   "title": "童车租借"
-  },
-  "family_service/nursing": {
-   "file": "family_service/nursing.mp3",
-   "dur": 10.28,
-   "title": "母婴室"
+  "cheer_playland/tower": {
+   "file": "cheer_playland/tower.mp3",
+   "dur": 19.05,
+   "speaker": "girl",
+   "title": "攀爬塔"
   },
   "family_service/firstaid": {
    "file": "family_service/firstaid.mp3",
-   "dur": 8.96,
+   "dur": 16.42,
+   "speaker": "girl",
    "title": "急救与广播"
   },
   "family_service/heart": {
    "file": "family_service/heart.mp3",
-   "dur": 10.13,
+   "dur": 18.75,
+   "speaker": "girl",
    "title": "红心十字标识"
+  },
+  "family_service/nursing": {
+   "file": "family_service/nursing.mp3",
+   "dur": 16.96,
+   "speaker": "girl",
+   "title": "母婴室"
+  },
+  "family_service/reception": {
+   "file": "family_service/reception.mp3",
+   "dur": 18.65,
+   "speaker": "girl",
+   "title": "爱心服务台"
+  },
+  "family_service/stroller": {
+   "file": "family_service/stroller.mp3",
+   "dur": 17.99,
+   "speaker": "girl",
+   "title": "童车租借"
+  },
+  "forest/butterfly": {
+   "file": "forest/butterfly.mp3",
+   "dur": 6.33,
+   "speaker": "girl",
+   "title": "林间蝴蝶"
+  },
+  "forest/lantern": {
+   "file": "forest/lantern.mp3",
+   "dur": 17.01,
+   "speaker": "girl",
+   "title": "萤火灯笼"
+  },
+  "forest/mushroom": {
+   "file": "forest/mushroom.mp3",
+   "dur": 15.35,
+   "speaker": "girl",
+   "title": "蘑菇家族"
+  },
+  "forest/slide": {
+   "file": "forest/slide.mp3",
+   "dur": 16.87,
+   "speaker": "girl",
+   "title": "森林滑梯"
+  },
+  "forest/tree": {
+   "file": "forest/tree.mp3",
+   "dur": 19.51,
+   "speaker": "girl",
+   "title": "千年古树"
+  },
+  "forest/treehouse": {
+   "file": "forest/treehouse.mp3",
+   "dur": 18.1,
+   "speaker": "girl",
+   "title": "树屋"
+  },
+  "fossil_dig/canopy": {
+   "file": "fossil_dig/canopy.mp3",
+   "dur": 17.18,
+   "speaker": "girl",
+   "title": "条纹遮阳棚"
+  },
+  "fossil_dig/skeleton": {
+   "file": "fossil_dig/skeleton.mp3",
+   "dur": 20.5,
+   "speaker": "girl",
+   "title": "恐龙骨架"
+  },
+  "fossil_dig/skull": {
+   "file": "fossil_dig/skull.mp3",
+   "dur": 18.2,
+   "speaker": "girl",
+   "title": "恐龙头骨"
+  },
+  "fossil_dig/tools": {
+   "file": "fossil_dig/tools.mp3",
+   "dur": 17.54,
+   "speaker": "girl",
+   "title": "考古小工具"
+  },
+  "fossil_dig/treasure": {
+   "file": "fossil_dig/treasure.mp3",
+   "dur": 15.55,
+   "speaker": "girl",
+   "title": "沙坑寻宝"
+  },
+  "gate/arches": {
+   "file": "gate/arches.mp3",
+   "dur": 14.35,
+   "speaker": "girl",
+   "title": "三联拱门"
+  },
+  "gate/avenue": {
+   "file": "gate/avenue.mp3",
+   "dur": 13.88,
+   "speaker": "girl",
+   "title": "中心大街"
+  },
+  "gate/balloon": {
+   "file": "gate/balloon.mp3",
+   "dur": 12.27,
+   "speaker": "girl",
+   "title": "气球摊"
+  },
+  "gate/clock": {
+   "file": "gate/clock.mp3",
+   "dur": 11.83,
+   "speaker": "girl",
+   "title": "金边大钟"
+  },
+  "gate/lakeside": {
+   "file": "gate/lakeside.mp3",
+   "dur": 13.38,
+   "speaker": "girl",
+   "title": "湖畔观景台"
+  },
+  "gate/market": {
+   "file": "gate/market.mp3",
+   "dur": 11.68,
+   "speaker": "girl",
+   "title": "彩棚商店街"
+  },
+  "gate/photo": {
+   "file": "gate/photo.mp3",
+   "dur": 12.43,
+   "speaker": "girl",
+   "title": "彩虹打卡相框"
+  },
+  "gate/portrait": {
+   "file": "gate/portrait.mp3",
+   "dur": 13.16,
+   "speaker": "girl",
+   "title": "彩虹打卡相框"
+  },
+  "gate/rainbow": {
+   "file": "gate/rainbow.mp3",
+   "dur": 16.78,
+   "speaker": "girl",
+   "title": "彩虹迎宾拱门"
+  },
+  "gate/sun": {
+   "file": "gate/sun.mp3",
+   "dur": 12.68,
+   "speaker": "girl",
+   "title": "太阳徽章"
+  },
+  "gate/ticket": {
+   "file": "gate/ticket.mp3",
+   "dur": 12.33,
+   "speaker": "girl",
+   "title": "售票亭"
+  },
+  "gate/towers": {
+   "file": "gate/towers.mp3",
+   "dur": 14.69,
+   "speaker": "girl",
+   "title": "迎宾塔楼"
+  },
+  "gate/welcome": {
+   "file": "gate/welcome.mp3",
+   "dur": 13.78,
+   "speaker": "girl",
+   "title": "欢迎牌"
+  },
+  "ocean_wonder/coral": {
+   "file": "ocean_wonder/coral.mp3",
+   "dur": 11.61,
+   "speaker": "girl",
+   "title": "珊瑚礁"
+  },
+  "ocean_wonder/egg": {
+   "file": "ocean_wonder/egg.mp3",
+   "dur": 15.38,
+   "speaker": "girl",
+   "title": "荷包蛋水母"
+  },
+  "ocean_wonder/giant": {
+   "file": "ocean_wonder/giant.mp3",
+   "dur": 15.61,
+   "speaker": "girl",
+   "title": "鲸鲨"
+  },
+  "ocean_wonder/manta": {
+   "file": "ocean_wonder/manta.mp3",
+   "dur": 14.46,
+   "speaker": "girl",
+   "title": "蝠鲼"
+  },
+  "ocean_wonder/moon": {
+   "file": "ocean_wonder/moon.mp3",
+   "dur": 13.55,
+   "speaker": "girl",
+   "title": "海月水母"
+  },
+  "ocean_wonder/nettle": {
+   "file": "ocean_wonder/nettle.mp3",
+   "dur": 14.86,
+   "speaker": "girl",
+   "title": "太平洋海刺水母"
+  },
+  "ocean_wonder/shark": {
+   "file": "ocean_wonder/shark.mp3",
+   "dur": 12.88,
+   "speaker": "girl",
+   "title": "礁鲨"
+  },
+  "ocean_wonder/tank": {
+   "file": "ocean_wonder/tank.mp3",
+   "dur": 13.15,
+   "speaker": "girl",
+   "title": "深海观景缸"
+  },
+  "petting_zoo/alpaca": {
+   "file": "petting_zoo/alpaca.mp3",
+   "dur": 21.27,
+   "speaker": "girl",
+   "title": "羊驼"
+  },
+  "petting_zoo/duck": {
+   "file": "petting_zoo/duck.mp3",
+   "dur": 15.89,
+   "speaker": "girl",
+   "title": "小鸭"
+  },
+  "petting_zoo/goat": {
+   "file": "petting_zoo/goat.mp3",
+   "dur": 5.28,
+   "speaker": "girl",
+   "title": "山羊"
+  },
+  "petting_zoo/pony": {
+   "file": "petting_zoo/pony.mp3",
+   "dur": 17.64,
+   "speaker": "girl",
+   "title": "小马"
+  },
+  "petting_zoo/rabbit": {
+   "file": "petting_zoo/rabbit.mp3",
+   "dur": 16.7,
+   "speaker": "girl",
+   "title": "兔子"
+  },
+  "petting_zoo/sheep": {
+   "file": "petting_zoo/sheep.mp3",
+   "dur": 17.31,
+   "speaker": "girl",
+   "title": "绵羊"
+  },
+  "polar_world/bear": {
+   "file": "polar_world/bear.mp3",
+   "dur": 16.49,
+   "speaker": "girl",
+   "title": "北极熊"
+  },
+  "polar_world/ice_cave": {
+   "file": "polar_world/ice_cave.mp3",
+   "dur": 17.17,
+   "speaker": "girl",
+   "title": "发光冰洞"
+  },
+  "polar_world/igloo": {
+   "file": "polar_world/igloo.mp3",
+   "dur": 15.23,
+   "speaker": "girl",
+   "title": "雪屋"
+  },
+  "polar_world/penguin": {
+   "file": "polar_world/penguin.mp3",
+   "dur": 15.78,
+   "speaker": "girl",
+   "title": "企鹅"
+  },
+  "polar_world/seal": {
+   "file": "polar_world/seal.mp3",
+   "dur": 16.9,
+   "speaker": "girl",
+   "title": "海豹"
+  },
+  "splash_pad/arch": {
+   "file": "splash_pad/arch.mp3",
+   "dur": 18.1,
+   "speaker": "girl",
+   "title": "喷水拱环"
+  },
+  "splash_pad/ball": {
+   "file": "splash_pad/ball.mp3",
+   "dur": 17.56,
+   "speaker": "girl",
+   "title": "喷泉球"
+  },
+  "splash_pad/jets": {
+   "file": "splash_pad/jets.mp3",
+   "dur": 17.23,
+   "speaker": "girl",
+   "title": "地面小水柱"
+  },
+  "splash_pad/pads": {
+   "file": "splash_pad/pads.mp3",
+   "dur": 15.81,
+   "speaker": "girl",
+   "title": "彩色软垫"
+  },
+  "splash_pad/shade": {
+   "file": "splash_pad/shade.mp3",
+   "dur": 15.75,
+   "speaker": "girl",
+   "title": "遮阳休息区"
+  },
+  "underwater_restaurant/chef": {
+   "file": "underwater_restaurant/chef.mp3",
+   "dur": 16.83,
+   "speaker": "girl",
+   "title": "招牌海鲜"
+  },
+  "underwater_restaurant/dome": {
+   "file": "underwater_restaurant/dome.mp3",
+   "dur": 18.35,
+   "speaker": "girl",
+   "title": "玻璃穹顶"
+  },
+  "underwater_restaurant/fish": {
+   "file": "underwater_restaurant/fish.mp3",
+   "dur": 19.69,
+   "speaker": "girl",
+   "title": "穹顶观鱼"
+  },
+  "underwater_restaurant/lamps": {
+   "file": "underwater_restaurant/lamps.mp3",
+   "dur": 15.48,
+   "speaker": "girl",
+   "title": "珊瑚吊灯"
+  },
+  "underwater_restaurant/patio": {
+   "file": "underwater_restaurant/patio.mp3",
+   "dur": 14.61,
+   "speaker": "girl",
+   "title": "户外遮阳餐位"
+  },
+  "whale_shark/coral": {
+   "file": "whale_shark/coral.mp3",
+   "dur": 12.68,
+   "speaker": "girl",
+   "title": "珊瑚礁"
+  },
+  "whale_shark/manta": {
+   "file": "whale_shark/manta.mp3",
+   "dur": 12.44,
+   "speaker": "girl",
+   "title": "蝠鲼"
+  },
+  "whale_shark/school": {
+   "file": "whale_shark/school.mp3",
+   "dur": 14.67,
+   "speaker": "girl",
+   "title": "鱼群"
+  },
+  "whale_shark/turtle": {
+   "file": "whale_shark/turtle.mp3",
+   "dur": 12.11,
+   "speaker": "girl",
+   "title": "绿海龟"
+  },
+  "whale_shark/whale_shark": {
+   "file": "whale_shark/whale_shark.mp3",
+   "dur": 17.44,
+   "speaker": "girl",
+   "title": "鲸鲨"
+  },
+  "forest/giant-panda": {
+   "file": "forest/giant-panda.mp3",
+   "dur": 7.39,
+   "speaker": "girl",
+   "title": "大熊猫"
+  },
+  "forest/koala": {
+   "file": "forest/koala.mp3",
+   "dur": 6.1,
+   "speaker": "girl",
+   "title": "考拉"
+  },
+  "forest/golden-snub-nosed-monkey": {
+   "file": "forest/golden-snub-nosed-monkey.mp3",
+   "dur": 5.76,
+   "speaker": "girl",
+   "title": "金丝猴"
+  },
+  "polar_world/arctic-fox": {
+   "file": "polar_world/arctic-fox.mp3",
+   "dur": 6.34,
+   "speaker": "girl",
+   "title": "北极狐"
+  },
+  "polar_world/walrus": {
+   "file": "polar_world/walrus.mp3",
+   "dur": 6.0,
+   "speaker": "girl",
+   "title": "海象"
+  },
+  "petting_zoo/capybara": {
+   "file": "petting_zoo/capybara.mp3",
+   "dur": 7.9,
+   "speaker": "girl",
+   "title": "水豚"
+  },
+  "petting_zoo/aldabra-giant-tortoise": {
+   "file": "petting_zoo/aldabra-giant-tortoise.mp3",
+   "dur": 6.27,
+   "speaker": "girl",
+   "title": "亚达伯拉象龟"
+  },
+  "bird_paradise/black-necked-swan": {
+   "file": "bird_paradise/black-necked-swan.mp3",
+   "dur": 6.85,
+   "speaker": "girl",
+   "title": "黑颈天鹅"
+  },
+  "bird_paradise/emu": {
+   "file": "bird_paradise/emu.mp3",
+   "dur": 6.93,
+   "speaker": "girl",
+   "title": "鸸鹋"
+  },
+  "whale_shark/scalloped-hammerhead": {
+   "file": "whale_shark/scalloped-hammerhead.mp3",
+   "dur": 7.38,
+   "speaker": "girl",
+   "title": "双髻鲨"
+  },
+  "ocean_wonder/horned-sea-star": {
+   "file": "ocean_wonder/horned-sea-star.mp3",
+   "dur": 6.89,
+   "speaker": "girl",
+   "title": "海星"
+  },
+  "ocean_wonder/sea-urchin": {
+   "file": "ocean_wonder/sea-urchin.mp3",
+   "dur": 7.25,
+   "speaker": "girl",
+   "title": "海胆"
+  },
+  "savanna/giraffe": {
+   "file": "savanna/giraffe.mp3",
+   "dur": 6.66,
+   "speaker": "girl",
+   "title": "长颈鹿"
+  },
+  "savanna/zebra": {
+   "file": "savanna/zebra.mp3",
+   "dur": 7.99,
+   "speaker": "girl",
+   "title": "斑马"
+  },
+  "savanna/white-rhino": {
+   "file": "savanna/white-rhino.mp3",
+   "dur": 6.24,
+   "speaker": "girl",
+   "title": "白犀牛"
+  },
+  "savanna/asian-elephant": {
+   "file": "savanna/asian-elephant.mp3",
+   "dur": 6.48,
+   "speaker": "girl",
+   "title": "亚洲象"
+  },
+  "savanna/hippopotamus": {
+   "file": "savanna/hippopotamus.mp3",
+   "dur": 9.23,
+   "speaker": "girl",
+   "title": "河马"
+  },
+  "savanna/african-lion": {
+   "file": "savanna/african-lion.mp3",
+   "dur": 7.41,
+   "speaker": "girl",
+   "title": "非洲狮"
+  },
+  "savanna/ostrich": {
+   "file": "savanna/ostrich.mp3",
+   "dur": 8.26,
+   "speaker": "girl",
+   "title": "鸵鸟"
+  },
+  "savanna/oryx": {
+   "file": "savanna/oryx.mp3",
+   "dur": 6.37,
+   "speaker": "girl",
+   "title": "剑羚"
+  },
+  "savanna/meerkat": {
+   "file": "savanna/meerkat.mp3",
+   "dur": 7.91,
+   "speaker": "girl",
+   "title": "狐獴"
   }
  }
 }

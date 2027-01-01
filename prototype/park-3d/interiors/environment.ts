@@ -25,6 +25,7 @@ export function setupInteriorEnvironment(
   glb: THREE.Group,
   cfg: InteriorConfig,
   garden = false,
+  treeItems?: number[][],
 ): void {
   const kind = cfg.kind ?? "cinema";
   if (kind === "cinema") return;
@@ -93,7 +94,10 @@ export function setupInteriorEnvironment(
   scene.fog = new THREE.FogExp2(0xdcefff, 0.0105);
   if (garden) {
     renderer.toneMappingExposure = 1.05;
-    scene.fog = new THREE.Fog(0xe1eee9, 42, 144);
+    // 从中心大街望向对岸，鲸鱼和雪山距街口约 200 米。
+    scene.fog = theme === "gate"
+      ? new THREE.Fog(0xbde1f7, 85, 470)
+      : new THREE.Fog(0xe1eee9, 42, 144);
     scene.add(new THREE.HemisphereLight(0xe4f4ff, 0xffdcb6, 0.84));
     const fill = new THREE.DirectionalLight(0xcdeaff, 0.93);
     fill.position.set(0, 100, 160);
@@ -137,5 +141,9 @@ export function setupInteriorEnvironment(
       !m.name.startsWith("ENV__coaster_ground");
     m.receiveShadow = true;
   });
-  if (!garden) landscape(glb, id);
+  if (theme === "savanna") {
+    scene.background = skyTexture("#66b8de", "#fff0c9");
+    scene.fog = new THREE.FogExp2(0xffe4b3, .019);
+    sun.color.setHex(0xffe0ad);
+  } else if (!garden) landscape(glb, id, treeItems);
 }

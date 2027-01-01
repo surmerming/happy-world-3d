@@ -1,0 +1,233 @@
+[
+  {
+    "quality": "high",
+    "mode": "day",
+    "calls": 970,
+    "probe": 128,
+    "night": 0,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "dawn",
+    "calls": 1003,
+    "probe": 128,
+    "night": 0,
+    "warmth": -1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "sunset",
+    "calls": 1010,
+    "probe": 128,
+    "night": 0,
+    "warmth": 1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "night",
+    "calls": 1013,
+    "probe": 128,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "rain",
+    "calls": 1005,
+    "probe": 128,
+    "night": 0,
+    "warmth": 0,
+    "rain": 1,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "high",
+    "mode": "show",
+    "calls": 1012,
+    "probe": 128,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0.9336985351943253,
+    "pressure": 0.9336985351943253
+  },
+  {
+    "quality": "high",
+    "mode": "finale",
+    "calls": 1017,
+    "probe": 128,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 1.2865830802813687,
+    "pressure": 1.2865830802813687
+  },
+  {
+    "quality": "medium",
+    "mode": "day",
+    "calls": 928,
+    "probe": 64,
+    "night": 0,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "medium",
+    "mode": "dawn",
+    "calls": 961,
+    "probe": 64,
+    "night": 0,
+    "warmth": -1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "medium",
+    "mode": "sunset",
+    "calls": 968,
+    "probe": 64,
+    "night": 0,
+    "warmth": 1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "medium",
+    "mode": "night",
+    "calls": 971,
+    "probe": 64,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "medium",
+    "mode": "rain",
+    "calls": 963,
+    "probe": 64,
+    "night": 0,
+    "warmth": 0,
+    "rain": 1,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "medium",
+    "mode": "show",
+    "calls": 969,
+    "probe": 64,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0.9336985351943253,
+    "pressure": 0.9336985351943253
+  },
+  {
+    "quality": "medium",
+    "mode": "finale",
+    "calls": 975,
+    "probe": 64,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 1.2865830802813687,
+    "pressure": 1.2865830802813687
+  },
+  {
+    "quality": "low",
+    "mode": "day",
+    "calls": 86,
+    "probe": 0,
+    "night": 0,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "low",
+    "mode": "dawn",
+    "calls": 86,
+    "probe": 0,
+    "night": 0,
+    "warmth": -1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "low",
+    "mode": "sunset",
+    "calls": 93,
+    "probe": 0,
+    "night": 0,
+    "warmth": 1,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "low",
+    "mode": "night",
+    "calls": 96,
+    "probe": 0,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "low",
+    "mode": "rain",
+    "calls": 88,
+    "probe": 0,
+    "night": 0,
+    "warmth": 0,
+    "rain": 1,
+    "glow": 0,
+    "pressure": 0
+  },
+  {
+    "quality": "low",
+    "mode": "show",
+    "calls": 97,
+    "probe": 0,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 0.9336985351943253,
+    "pressure": 0.9336985351943253
+  },
+  {
+    "quality": "low",
+    "mode": "finale",
+    "calls": 100,
+    "probe": 0,
+    "night": 1,
+    "warmth": 0,
+    "rain": 0,
+    "glow": 1.2865830802813687,
+    "pressure": 1.2865830802813687
+  }
+]

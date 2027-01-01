@@ -1,0 +1,23 @@
+{
+  "browser": "159.0.8154.113",
+  "routes": {
+    "atlas.html": "Wild Pals",
+    "?v=1": 24,
+    "prototype/park-3d.html": 37,
+    "/": 37
+  },
+  "boats": [
+    0.17293479462368602,
+    0.1929667244387269,
+    0.31527270846641425
+  ],
+  "pairs": 15,
+  "phases": [
+    "early",
+    "middle",
+    "all",
+    "latest",
+    "current",
+    "whole"
+  ]
+}

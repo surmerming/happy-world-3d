@@ -1,0 +1,317 @@
+[
+  {
+    "query": "quality=high",
+    "readyMs": 674,
+    "bytes": 10429857,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3501056,
+      "calls": 516
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 5418078,
+      "calls": 484
+    },
+    "lod": [
+      57,
+      294,
+      542
+    ],
+    "stats": {
+      "rows": [
+        {
+          "species": "oak",
+          "total": 366,
+          "near": 25,
+          "mid": 210,
+          "far": 131
+        },
+        {
+          "species": "shrub",
+          "total": 306,
+          "near": 10,
+          "mid": 16,
+          "far": 280
+        },
+        {
+          "species": "acacia",
+          "total": 92,
+          "near": 14,
+          "mid": 34,
+          "far": 44
+        },
+        {
+          "species": "blossom",
+          "total": 67,
+          "near": 8,
+          "mid": 34,
+          "far": 25
+        },
+        {
+          "species": "pine",
+          "total": 62,
+          "near": 0,
+          "mid": 0,
+          "far": 62
+        }
+      ],
+      "levels": [
+        {
+          "species": "oak",
+          "near": 8232,
+          "mid": 2765,
+          "far": 454
+        },
+        {
+          "species": "shrub",
+          "near": 4232,
+          "mid": 1292,
+          "far": 310
+        },
+        {
+          "species": "acacia",
+          "near": 7398,
+          "mid": 2470,
+          "far": 414
+        },
+        {
+          "species": "blossom",
+          "near": 10138,
+          "mid": 3100,
+          "far": 374
+        },
+        {
+          "species": "pine",
+          "near": 7760,
+          "mid": 3092,
+          "far": 890
+        }
+      ],
+      "bytes": 1741716
+    },
+    "uv2": {
+      "flex": [
+        0,
+        1.0000942945480347
+      ],
+      "phase": [
+        0.000417172908782959,
+        0.999019980430603
+      ],
+      "vertices": 115035
+    },
+    "heapMB": 12.81,
+    "errors": []
+  },
+  {
+    "query": "quality=medium",
+    "readyMs": 507,
+    "bytes": 10429857,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 3501056,
+      "calls": 516
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 4314244,
+      "calls": 484
+    },
+    "lod": [
+      43,
+      96,
+      754
+    ],
+    "stats": {
+      "rows": [
+        {
+          "species": "oak",
+          "total": 366,
+          "near": 20,
+          "mid": 63,
+          "far": 283
+        },
+        {
+          "species": "shrub",
+          "total": 306,
+          "near": 5,
+          "mid": 18,
+          "far": 283
+        },
+        {
+          "species": "acacia",
+          "total": 92,
+          "near": 10,
+          "mid": 9,
+          "far": 73
+        },
+        {
+          "species": "blossom",
+          "total": 67,
+          "near": 8,
+          "mid": 6,
+          "far": 53
+        },
+        {
+          "species": "pine",
+          "total": 62,
+          "near": 0,
+          "mid": 0,
+          "far": 62
+        }
+      ],
+      "levels": [
+        {
+          "species": "oak",
+          "near": 8232,
+          "mid": 2765,
+          "far": 454
+        },
+        {
+          "species": "shrub",
+          "near": 4232,
+          "mid": 1292,
+          "far": 310
+        },
+        {
+          "species": "acacia",
+          "near": 7398,
+          "mid": 2470,
+          "far": 414
+        },
+        {
+          "species": "blossom",
+          "near": 10138,
+          "mid": 3100,
+          "far": 374
+        },
+        {
+          "species": "pine",
+          "near": 7760,
+          "mid": 3092,
+          "far": 890
+        }
+      ],
+      "bytes": 1741716
+    },
+    "uv2": {
+      "flex": [
+        0,
+        1.0000942945480347
+      ],
+      "phase": [
+        0.000417172908782959,
+        0.999019980430603
+      ],
+      "vertices": 115035
+    },
+    "heapMB": 12.79,
+    "errors": []
+  },
+  {
+    "query": "quality=low",
+    "readyMs": 415,
+    "bytes": 10429857,
+    "overview": {
+      "medianMs": 17,
+      "triangles": 1759065,
+      "calls": 261
+    },
+    "near": {
+      "medianMs": 17,
+      "triangles": 1576169,
+      "calls": 133
+    },
+    "lod": [
+      0,
+      21,
+      872
+    ],
+    "stats": {
+      "rows": [
+        {
+          "species": "oak",
+          "total": 366,
+          "near": 0,
+          "mid": 8,
+          "far": 358
+        },
+        {
+          "species": "shrub",
+          "total": 306,
+          "near": 0,
+          "mid": 2,
+          "far": 304
+        },
+        {
+          "species": "acacia",
+          "total": 92,
+          "near": 0,
+          "mid": 6,
+          "far": 86
+        },
+        {
+          "species": "blossom",
+          "total": 67,
+          "near": 0,
+          "mid": 5,
+          "far": 62
+        },
+        {
+          "species": "pine",
+          "total": 62,
+          "near": 0,
+          "mid": 0,
+          "far": 62
+        }
+      ],
+      "levels": [
+        {
+          "species": "oak",
+          "near": 8232,
+          "mid": 2765,
+          "far": 454
+        },
+        {
+          "species": "shrub",
+          "near": 4232,
+          "mid": 1292,
+          "far": 310
+        },
+        {
+          "species": "acacia",
+          "near": 7398,
+          "mid": 2470,
+          "far": 414
+        },
+        {
+          "species": "blossom",
+          "near": 10138,
+          "mid": 3100,
+          "far": 374
+        },
+        {
+          "species": "pine",
+          "near": 7760,
+          "mid": 3092,
+          "far": 890
+        }
+      ],
+      "bytes": 1741716
+    },
+    "uv2": {
+      "flex": [
+        0,
+        1.0000942945480347
+      ],
+      "phase": [
+        0.0006046891212463379,
+        0.9985953569412231
+      ],
+      "vertices": 30030
+    },
+    "heapMB": 11.22,
+    "errors": []
+  }
+]

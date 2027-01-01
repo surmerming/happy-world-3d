@@ -1,0 +1,576 @@
+{
+ "model": "Qwen3-TTS-1.7B-Base",
+ "speaker": "girl",
+ "clips": {
+  "bird_paradise/conure": {
+   "file": "bird_paradise/conure.mp3",
+   "dur": 11.12,
+   "speaker": "girl",
+   "title": "Sun conure"
+  },
+  "bird_paradise/hornbill": {
+   "file": "bird_paradise/hornbill.mp3",
+   "dur": 18.99,
+   "speaker": "girl",
+   "title": "Great hornbill"
+  },
+  "bird_paradise/lorikeet": {
+   "file": "bird_paradise/lorikeet.mp3",
+   "dur": 15.94,
+   "speaker": "girl",
+   "title": "Rainbow lorikeet"
+  },
+  "bird_paradise/pelican": {
+   "file": "bird_paradise/pelican.mp3",
+   "dur": 15.63,
+   "speaker": "girl",
+   "title": "White pelican"
+  },
+  "bird_paradise/swan": {
+   "file": "bird_paradise/swan.mp3",
+   "dur": 19.52,
+   "speaker": "girl",
+   "title": "Black swan"
+  },
+  "bird_paradise/toucan": {
+   "file": "bird_paradise/toucan.mp3",
+   "dur": 11.98,
+   "speaker": "girl",
+   "title": "Toucan"
+  },
+  "cheer_playland/ballpit": {
+   "file": "cheer_playland/ballpit.mp3",
+   "dur": 10.24,
+   "speaker": "girl",
+   "title": "Ball pit"
+  },
+  "cheer_playland/slide": {
+   "file": "cheer_playland/slide.mp3",
+   "dur": 11.26,
+   "speaker": "girl",
+   "title": "Rainbow slide"
+  },
+  "cheer_playland/star": {
+   "file": "cheer_playland/star.mp3",
+   "dur": 9.21,
+   "speaker": "girl",
+   "title": "Star arch"
+  },
+  "cheer_playland/swing": {
+   "file": "cheer_playland/swing.mp3",
+   "dur": 10.54,
+   "speaker": "girl",
+   "title": "Swings"
+  },
+  "cheer_playland/tower": {
+   "file": "cheer_playland/tower.mp3",
+   "dur": 10.8,
+   "speaker": "girl",
+   "title": "Climbing tower"
+  },
+  "family_service/firstaid": {
+   "file": "family_service/firstaid.mp3",
+   "dur": 16.06,
+   "speaker": "girl",
+   "title": "First aid"
+  },
+  "family_service/heart": {
+   "file": "family_service/heart.mp3",
+   "dur": 12.87,
+   "speaker": "girl",
+   "title": "Heart sign"
+  },
+  "family_service/nursing": {
+   "file": "family_service/nursing.mp3",
+   "dur": 14.0,
+   "speaker": "girl",
+   "title": "Baby care room"
+  },
+  "family_service/reception": {
+   "file": "family_service/reception.mp3",
+   "dur": 14.29,
+   "speaker": "girl",
+   "title": "Help desk"
+  },
+  "family_service/stroller": {
+   "file": "family_service/stroller.mp3",
+   "dur": 13.98,
+   "speaker": "girl",
+   "title": "Stroller rental"
+  },
+  "forest/butterfly": {
+   "file": "forest/butterfly.mp3",
+   "dur": 7.05,
+   "speaker": "girl",
+   "title": "Butterfly"
+  },
+  "forest/lantern": {
+   "file": "forest/lantern.mp3",
+   "dur": 15.11,
+   "speaker": "girl",
+   "title": "Firefly lanterns"
+  },
+  "forest/mushroom": {
+   "file": "forest/mushroom.mp3",
+   "dur": 14.26,
+   "speaker": "girl",
+   "title": "Mushrooms"
+  },
+  "forest/slide": {
+   "file": "forest/slide.mp3",
+   "dur": 11.05,
+   "speaker": "girl",
+   "title": "Forest slide"
+  },
+  "forest/tree": {
+   "file": "forest/tree.mp3",
+   "dur": 15.19,
+   "speaker": "girl",
+   "title": "Ancient tree"
+  },
+  "forest/treehouse": {
+   "file": "forest/treehouse.mp3",
+   "dur": 12.78,
+   "speaker": "girl",
+   "title": "Treehouse"
+  },
+  "fossil_dig/canopy": {
+   "file": "fossil_dig/canopy.mp3",
+   "dur": 14.31,
+   "speaker": "girl",
+   "title": "Striped canopy"
+  },
+  "fossil_dig/skeleton": {
+   "file": "fossil_dig/skeleton.mp3",
+   "dur": 11.58,
+   "speaker": "girl",
+   "title": "Dinosaur skeleton"
+  },
+  "fossil_dig/skull": {
+   "file": "fossil_dig/skull.mp3",
+   "dur": 14.86,
+   "speaker": "girl",
+   "title": "Dinosaur skull"
+  },
+  "fossil_dig/tools": {
+   "file": "fossil_dig/tools.mp3",
+   "dur": 12.88,
+   "speaker": "girl",
+   "title": "Digging tools"
+  },
+  "fossil_dig/treasure": {
+   "file": "fossil_dig/treasure.mp3",
+   "dur": 13.93,
+   "speaker": "girl",
+   "title": "Buried treasure"
+  },
+  "gate/arches": {
+   "file": "gate/arches.mp3",
+   "dur": 11.95,
+   "speaker": "girl",
+   "title": "Three arches"
+  },
+  "gate/avenue": {
+   "file": "gate/avenue.mp3",
+   "dur": 10.25,
+   "speaker": "girl",
+   "title": "Main Street"
+  },
+  "gate/balloon": {
+   "file": "gate/balloon.mp3",
+   "dur": 10.39,
+   "speaker": "girl",
+   "title": "Balloon stand"
+  },
+  "gate/clock": {
+   "file": "gate/clock.mp3",
+   "dur": 13.02,
+   "speaker": "girl",
+   "title": "Golden clock"
+  },
+  "gate/lakeside": {
+   "file": "gate/lakeside.mp3",
+   "dur": 13.56,
+   "speaker": "girl",
+   "title": "Lake overlook"
+  },
+  "gate/market": {
+   "file": "gate/market.mp3",
+   "dur": 14.1,
+   "speaker": "girl",
+   "title": "Market street"
+  },
+  "gate/photo": {
+   "file": "gate/photo.mp3",
+   "dur": 11.32,
+   "speaker": "girl",
+   "title": "Rainbow frame"
+  },
+  "gate/portrait": {
+   "file": "gate/portrait.mp3",
+   "dur": 11.96,
+   "speaker": "girl",
+   "title": "Rainbow frame"
+  },
+  "gate/rainbow": {
+   "file": "gate/rainbow.mp3",
+   "dur": 13.08,
+   "speaker": "girl",
+   "title": "Rainbow arch"
+  },
+  "gate/sun": {
+   "file": "gate/sun.mp3",
+   "dur": 10.38,
+   "speaker": "girl",
+   "title": "Sun emblem"
+  },
+  "gate/ticket": {
+   "file": "gate/ticket.mp3",
+   "dur": 13.15,
+   "speaker": "girl",
+   "title": "Ticket booth"
+  },
+  "gate/towers": {
+   "file": "gate/towers.mp3",
+   "dur": 13.6,
+   "speaker": "girl",
+   "title": "Welcome towers"
+  },
+  "gate/welcome": {
+   "file": "gate/welcome.mp3",
+   "dur": 11.97,
+   "speaker": "girl",
+   "title": "Welcome sign"
+  },
+  "ocean_wonder/coral": {
+   "file": "ocean_wonder/coral.mp3",
+   "dur": 12.95,
+   "speaker": "girl",
+   "title": "Coral reef"
+  },
+  "ocean_wonder/egg": {
+   "file": "ocean_wonder/egg.mp3",
+   "dur": 13.53,
+   "speaker": "girl",
+   "title": "Fried egg jelly"
+  },
+  "ocean_wonder/giant": {
+   "file": "ocean_wonder/giant.mp3",
+   "dur": 16.53,
+   "speaker": "girl",
+   "title": "Whale shark"
+  },
+  "ocean_wonder/manta": {
+   "file": "ocean_wonder/manta.mp3",
+   "dur": 11.85,
+   "speaker": "girl",
+   "title": "Manta ray"
+  },
+  "ocean_wonder/moon": {
+   "file": "ocean_wonder/moon.mp3",
+   "dur": 13.42,
+   "speaker": "girl",
+   "title": "Moon jelly"
+  },
+  "ocean_wonder/nettle": {
+   "file": "ocean_wonder/nettle.mp3",
+   "dur": 11.25,
+   "speaker": "girl",
+   "title": "Pacific sea nettle"
+  },
+  "ocean_wonder/shark": {
+   "file": "ocean_wonder/shark.mp3",
+   "dur": 12.63,
+   "speaker": "girl",
+   "title": "Reef shark"
+  },
+  "ocean_wonder/tank": {
+   "file": "ocean_wonder/tank.mp3",
+   "dur": 12.63,
+   "speaker": "girl",
+   "title": "Ocean window"
+  },
+  "petting_zoo/alpaca": {
+   "file": "petting_zoo/alpaca.mp3",
+   "dur": 14.21,
+   "speaker": "girl",
+   "title": "Alpaca"
+  },
+  "petting_zoo/duck": {
+   "file": "petting_zoo/duck.mp3",
+   "dur": 11.57,
+   "speaker": "girl",
+   "title": "Duckling"
+  },
+  "petting_zoo/goat": {
+   "file": "petting_zoo/goat.mp3",
+   "dur": 6.84,
+   "speaker": "girl",
+   "title": "Goat"
+  },
+  "petting_zoo/pony": {
+   "file": "petting_zoo/pony.mp3",
+   "dur": 13.56,
+   "speaker": "girl",
+   "title": "Pony"
+  },
+  "petting_zoo/rabbit": {
+   "file": "petting_zoo/rabbit.mp3",
+   "dur": 15.19,
+   "speaker": "girl",
+   "title": "Rabbit"
+  },
+  "petting_zoo/sheep": {
+   "file": "petting_zoo/sheep.mp3",
+   "dur": 14.65,
+   "speaker": "girl",
+   "title": "Sheep"
+  },
+  "polar_world/bear": {
+   "file": "polar_world/bear.mp3",
+   "dur": 12.9,
+   "speaker": "girl",
+   "title": "Polar bear"
+  },
+  "polar_world/ice_cave": {
+   "file": "polar_world/ice_cave.mp3",
+   "dur": 12.1,
+   "speaker": "girl",
+   "title": "Ice cave"
+  },
+  "polar_world/igloo": {
+   "file": "polar_world/igloo.mp3",
+   "dur": 15.01,
+   "speaker": "girl",
+   "title": "Igloo"
+  },
+  "polar_world/penguin": {
+   "file": "polar_world/penguin.mp3",
+   "dur": 12.89,
+   "speaker": "girl",
+   "title": "Penguin"
+  },
+  "polar_world/seal": {
+   "file": "polar_world/seal.mp3",
+   "dur": 15.46,
+   "speaker": "girl",
+   "title": "Seal"
+  },
+  "splash_pad/arch": {
+   "file": "splash_pad/arch.mp3",
+   "dur": 11.46,
+   "speaker": "girl",
+   "title": "Water arches"
+  },
+  "splash_pad/ball": {
+   "file": "splash_pad/ball.mp3",
+   "dur": 10.87,
+   "speaker": "girl",
+   "title": "Fountain ball"
+  },
+  "splash_pad/jets": {
+   "file": "splash_pad/jets.mp3",
+   "dur": 11.77,
+   "speaker": "girl",
+   "title": "Pop-up jets"
+  },
+  "splash_pad/pads": {
+   "file": "splash_pad/pads.mp3",
+   "dur": 12.4,
+   "speaker": "girl",
+   "title": "Soft mats"
+  },
+  "splash_pad/shade": {
+   "file": "splash_pad/shade.mp3",
+   "dur": 12.34,
+   "speaker": "girl",
+   "title": "Rest area"
+  },
+  "underwater_restaurant/chef": {
+   "file": "underwater_restaurant/chef.mp3",
+   "dur": 15.73,
+   "speaker": "girl",
+   "title": "Seafood bar"
+  },
+  "underwater_restaurant/dome": {
+   "file": "underwater_restaurant/dome.mp3",
+   "dur": 13.12,
+   "speaker": "girl",
+   "title": "Glass dome"
+  },
+  "underwater_restaurant/fish": {
+   "file": "underwater_restaurant/fish.mp3",
+   "dur": 14.64,
+   "speaker": "girl",
+   "title": "Fish overhead"
+  },
+  "underwater_restaurant/lamps": {
+   "file": "underwater_restaurant/lamps.mp3",
+   "dur": 10.93,
+   "speaker": "girl",
+   "title": "Coral lamps"
+  },
+  "underwater_restaurant/patio": {
+   "file": "underwater_restaurant/patio.mp3",
+   "dur": 12.79,
+   "speaker": "girl",
+   "title": "Outdoor tables"
+  },
+  "whale_shark/coral": {
+   "file": "whale_shark/coral.mp3",
+   "dur": 14.06,
+   "speaker": "girl",
+   "title": "Coral reef"
+  },
+  "whale_shark/manta": {
+   "file": "whale_shark/manta.mp3",
+   "dur": 12.38,
+   "speaker": "girl",
+   "title": "Manta ray"
+  },
+  "whale_shark/school": {
+   "file": "whale_shark/school.mp3",
+   "dur": 14.52,
+   "speaker": "girl",
+   "title": "School of fish"
+  },
+  "whale_shark/turtle": {
+   "file": "whale_shark/turtle.mp3",
+   "dur": 15.57,
+   "speaker": "girl",
+   "title": "Green sea turtle"
+  },
+  "whale_shark/whale_shark": {
+   "file": "whale_shark/whale_shark.mp3",
+   "dur": 20.48,
+   "speaker": "girl",
+   "title": "Whale shark"
+  },
+  "forest/giant-panda": {
+   "file": "forest/giant-panda.mp3",
+   "dur": 8.52,
+   "speaker": "girl",
+   "title": "Giant panda"
+  },
+  "forest/koala": {
+   "file": "forest/koala.mp3",
+   "dur": 6.16,
+   "speaker": "girl",
+   "title": "Koala"
+  },
+  "forest/golden-snub-nosed-monkey": {
+   "file": "forest/golden-snub-nosed-monkey.mp3",
+   "dur": 8.6,
+   "speaker": "girl",
+   "title": "Golden snub-nosed monkey"
+  },
+  "polar_world/arctic-fox": {
+   "file": "polar_world/arctic-fox.mp3",
+   "dur": 6.64,
+   "speaker": "girl",
+   "title": "Arctic fox"
+  },
+  "polar_world/walrus": {
+   "file": "polar_world/walrus.mp3",
+   "dur": 6.91,
+   "speaker": "girl",
+   "title": "Walrus"
+  },
+  "petting_zoo/capybara": {
+   "file": "petting_zoo/capybara.mp3",
+   "dur": 6.71,
+   "speaker": "girl",
+   "title": "Capybara"
+  },
+  "petting_zoo/aldabra-giant-tortoise": {
+   "file": "petting_zoo/aldabra-giant-tortoise.mp3",
+   "dur": 7.83,
+   "speaker": "girl",
+   "title": "Aldabra giant tortoise"
+  },
+  "bird_paradise/black-necked-swan": {
+   "file": "bird_paradise/black-necked-swan.mp3",
+   "dur": 9.27,
+   "speaker": "girl",
+   "title": "Black-necked swan"
+  },
+  "bird_paradise/emu": {
+   "file": "bird_paradise/emu.mp3",
+   "dur": 5.17,
+   "speaker": "girl",
+   "title": "Emu"
+  },
+  "whale_shark/scalloped-hammerhead": {
+   "file": "whale_shark/scalloped-hammerhead.mp3",
+   "dur": 6.92,
+   "speaker": "girl",
+   "title": "Scalloped hammerhead"
+  },
+  "ocean_wonder/horned-sea-star": {
+   "file": "ocean_wonder/horned-sea-star.mp3",
+   "dur": 7.73,
+   "speaker": "girl",
+   "title": "Horned sea star"
+  },
+  "ocean_wonder/sea-urchin": {
+   "file": "ocean_wonder/sea-urchin.mp3",
+   "dur": 6.38,
+   "speaker": "girl",
+   "title": "Sea urchin"
+  },
+  "savanna/giraffe": {
+   "file": "savanna/giraffe.mp3",
+   "dur": 7.43,
+   "speaker": "girl",
+   "title": "Giraffe"
+  },
+  "savanna/zebra": {
+   "file": "savanna/zebra.mp3",
+   "dur": 8.31,
+   "speaker": "girl",
+   "title": "Zebra"
+  },
+  "savanna/white-rhino": {
+   "file": "savanna/white-rhino.mp3",
+   "dur": 8.78,
+   "speaker": "girl",
+   "title": "White rhino"
+  },
+  "savanna/asian-elephant": {
+   "file": "savanna/asian-elephant.mp3",
+   "dur": 10.16,
+   "speaker": "girl",
+   "title": "Asian elephant"
+  },
+  "savanna/hippopotamus": {
+   "file": "savanna/hippopotamus.mp3",
+   "dur": 8.86,
+   "speaker": "girl",
+   "title": "Hippo"
+  },
+  "savanna/african-lion": {
+   "file": "savanna/african-lion.mp3",
+   "dur": 7.95,
+   "speaker": "girl",
+   "title": "African lion"
+  },
+  "savanna/ostrich": {
+   "file": "savanna/ostrich.mp3",
+   "dur": 8.25,
+   "speaker": "girl",
+   "title": "Ostrich"
+  },
+  "savanna/oryx": {
+   "file": "savanna/oryx.mp3",
+   "dur": 6.26,
+   "speaker": "girl",
+   "title": "Oryx"
+  },
+  "savanna/meerkat": {
+   "file": "savanna/meerkat.mp3",
+   "dur": 6.47,
+   "speaker": "girl",
+   "title": "Meerkat"
+  }
+ }
+}

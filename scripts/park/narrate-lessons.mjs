@@ -1,5 +1,5 @@
 // Local macOS offline export. Keep guide narration and classroom prompts separate.
-import { lessons } from "../../prototype/park-3d/interiors/walk/lessons.ts";
+import { lessons } from "../../prototype/park-3d/interiors/walk/lessons-zh.ts";
 import { mkdirSync, mkdtempSync, statSync, unlinkSync, rmdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const dir = mkdtempSync("/tmp/park-classroom-"),

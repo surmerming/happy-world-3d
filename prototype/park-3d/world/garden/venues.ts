@@ -1,3 +1,5 @@
+import { rendererResources } from "../../core/renderer-resources";
+import { installSwimmers } from "../../interiors/show/swimmers";
 import * as T from "three";
 import type { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ParkConfig } from "../../core/types";
@@ -5,8 +7,10 @@ import { makeWaterMaterial } from "../../interiors/common/effects";
 
 // Garden coordinates for the origin of each interactive GLB (Y up).
 const sites: Record<string, [number, number, number, number]> = {
+  // 主拱门在广场局部 z=-3，对齐总图 z=129 的入口。
+  gate: [0, 0.22, 132, 1],
   dolphin_theater: [-134, 0.42, -74, 0.84],
-  beluga_theater: [-94, 0.4, -90, 0.6],
+  beluga_theater: [-104, 0.4, -94, 0.6],
   sea_lion_theater: [56, 0.4, -42, 0.56],
   river_rafting: [-102, 0, 3, 1],
 };
@@ -14,10 +18,9 @@ const sites: Record<string, [number, number, number, number]> = {
 // Fabric follows the 16.6 m arch ribs in interior_scene_shows.py.
 // Leave the central skylight open for the approach from above.
 export function addAwnings(root: T.Group, id: string) {
-  if (id !== "dolphin_theater" && id !== "beluga_theater") return;
-  const white = id === "beluga_theater";
+  if (id !== "dolphin_theater") return;
   const fabric = new T.MeshStandardMaterial({
-    color: white ? 0xe2f4f8 : 0x195b97,
+    color: 0x195b97,
     side: T.DoubleSide,
     roughness: 0.73,
   });
@@ -47,20 +50,50 @@ export function addAwnings(root: T.Group, id: string) {
   }
 }
 
+// The classic GLB also contains a second facade and plaza. Only these props
+// belong beside the garden clock tower, in both the map and walking views.
+export function isGateProp(name: string) {
+  return /^(ENV__gate_(booths|cart|frame|balloon_pole)|BALLOON__\d+)$/.test(name);
+}
+
 export async function installTheaters(
-  root: T.Group,
+  exterior: Promise<T.Group>,
   loader: GLTFLoader,
   config: ParkConfig,
   base: string,
 ) {
   await Promise.all(
     Object.entries(sites).map(async ([id, [x, y, z, s]]) => {
-      if (!id.endsWith("_theater")) return;
-      const old = root.getObjectByName("POI__" + id);
-      if (!old) return;
+      if (id !== "gate" && !id.endsWith("_theater")) return;
       try {
-        const model = (await loader.loadAsync(base + config.interiors[id].glb))
-          .scene;
+        const [root, asset] = await Promise.all([exterior, loader.loadAsync(base + config.interiors[id].glb)]);
+        const old = root.getObjectByName("POI__" + id);
+        if (!old) return;
+        const model = asset.scene;
+        if (id === "gate") {
+          const apron = new T.Mesh(
+            new T.BoxGeometry(44, 0.36, 16),
+            new T.MeshStandardMaterial({ color: 0xc89274 }),
+          );
+          apron.name = "ENV__gate_forecourt";
+          apron.position.set(x, y - 0.18, z + 15);
+          old.add(apron);
+          const trim = new T.MeshStandardMaterial({ color: 0xffe2ae });
+          for (const offset of [-20, -5, 5, 20]) {
+            const stripe = new T.Mesh(new T.BoxGeometry(0.3, 0.035, 16), trim);
+            stripe.name = "ENV__forecourt_trim";
+            stripe.position.set(offset, y, z + 15);
+            old.add(stripe);
+          }
+          model.position.set(x, y, z);
+          for (const node of [...model.children]) {
+            if (!isGateProp(node.name)) model.remove(node);
+          }
+          model.traverse(node => { node.userData.gateProp = true; });
+          old.add(model);
+          return;
+        }
+        await installSwimmers(model, config.interiors[id].show?.type);
         model.name = old.name;
         addAwnings(model, id);
         model.position.set(x, y, z);
@@ -76,21 +109,50 @@ export async function installTheaters(
         // The map has one combined spray mesh. Remove the old pool jets but retain the waterfalls.
         const spray = root.getObjectByName("ENV__spray");
         if (spray instanceof T.Mesh && spray.geometry.index) {
+          const [jetX, jetZ] = id === "beluga_theater" ? [-94,-90] : [x,z];
           const geo = spray.geometry,
             pos = geo.attributes.position,
             idx = geo.index;
           const keep: number[] = [];
           for (let i = 0; i < idx.count; i += 3) {
             const j = idx.getX(i);
-            if (Math.hypot(pos.getX(j) - x, pos.getZ(j) - z) > 7)
+            if (Math.hypot(pos.getX(j) - jetX, pos.getZ(j) - jetZ) > 7)
               keep.push(j, idx.getX(i + 1), idx.getX(i + 2));
           }
           geo.setIndex(keep);
         }
+        if (id === "beluga_theater") {
+          root.getObjectByName("anchor_" + id)?.position.set(x,18,z);
+          // Fan out the existing footpath into the relocated entrance plaza.
+          const plaza = new T.Mesh(
+            new T.CylinderGeometry(8,8.3,.32,32),
+            new T.MeshStandardMaterial({color:0xead6ad}),
+          );
+          plaza.position.set(x+4,.035,z+15);
+          plaza.name = "ENV__beluga_plaza";
+          plaza.receiveShadow = true;
+          root.add(plaza);
+          const dx = -114 - plaza.position.x, dz = -57 - plaza.position.z;
+          const path = new T.Mesh(
+            new T.BoxGeometry(4.6, .26, Math.hypot(dx,dz)),
+            plaza.material,
+          );
+          path.name = "ENV__beluga_walk";
+          path.position.set(plaza.position.x+dx/2, .04, plaza.position.z+dz/2);
+          path.rotation.y = Math.atan2(dx,dz);
+          path.receiveShadow = true;
+          root.add(path);
+          const scatter = root.getObjectByName("SCATTER__trees");
+          if (scatter) {
+            const trees: number[][] = JSON.parse(scatter.userData.items);
+            scatter.userData.items = JSON.stringify(trees.filter(([,tx,,tz]) =>
+              Math.hypot(tx-x,tz-z)>18 && Math.hypot(tx-x-4,tz-z-15)>9));
+          }
+        }
         old.removeFromParent();
         root.add(model);
       } catch (error) {
-        console.warn("Keeping compact theater", id, error);
+        console.warn("Keeping compact venue", id, error);
       }
     }),
   );
@@ -107,47 +169,33 @@ export function neighborhood(world: T.Scene, id: string) {
   group.position.set(-x / s, -y / s, -z / s);
   const river = id === "river_rafting";
   const region = new T.Sphere(new T.Vector3(x, 0, z), river ? 115 : 72);
-  const box = new T.Box3();
-  // Each WebGL renderer registers disposal listeners. Give it its own handles,
-  // retaining the static vertex arrays and image sources across visits.
-  const materials = new Map<T.Material, T.Material>();
-  function localMaterial(source: T.Material) {
-    const cached = materials.get(source);
-    if (cached) return cached;
-    const mat = source.clone();
-    for (const [key, value] of Object.entries(mat)) {
-      if (value instanceof T.Texture) Reflect.set(mat, key, value.clone());
-    }
-    materials.set(source, mat);
-    return mat;
+  if (id === "gate") {
+    region.center.z = 38;
+    region.radius = 120;
   }
+  const box = new T.Box3();
+  const localize = rendererResources();
   world.updateMatrixWorld(true);
   world.traverseVisible((obj) => {
-    if (!(obj instanceof T.Mesh) || obj.userData.poiId === id) return;
+    if (!(obj instanceof T.Mesh) || (id !== "gate" && obj.userData.poiId === id)) return;
+    // GateWorld creates live water effects. Don't also clone a frozen frame.
+    if (obj.name === "SplashPadDrops") return;
+    if (id === "gate" && ((obj.name === "PromenadeCrowd" || obj.name.startsWith("ENV__guests")) || obj.userData.gateProp)) return;
     if (!(obj instanceof T.InstancedMesh)) {
       if (
         !/^(ENV__|POI__|TRACK__|LAKE__|RAFT__)/.test(obj.name) &&
         !obj.userData.poiId
       )
         return;
-      if (obj.name === "ENV__spray" || obj.name === "ENV__glazing") return;
+      if (obj.name === "ENV__spray") return;
       if (river && /^(RAFT__|ENV__river_|ENV__rapids)/.test(obj.name)) return;
       if (!box.setFromObject(obj).intersectsSphere(region)) return;
     }
     const copy = obj.clone(false);
-    const geo = new T.BufferGeometry();
-    geo.setIndex(obj.geometry.index);
-    for (const key of Object.keys(obj.geometry.attributes))
-      geo.setAttribute(key, obj.geometry.attributes[key]);
-    geo.groups = obj.geometry.groups.slice();
-    geo.boundingSphere = obj.geometry.boundingSphere?.clone() ?? null;
-    copy.geometry = geo;
-    copy.material = Array.isArray(obj.material)
-      ? obj.material.map(localMaterial)
-      : localMaterial(obj.material);
+    localize(copy);
     obj.matrixWorld.decompose(copy.position, copy.quaternion, copy.scale);
     copy.updateMatrix();
-    copy.castShadow = false;
+    copy.castShadow = id === "gate" && obj.userData.poiId === id;
     group.add(copy);
   });
   return group;

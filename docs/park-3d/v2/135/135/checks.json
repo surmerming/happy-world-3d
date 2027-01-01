@@ -1,0 +1,194 @@
+[
+  {
+    "quality": "high",
+    "name": "plot",
+    "eye": [
+      -74,
+      32,
+      -104
+    ],
+    "triangles": 6322578
+  },
+  {
+    "quality": "high",
+    "name": "walk",
+    "eye": [
+      -77,
+      2,
+      -112
+    ],
+    "triangles": 7781953
+  },
+  {
+    "quality": "high",
+    "name": "front",
+    "eye": [
+      -76,
+      2,
+      -106
+    ],
+    "triangles": 7706841
+  },
+  {
+    "quality": "high",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 8002748
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      -77,
+      3,
+      -103
+    ],
+    "triangles": 6841687,
+    "clearance": [
+      {
+        "name": "ENV__polarVillage",
+        "triangles": 1464,
+        "road": 3.2064214607036767,
+        "rail": 15.164409371128997
+      },
+      {
+        "name": "ENV__polarWindows",
+        "triangles": 180,
+        "road": 3.7187744470446034,
+        "rail": 15.868378037610848
+      }
+    ]
+  },
+  {
+    "quality": "medium",
+    "name": "plot",
+    "eye": [
+      -74,
+      32,
+      -104
+    ],
+    "triangles": 5210396
+  },
+  {
+    "quality": "medium",
+    "name": "walk",
+    "eye": [
+      -77,
+      2,
+      -112
+    ],
+    "triangles": 6739719
+  },
+  {
+    "quality": "medium",
+    "name": "front",
+    "eye": [
+      -76,
+      2,
+      -106
+    ],
+    "triangles": 6655077
+  },
+  {
+    "quality": "medium",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 6943212
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      -77,
+      3,
+      -103
+    ],
+    "triangles": 5780403,
+    "clearance": [
+      {
+        "name": "ENV__polarVillage",
+        "triangles": 1464,
+        "road": 3.2064214607036767,
+        "rail": 15.164409371128997
+      },
+      {
+        "name": "ENV__polarWindows",
+        "triangles": 180,
+        "road": 3.7187744470446034,
+        "rail": 15.868378037610848
+      }
+    ]
+  },
+  {
+    "quality": "low",
+    "name": "plot",
+    "eye": [
+      -74,
+      32,
+      -104
+    ],
+    "triangles": 1142318
+  },
+  {
+    "quality": "low",
+    "name": "walk",
+    "eye": [
+      -77,
+      2,
+      -112
+    ],
+    "triangles": 2582898
+  },
+  {
+    "quality": "low",
+    "name": "front",
+    "eye": [
+      -76,
+      2,
+      -106
+    ],
+    "triangles": 2163630
+  },
+  {
+    "quality": "low",
+    "name": "track",
+    "eye": [
+      -104,
+      11,
+      -110
+    ],
+    "triangles": 2431409
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      -77,
+      3,
+      -103
+    ],
+    "triangles": 1267000,
+    "clearance": [
+      {
+        "name": "ENV__polarVillage",
+        "triangles": 1176,
+        "road": 3.2064214607036767,
+        "rail": 15.164409371128997
+      },
+      {
+        "name": "ENV__polarWindows",
+        "triangles": 180,
+        "road": 3.7187744470446034,
+        "rail": 15.868378037610848
+      }
+    ]
+  }
+]

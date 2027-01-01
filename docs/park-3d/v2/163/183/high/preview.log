@@ -1,0 +1,141 @@
+Assets in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/kitty-meow.mp3?url, use /kitty-meow.mp3?url.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/facilities.json, use /facilities.json.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/manifest.json, use /trees/manifest.json.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/garden.glb, use /garden.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/petting_zoo.glb, use /interiors/petting_zoo.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/savanna.glb, use /interiors/savanna.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/fossil_dig.glb, use /interiors/fossil_dig.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/cheer_playland.glb, use /interiors/cheer_playland.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/forest.glb, use /interiors/forest.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/bird_paradise.glb, use /interiors/bird_paradise.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/gate.glb, use /interiors/gate.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/dolphin_theater.glb, use /interiors/dolphin_theater.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/beluga_theater.glb, use /interiors/beluga_theater.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/interiors/sea_lion_theater.glb, use /interiors/sea_lion_theater.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v0_lod0.glb, use /trees/oak_v0_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v0_lod1.glb, use /trees/oak_v0_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v1_lod0.glb, use /trees/oak_v1_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v1_lod1.glb, use /trees/oak_v1_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v2_lod0.glb, use /trees/oak_v2_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v2_lod1.glb, use /trees/oak_v2_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/oak_v0_lod2.glb, use /trees/oak_v0_lod2.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/blossom_v0_lod0.glb, use /trees/blossom_v0_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/blossom_v0_lod1.glb, use /trees/blossom_v0_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/blossom_v1_lod0.glb, use /trees/blossom_v1_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/blossom_v1_lod1.glb, use /trees/blossom_v1_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/blossom_v0_lod2.glb, use /trees/blossom_v0_lod2.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v0_lod0.glb, use /trees/pine_v0_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v0_lod1.glb, use /trees/pine_v0_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v1_lod0.glb, use /trees/pine_v1_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v1_lod1.glb, use /trees/pine_v1_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v2_lod0.glb, use /trees/pine_v2_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v2_lod1.glb, use /trees/pine_v2_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/pine_v0_lod2.glb, use /trees/pine_v0_lod2.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v0_lod0.glb, use /trees/acacia_v0_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v0_lod1.glb, use /trees/acacia_v0_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v1_lod0.glb, use /trees/acacia_v1_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v1_lod1.glb, use /trees/acacia_v1_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v2_lod0.glb, use /trees/acacia_v2_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v2_lod1.glb, use /trees/acacia_v2_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/acacia_v0_lod2.glb, use /trees/acacia_v0_lod2.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/shrub_v0_lod0.glb, use /trees/shrub_v0_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/shrub_v0_lod1.glb, use /trees/shrub_v0_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/shrub_v1_lod0.glb, use /trees/shrub_v1_lod0.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/shrub_v1_lod1.glb, use /trees/shrub_v1_lod1.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/shrub_v0_lod2.glb, use /trees/shrub_v0_lod2.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/draco/draco_wasm_wrapper.js, use /draco/draco_wasm_wrapper.js.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/draco/draco_decoder.wasm, use /draco/draco_decoder.wasm.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/trees/leaf_atlas.webp, use /trees/leaf_atlas.webp.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/giraffe.glb, use /wildlife/giraffe.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/zebra.glb, use /wildlife/zebra.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/white-rhino.glb, use /wildlife/white-rhino.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/asian-elephant.glb, use /wildlife/asian-elephant.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/hippopotamus.glb, use /wildlife/hippopotamus.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/african-lion.glb, use /wildlife/african-lion.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/ostrich.glb, use /wildlife/ostrich.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/oryx.glb, use /wildlife/oryx.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/meerkat.glb, use /wildlife/meerkat.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/capybara.glb, use /wildlife/capybara.glb.
+Files in the public directory are served at the root path.
+Instead of /prototype/park-3d/assets/wildlife/aldabra-giant-tortoise.glb, use /wildlife/aldabra-giant-tortoise.glb.
+nests {
+  road: 0.046856290121041824,
+  rail: 8.311351896995644,
+  entry: 4.254098796844488
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(clearance.entry>4&&clearance.road>2.5&&clearance.rail>4)
+
+    at file:///Users/aiming/Documents/workspace/code/mine/happy-world-3d-v2/scripts/park/check-walk-previews.mjs:72:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.12.0

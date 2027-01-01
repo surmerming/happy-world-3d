@@ -74,6 +74,7 @@ export function buildInstances(scene: THREE.Scene, treeItems: number[][], propIt
     scene.add(inst);
   }
   return {
+    treeMeshes: trees,
     update(distance: number) {
       if (treeGeos === detailed || (far ? distance >= 360 : distance <= 430)) return;
       far = !far;

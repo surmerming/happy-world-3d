@@ -252,3 +252,54 @@
   opacity: 1;
 }
 
+
+/* 影院使用同一个视频元素在银幕和沉浸模式之间切换。 */
+.cinema-film,
+.cinema-return,
+.cinema-immersive .interior-topbar,
+.cinema-immersive .cinema-bar {
+  display: none;
+}
+.cinema-immersive .cinema-film {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  pointer-events: auto;
+}
+.cinema-immersive .cinema-return {
+  display: block;
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  padding: 10px 16px;
+  background: rgba(12, 11, 24, 0.78);
+  transition: opacity 200ms;
+}
+.cinema-quiet .cinema-return:not(:focus-visible):not(:hover) {
+  opacity: 0;
+  pointer-events: none;
+}
+.cinema-bar [aria-pressed="true"] {
+  background: #ffd166;
+  color: #23183c;
+}
+@media (max-width: 540px) {
+  .interior-playbar.cinema-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .cinema-bar .play-progress {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .cinema-bar button {
+    padding: 7px 6px;
+  }
+}

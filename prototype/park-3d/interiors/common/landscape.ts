@@ -34,8 +34,8 @@ const margins: Record<string, number> = {
   coaster: 48,
   river_rafting: 60,
   drop_tower: 49,
-  kids_driving_school: 28,
-  center_lake: 35,
+  kids_driving_school: 39,
+  center_lake: 52,
   cheer_playland: 20,
   splash_pad: 20,
   fossil_dig: 21,
@@ -45,7 +45,7 @@ const margins: Record<string, number> = {
   bird_paradise: 27,
   petting_zoo: 27,
 };
-export function landscape(root: T.Group, id: string) {
+export function landscape(root: T.Group, id: string, treeItems?: number[][]) {
   // Polar ice and the submerged floor are built by iceLandscape and deepenPools.
   if (id === "polar_world") return;
   const radius = margins[id] ?? 36;
@@ -111,8 +111,16 @@ export function landscape(root: T.Group, id: string) {
       rocks.push([px, -0.54, pz, r, r * (cold ? 0.94 : 0.6), r * 0.83, angle, cold ? "#e9f9ff" : "#879088"]);
     else forest[3].push([px, -0.38, pz, r * 0.63, r * 0.47, r * 0.56, angle, i % 3 ? "#fff2a5" : "#aedcba"]);
   }
-  const trees = buildTreeGeometries(true);
-  forest.forEach((list, i) => scatter(park, trees[i], list, !low && i === 3));
+  if (treeItems) {
+    forest.forEach((list, kind) => {
+      for (const [x, y, z, width, height, , angle] of list) {
+        treeItems.push([kind, x, y + 0.1, z, (width + height) / 2, angle]);
+      }
+    });
+  } else {
+    const trees = buildTreeGeometries(true);
+    forest.forEach((list, i) => scatter(park, trees[i], list, !low && i === 3));
+  }
   scatter(park, new T.IcosahedronGeometry(1, 1), rocks, true);
 }
 
@@ -120,6 +128,7 @@ export function landscape(root: T.Group, id: string) {
 export function groundFinish(root: T.Group) {
   const materials = new Map<T.Material, T.MeshStandardMaterial>();
   root.traverse((o) => {
+    if (o.name.startsWith("ENV__fossil_")) return;
     if (!(o instanceof T.Mesh) || !/^ENV__.*(ground|plaza|theater|floor|station|scenery|barn|arch|hall|deco)/.test(o.name))
       return;
     if (!(o.material instanceof T.MeshStandardMaterial) || !o.material.vertexColors || o.material.name.includes("Glow")) return;

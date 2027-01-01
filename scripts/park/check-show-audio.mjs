@@ -26,7 +26,11 @@ const check = async (label, on, delay = 440) => {
   assert.equal(peak > 0.0005, on, label);
 };
 try {
-  await p.goto(server.resolvedUrls.local[0] + "prototype/park-3d.html");
+  await p.goto(
+    server.resolvedUrls.local[0] +
+      "prototype/park-3d.html?lang=" +
+      (process.argv.includes("--en") ? "en" : "zh"),
+  );
   await p.waitForFunction(() => window.__park?.world.train);
   await p.waitForTimeout(800);
   await p.click("#trainBtn");
@@ -53,6 +57,13 @@ try {
           return old(...args);
         };
       }
+      const play = a.playClip.bind(a);
+      a.playClip = (buffer, ...args) => {
+        const clips = __park.getInterior()?.controller?.soundtrack?.clips;
+        if (clips)
+          events.push([...clips].find(([, clip]) => clip === buffer)?.[0]);
+        return play(buffer, ...args);
+      };
       return [
         a.ctx.state,
         Object.keys(__park.config.interiors).filter(
@@ -99,15 +110,55 @@ try {
     await p.waitForFunction(
       () => __park.getInterior()?.controller?.phase === "playing",
     );
+    if (key !== "center_lake") {
+      await p.waitForFunction(() => {
+        const track = __park.getInterior().controller.soundtrack;
+        return (
+          track.clips.size === track.program.host.length + 3 &&
+          track.active.has("host0")
+        );
+      });
+      assert.ok(
+        await p.evaluate(() => {
+          const track = __park.getInterior().controller.soundtrack;
+          return track.ducked && track.active.has("music");
+        }),
+      );
+      await p.click("[data-act=pause]");
+      await check("pause during speech", false);
+      await p.click("[data-act=pause]");
+      await p.waitForFunction(() =>
+        __park.getInterior().controller.soundtrack.active.has("host0"),
+      );
+    }
     await check(key, true);
     const result = await p.evaluate(() => {
       const w = __park.getInterior().controller;
+      w.replay();
       events.length = 0;
       for (let i = 0; i < w.cfg.duration * 20; i++) w.update(0.05, i * 0.05);
       const bar = document.querySelector(".show-bar");
-      return [bar.scrollWidth <= bar.clientWidth, [...new Set(events)]];
+      return [
+        bar.scrollWidth <= bar.clientWidth,
+        [...new Set(events)],
+        events.filter((e) => e === "claps").length,
+        events.filter((e) => e === "dive").length,
+        new Set(w.jumps.map((j) => j.at + j.dur)).size,
+      ];
     });
-    assert.ok(result[0] && result[1].includes("cheer"));
+    assert.ok(result[0]);
+    if (key === "center_lake")
+      assert.ok(result[1].includes("cheer") && !result[1].includes("music"));
+    else {
+      console.log(key, result);
+      assert.ok(result[1].includes("music"));
+      assert.equal(
+        result[1].filter((k) => k.startsWith("host")).length,
+        key === "beluga_theater" ? 6 : 5,
+      );
+      assert.equal(result[2], 3);
+      assert.equal(result[3], result[4]);
+    }
     if (key !== "center_lake")
       assert.ok(result[1].includes("splash") && result[1].includes("whoosh"));
     if (["dolphin_theater", "sea_lion_theater"].includes(key))

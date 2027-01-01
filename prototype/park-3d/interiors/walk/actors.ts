@@ -1,11 +1,14 @@
-import { globeScale, oceanTank, swimCycle } from "./ocean";
+import { finCycle } from "./fins";
+import { duckling, duckPace } from "./duckling";
+import { PlaylandWorld } from "./worlds/playland";
+import { tankScale, oceanTank, swimCycle } from "./ocean";
+import { bout, feedDuration, variation } from "./behavior";
 import { rabbit, grazer, meadow } from "./meadow";
 import { reef } from "./reef";
 import { iceLandscape, deepenPools, floeDetails } from "./ice";
 import { Wildlife } from "./wildlife";
-import { Belugas } from "./belugas";
 /* 步行游览的动物与特效世界：鲸鲨馆鱼群/气泡、百鸟园飞鸟、萌宠牧场动物与投喂星光、
-   海洋奇遇玻璃地球里的深海生物、极地世界白鲸/企鹅/北极熊/海豹与飘雪。 */
+   海洋奇遇观景缸里的深海生物、极地世界企鹅/北极熊/海豹与飘雪。 */
 import * as THREE from "three";
 import { rootNodes, findByPrefix, getNode, makeWaterMaterial, softDotTexture, SplashSystem } from "../common";
 import type { WalkConfig } from "../../core/types";
@@ -15,9 +18,11 @@ import { createThemeWorld, type WalkThemeWorld } from "./worlds";
 
 export class WalkWorld {
   private themeWorld: WalkThemeWorld | null = null;
+  get swing() {
+    return this.themeWorld instanceof PlaylandWorld ? this.themeWorld.ride : undefined;
+  }
   private tide?: { value: number };
   private wildlife?: Wildlife;
-  private belugas?: Belugas;
   private orbit: OrbitActor[] = [];
   private birds: BirdActor[] = [];
   private swaying: SwayActor[] = [];
@@ -26,9 +31,7 @@ export class WalkWorld {
   private waterMat: THREE.ShaderMaterial | null = null;
   private farmAnimals: FarmAnimal[] = [];
   private polarAnimals: FarmAnimal[] = [];
-  private globe: THREE.Object3D | null = null;
   private swimmers: Array<(time: number) => void> = [];
-  private globeBaseY = 0;
   private snow: SnowState | null = null;
   private splash: SplashSystem | null = null;
   private realBirds: RealBirdFlock | null = null;
@@ -58,7 +61,7 @@ export class WalkWorld {
     else if (theme === "farm") this.setupFarm(scene, glb);
     else if (theme === "ocean") this.setupOcean(scene, glb);
     else if (theme === "polar") this.setupPolar(scene, glb);
-    else this.setupAviary(glb);
+    else if (theme === "aviary") this.setupAviary(glb);
   }
 
   /** 新主题互动按钮触发的粒子/动画反馈 */
@@ -81,9 +84,10 @@ export class WalkWorld {
   // ---------------- 鲸鲨馆 ----------------
   private setupAquarium(scene: THREE.Scene, glb: THREE.Group): void {
     this.tide = reef(glb);
+    this.wildlife = new Wildlife(glb);
+    this.wildlife.swimmers();
     const ws = getNode(glb, "ACTOR__whale_shark");
     if (ws) {
-      this.wildlife = new Wildlife(glb);
       this.wildlife.shark();
       ws.rotation.order = "YXZ";
       this.orbit.push({
@@ -92,7 +96,7 @@ export class WalkWorld {
         cz: 0.5,
         rx: 9.4,
         rz: 8.2,
-        y: 7.1,
+        y: 9.2,
         bob: 0.68,
         speed: 0.17,
         phase: 0.6,
@@ -104,28 +108,31 @@ export class WalkWorld {
     mantas.forEach((node, i) => {
       node.rotation.order = "YXZ";
       this.orbit.push({
+        fins: { index: i, ray: true },
         node,
         cx: 0,
         cz: 0.5,
         rx: 6.9 + i * 0.9,
         rz: 5.6 + i * 0.7,
-        y: 4.1 + i * 2.0,
-        bob: 1.2,
+        y: 5.55 + i * 1.85,
+        bob: 0.48,
         speed: 0.21 + i * 0.03,
         phase: i * 2.4,
         dir: i % 2 === 0 ? 1 : -1,
-        bank: 0.38,
+        bank: 0.19,
       });
     });
     const turtles = rootNodes(glb, /^ACTOR__turtle_\d+$/);
     turtles.forEach((node, i) => {
       node.rotation.order = "YXZ";
       this.orbit.push({
+        fins: { index: i, ray: false },
         node,
-        cx: 0,
+        // Stay beside the glass tunnel, never through its arches.
+        cx: i % 2 ? 6.6 : -6.6,
         cz: 0.5,
-        rx: 4.9 + i * 0.7,
-        rz: 4.2 + i * 0.6,
+        rx: 2.65,
+        rz: 5.2 + i * 0.6,
         y: 1.9 + i * 0.7,
         bob: 0.35,
         speed: 0.22 + i * 0.05,
@@ -142,7 +149,7 @@ export class WalkWorld {
         cz: 0.5,
         rx: 5.3 + i * 1.0,
         rz: 4.4 + i * 0.85,
-        y: 2.9 + (i % 2) * 0.9 + i * 0.45,
+        y: 4.65 + (i % 2) * 0.9 + i * 0.45,
         bob: 0.4,
         speed: 0.34 + (i % 3) * 0.09,
         phase: i * 1.9,
@@ -204,27 +211,26 @@ export class WalkWorld {
 
   // ---------------- 海洋奇遇之旅 ----------------
   private setupOcean(scene: THREE.Scene, glb: THREE.Group): void {
-    this.globe = getNode(glb, "ENV__globe");
-    if (this.globe) {
-      this.globeBaseY = this.globe.position.y;
-      const tank = oceanTank(glb, this.globe);
+    const shell = getNode(glb, "ENV__tank");
+    if (shell) {
+      const tank = oceanTank(glb, shell);
       this.tide = tank.tide;
-      this.swimmers.push(tank.shoal);
+      this.swimmers.push(tank.update);
     }
     rootNodes(glb, /^ACTOR__(manta|turtle|shark|jelly)_\d+$/).forEach((node, i) => {
       this.swimmers.push(swimCycle(node, i * 1.4));
     });
 
-    // 球内的蝠鲼、海龟、礁鲨与鱼群都围绕球心 (0, 0.5) 巡游
+    // 缸内的蝠鲼、海龟、礁鲨与鱼群都围绕缸中心 (0, 0.5) 巡游
     rootNodes(glb, /^ACTOR__manta_\d+$/).forEach((node, i) => {
       node.rotation.order = "YXZ";
       this.orbit.push({
         node,
         cx: 0,
         cz: 0.5,
-        rx: 1.85 + i * 0.12,
+        rx: 4.75 + i * 0.12,
         rz: 1.85 + i * 0.12,
-        y: 5.15 + i * 1.38,
+        y: 4.9 + i * 1.08,
         bob: 0.32,
         speed: 0.24 + i * 0.05,
         phase: 0.5 + i * 2.4,
@@ -238,7 +244,7 @@ export class WalkWorld {
         node,
         cx: 0,
         cz: 0.5,
-        rx: 1.55 + i * 0.36,
+        rx: 4.15 + i * 0.36,
         rz: 1.55 + i * 0.36,
         y: 2.62 + i * 0.68,
         bob: 0.3,
@@ -254,9 +260,9 @@ export class WalkWorld {
         node,
         cx: 0,
         cz: 0.5,
-        rx: 2.84 + i * 0.1,
+        rx: 6.25 + i * 0.1,
         rz: 2.84 + i * 0.1,
-        y: 4.12 + i * 1.65,
+        y: 3.62 + i * 1.65,
         bob: 0.25,
         speed: 0.3 + i * 0.06,
         phase: 2.2 + i * 3.1,
@@ -272,9 +278,9 @@ export class WalkWorld {
         node,
         cx: 0,
         cz: 0.5,
-        rx: 1.86 + i * 0.12,
+        rx: 5.55 + i * 0.12,
         rz: 1.86 + i * 0.12,
-        y: 3.5 + i * 0.95,
+        y: 2.32 + i * 1.28,
         bob: 0.3,
         speed: 0.38 + (i % 3) * 0.1,
         phase: i * 1.7,
@@ -283,11 +289,31 @@ export class WalkWorld {
         wiggle: 0.32,
       });
     });
-    rootNodes(glb, /^ACTOR__jelly_\d+$/).forEach((node, i) => {
-      this.jellies.push({ node, base: node.position.clone(), phase: i * 1.4 });
+    // Small, distant schools follow the back wall above the rock shelves.
+    const schools = rootNodes(glb, /^SCHOOL__\d+$/);
+    schools.forEach((source, i) => {
+      const node = source.clone();
+      node.name = "SCHOOL__back_" + i;
+      node.scale.set(.5, .4, .83);
+      this.orbit.push({
+        node, cx: i%2 ? 3.3 : -3.3, cz: -2.22, rx: 3.3, rz: .65,
+        y: 3.05 + i*1.26, bob: .25, speed: .25, phase: 1.6*i, dir: 1, bank: .08,
+      });
     });
+    this.wildlife = new Wildlife(glb);
+    this.wildlife.swimmers();
+    const giant = getNode(glb, "ACTOR__whale_shark");
+    if (giant) {
+      this.wildlife.shark();
+      giant.scale.setScalar(0.84);
+      giant.rotation.order = "YXZ";
+      this.orbit.push({
+        node: giant, cx: 0, cz: 0.5, rx: 5.2, rz: 1.72, y: 7.38, bob: 0.13,
+        speed: 0.14, phase: 1, dir: 1, bank: 0.05,
+      });
+    }
 
-    // 玻璃地球内上升的气泡
+    // 观景缸内上升的气泡
     const count = 110;
     const arr = new Float32Array(count * 3);
     const seeds: {
@@ -300,7 +326,7 @@ export class WalkWorld {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
       const r = Math.sqrt(Math.random()) * 3.6;
-      const x = r * Math.cos(a);
+      const x = 2.2 * r * Math.cos(a);
       const z = 0.5 + r * Math.sin(a);
       const y = 1.4 + Math.random() * 7.4;
       seeds.push({
@@ -330,15 +356,15 @@ export class WalkWorld {
       }),
     );
     points.frustumCulled = false;
-    if (this.globe) {
+    if (shell) {
       const tank = new THREE.Group();
-      tank.name = "OceanGlobe";
-      tank.scale.setScalar(globeScale);
-      tank.position.set(0, 0.8, 0.5).multiplyScalar(1 - globeScale);
-      tank.add(this.globe, points, ...this.orbit.map((a) => a.node), ...this.jellies.map((j) => j.node));
+      tank.name = "OceanTank";
+      tank.scale.setScalar(tankScale);
+      tank.position.set(0, 0.8, 0.5).multiplyScalar(1 - tankScale);
+      tank.add(shell, points, ...this.orbit.map((a) => a.node));
       glb.add(tank);
     } else scene.add(points);
-    this.bubbles = { points, seeds, arr, minY: 1.2, maxY: 9.1 };
+    this.bubbles = { points, seeds, arr, minY: 1.2, maxY: 8.7 };
   }
 
   // ---------------- 百鸟园 ----------------
@@ -413,13 +439,18 @@ export class WalkWorld {
   }
 
   // ---------------- 萌宠互动牧场 ----------------
-  private setupFarm(scene: THREE.Scene, glb: THREE.Group): void {
+  setupFarm(scene: THREE.Scene | null, glb: THREE.Group): void {
     // 投喂时冒出的金色星光粒子
-    this.splash = new SplashSystem(scene, 260);
-    const mat = this.splash.points.material as THREE.PointsMaterial;
-    mat.color.set("#ffd166");
-    mat.size = 0.5;
+    if (scene) {
+      this.splash = new SplashSystem(scene, 260);
+      const mat = this.splash.points.material as THREE.PointsMaterial;
+      mat.color.set("#ffd166");
+      mat.size = 0.5;
+    }
 
+    // Keep the animated surface above the baked pond liner (top at 0.12 m).
+    const pond = glb.getObjectByName("WATER__pond");
+    if (pond) pond.position.y += 0.055;
     meadow(glb, [
       [-7.9, 9.88, 1.4],
       [-6.45, 10.5, 1],
@@ -441,14 +472,15 @@ export class WalkWorld {
           phase: i * 1.9 + kind.length * 0.7,
         };
         if (kind === "duck") {
+          rec.pose = duckling(node, i);
           // 小鸭绕着水池中心游动（Three 坐标里池心为 z = 10）
           rec.orbit = {
             cx: 8.5,
             cz: 10.0,
             rx: 1.55 + i * 0.5,
             rz: 1.05 + i * 0.32,
-            speed: 0.3 + i * 0.07,
-            dir: i % 2 === 0 ? 1 : -1,
+            speed: 0.34,
+            dir: 1,
           };
         } else if (kind === "rabbit") {
           rec.orbit = {
@@ -477,7 +509,6 @@ export class WalkWorld {
     iceLandscape(glb);
     deepenPools(glb);
     floeDetails(glb);
-    this.belugas = new Belugas(glb);
     this.wildlife = new Wildlife(glb);
     this.wildlife.penguins();
     this.wildlife.bears();
@@ -620,38 +651,63 @@ export class WalkWorld {
     }
     this.splash?.update(dt);
     this.realBirds?.update(dt, time);
-    this.belugas?.update(time);
 
     // 牧场动物：吃草 / 跳步 / 游水；被投喂时开心蹦跳
     for (const a of this.farmAnimals) {
-      const fed = (feedUntil.get(a.kind) ?? 0) > time;
+      const until = feedUntil.get(a.kind) ?? -Infinity;
+      const since = time - (until - feedDuration);
+      const attention = bout(since, 0.25 * variation(a.phase, 1), feedDuration, 0.46);
       if (a.orbit) {
-        const tick = (time + a.phase) * 1.25;
-        const flight = Math.min(1, (tick % 1) / 0.63);
-        const clock = a.kind === "rabbit" ? (Math.floor(tick) + flight) / 1.25 : time;
-        const ang = a.phase + clock * a.orbit.speed * a.orbit.dir;
-        const x = a.orbit.cx + a.orbit.rx * Math.cos(ang);
-        const z = a.orbit.cz + a.orbit.rz * Math.sin(ang);
-        const dx = -a.orbit.rx * Math.sin(ang) * a.orbit.dir;
-        const dz = a.orbit.rz * Math.cos(ang) * a.orbit.dir;
-        const yaw = Math.atan2(-dx, -dz);
         if (a.kind === "duck") {
+          const { pace, paceRate } = duckPace(time, a.phase);
+          const ang = a.phase + pace * a.orbit.speed * a.orbit.dir;
+          const x = a.orbit.cx + a.orbit.rx * Math.cos(ang);
+          const z = a.orbit.cz + a.orbit.rz * Math.sin(ang);
+          const dx = -a.orbit.rx * Math.sin(ang) * a.orbit.dir;
+          const dz = a.orbit.rz * Math.cos(ang) * a.orbit.dir;
+          const yaw = Math.atan2(-dx, -dz);
           a.node.position.set(
             x,
-            0.08 + Math.sin(time * 2.6 + a.phase) * 0.025 + (fed ? Math.abs(Math.sin(time * 10 + a.phase)) * 0.07 : 0),
+            0.006 + Math.sin(time * 2.6 + a.phase) * 0.013,
             z,
           );
-          a.node.rotation.set(0, yaw, Math.sin(time * 3.2 + a.phase) * 0.06);
+          a.node.rotation.set(-attention * 0.065, yaw, Math.sin(time * 3.2 + a.phase) * 0.045);
+          a.pose?.(time + a.phase, Math.hypot(dx, dz) * a.orbit.speed * paceRate, attention, 0);
         } else {
+          // A short run, followed by a longer pause to sniff or listen.
+          // The next run starts exactly at the previous landing point.
+          const clock = time + a.phase;
+          const run = Math.floor(clock / 8);
+          const elapsed = clock - run * 8;
+          const count = 3 + Math.floor(variation(a.phase, run) * 3);
+          const period = 0.74 + 0.18 * variation(a.phase + 1, run);
+          const step = Math.min(count - 1, Math.floor(elapsed / period));
+          const age = elapsed - step * period;
+          const launch = time - age;
+          const excited = launch >= until - feedDuration && launch < until;
+          const height = excited ? 0.245 : 0.115 + 0.068 * variation(a.phase, run * 5 + step);
+          const flight = Math.min(1, age / Math.sqrt(8 * height / 9.81));
           const hop = 4 * flight * (1 - flight);
-          a.node.position.set(x, 0.02 + hop * (fed ? 0.3 : 0.17), z);
-          a.node.rotation.set(-hop * 0.14, yaw, 0);
-          a.pose?.(time + a.phase, hop, fed);
+          const arc = 3 * a.orbit.speed * a.orbit.dir;
+          const delta = arc / count;
+          const start = a.phase + run * arc + step * delta;
+          const end = start + delta;
+          const mix = THREE.MathUtils.lerp;
+          a.node.position.set(
+            a.orbit.cx + a.orbit.rx * mix(Math.cos(start), Math.cos(end), flight),
+            0.02 + hop * height,
+            a.orbit.cz + a.orbit.rz * mix(Math.sin(start), Math.sin(end), flight),
+          );
+          const heading = mix(start, end, flight);
+          a.node.rotation.set(0.28 * hop * (1 - 2 * flight),
+            Math.atan2(a.orbit.rx * Math.sin(heading) * delta, -a.orbit.rz * Math.cos(heading) * delta), 0);
+          const rest = bout(elapsed, count * period, 8, 0.55);
+          a.pose?.(clock, hop, attention, rest);
         }
       } else {
         a.node.position.copy(a.base);
         a.node.rotation.set(0, a.baseRotY, 0);
-        a.pose?.(time + a.phase, 0, fed);
+        a.pose?.(time + a.phase, 0, attention, 0);
       }
     }
 
@@ -697,7 +753,12 @@ export class WalkWorld {
     this.wildlife?.update(time);
     // 环绕游动的海洋生物 / 飞鸟
     for (const a of this.orbit) {
-      const ang = a.phase + time * a.speed * a.dir;
+      const swimming = a.node.name.startsWith("ACTOR__");
+      const rhythm = time * 0.59 + a.phase;
+      const fins = a.fins && finCycle(time, a.fins.index, a.fins.ray);
+      const pace = fins?.pace ?? (swimming ? time + 0.53 * Math.sin(rhythm) + 0.19 * Math.sin(time * 0.83) : time);
+      const rate = fins?.rate ?? (swimming ? 1 + 0.53 * 0.59 * Math.cos(rhythm) + 0.19 * 0.83 * Math.cos(time * 0.83) : 1);
+      const ang = a.phase + pace * a.speed * a.dir;
       const x = a.cx + a.rx * Math.cos(ang);
       const z = a.cz + a.rz * Math.sin(ang);
       const y = a.y + Math.sin(time * 0.4 + a.phase) * a.bob;
@@ -705,9 +766,9 @@ export class WalkWorld {
       const dz = a.rz * Math.cos(ang) * a.dir;
       const dy = Math.cos(time * 0.4 + a.phase) * 0.4 * a.bob;
       const yaw = Math.atan2(-dx, -dz);
-      const pitch = Math.atan2(dy, Math.hypot(dx, dz) || 1) * 0.8;
+      const pitch = Math.atan2(dy, Math.hypot(dx, dz) * a.speed * rate);
       a.node.position.set(x, y, z);
-      a.node.rotation.set(pitch, yaw, a.bank * a.dir * Math.sin(ang + 0.6));
+      a.node.rotation.set(pitch, yaw, a.bank * a.dir * Math.sin(ang + 0.6), "YXZ");
       if (a.wiggle) a.node.rotation.z += Math.sin(time * 3.4 + a.phase) * a.wiggle * 0.2;
     }
     // 飞鸟拍翼
@@ -740,13 +801,6 @@ export class WalkWorld {
       const { seeds, arr, points, minY, maxY } = this.bubbles;
       for (let i = 0; i < seeds.length; i++) {
         const s = seeds[i];
-        if (this.globe) {
-          const half = Math.sqrt(4.05 ** 2 - s.x ** 2 - (s.z - 0.5) ** 2);
-          arr[i * 3] = s.x + 0.08 * Math.sin(time + s.phase);
-          arr[i * 3 + 1] = this.globeBaseY + 0.14 * Math.sin(time * 0.6) - half + ((s.y + time * s.speed) % (2 * half));
-          arr[i * 3 + 2] = s.z + 0.08 * Math.cos(time + s.phase);
-          continue;
-        }
         s.y += s.speed * dt;
         if (s.y > maxY) s.y = minY;
         arr[i * 3] = s.x + Math.sin(time * 1.3 + s.phase) * 0.16;
@@ -754,11 +808,6 @@ export class WalkWorld {
         arr[i * 3 + 2] = s.z + Math.cos(time * 1.1 + s.phase) * 0.16;
       }
       (points.geometry.getAttribute("position") as THREE.BufferAttribute).needsUpdate = true;
-    }
-    // 玻璃地球缓慢自转与浮动
-    if (this.globe) {
-      this.globe.rotation.y = time * 0.12;
-      this.globe.position.y = this.globeBaseY + Math.sin(time * 0.6) * 0.14;
     }
     // 极地飘雪
     if (this.snow) {
@@ -779,7 +828,6 @@ export class WalkWorld {
 
   dispose(): void {
     this.wildlife?.dispose();
-    this.belugas?.dispose();
     this.themeWorld?.dispose();
     this.themeWorld = null;
     this.splash?.dispose();
@@ -796,6 +844,5 @@ export class WalkWorld {
     }
     this.bubbles = null;
     this.snow = null;
-    this.globe = null;
   }
 }

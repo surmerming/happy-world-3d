@@ -1,3 +1,4 @@
+import { tr } from "../../locale";
 /* 高空蹦极塔升降座舱：升到塔顶 → 高空悬停 → 自由下落 → 回弹缓冲 → 平稳落地，循环演出。
    座舱节点 RIDE__tower_carriage 的世界 y 坐标 = 初始高度 + 当前升高量。 */
 import * as THREE from "three";
@@ -10,12 +11,12 @@ const BOUNCE_DUR = 0.95;
 const REST_DUR = 1.25;
 
 const PHASE_LABEL: Record<TowerPhase, string> = {
-  idle: "准备出发",
-  lift: "上升中",
-  hold: "高空悬停",
-  drop: "自由下落",
-  bounce: "回弹缓冲",
-  rest: "平稳落地",
+  idle: tr("准备出发", "Ready"),
+  lift: tr("上升中", "Rising"),
+  hold: tr("高空悬停", "At the top"),
+  drop: tr("自由下落", "Free fall"),
+  bounce: tr("回弹缓冲", "Rebound"),
+  rest: tr("平稳落地", "Landed"),
 };
 
 export class TowerRig {

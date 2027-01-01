@@ -1,0 +1,114 @@
+{
+  "restaurant/fish": [
+    "Fish overhead",
+    "How do the fish turn?",
+    "They scatter",
+    "They turn together",
+    "Swimming in the same direction helps the fish stay together as they turn."
+  ],
+  "ocean/nettle": [
+    "Jellyfish",
+    "Watch above the tentacles. How does the bell move?",
+    "It pulses",
+    "It stays still",
+    "The bell squeezes water out to push the jellyfish forward."
+  ],
+  "forest/butterfly": [
+    "Butterfly",
+    "How do the wings move?",
+    "One stays still",
+    "Both flap together",
+    "The wings rise and fall together to lift the butterfly into the air."
+  ],
+  "farm/rabbit": [
+    "Rabbit",
+    "What stands out on top of the rabbit’s head?",
+    "Two long ears",
+    "Two horns",
+    "Long ears help a rabbit hear what’s happening nearby."
+  ],
+  "farm/goat": [
+    "Goat",
+    "What grows on top of the goat’s head?",
+    "Feathers",
+    "Two horns",
+    "The horns grow on top of the head, with an ear on either side."
+  ],
+  "aviary/toucan": [
+    "Toucan",
+    "Look from the side. Which part is very long?",
+    "Bill",
+    "Ears",
+    "That long bill helps the toucan reach fruit at the tips of branches."
+  ],
+  "aviary/lorikeet": [
+    "Rainbow lorikeet",
+    "Which way does the tip of its bill curve?",
+    "Up",
+    "Down",
+    "A hooked upper bill helps the parrot grip branches."
+  ],
+  "aviary/conure": [
+    "Sun conure",
+    "What does the bird do with its wings?",
+    "Flap and glide",
+    "Keep them folded",
+    "Flapping powers the bird forward. With its wings spread, it can glide."
+  ],
+  "aviary/hornbill": [
+    "Great hornbill",
+    "What can you see on top of the bill?",
+    "A tall casque",
+    "Two long ears",
+    "That helmet-shaped bump above the bill is called a casque."
+  ],
+  "aviary/swan": [
+    "Black swan",
+    "What color is the bill at the end of that curved neck?",
+    "Green",
+    "Red",
+    "The bright red bill stands out against the black feathers."
+  ],
+  "aviary/pelican": [
+    "White pelican",
+    "What does the bill look like?",
+    "Long tongs",
+    "A short hook",
+    "A pouch under the long bill helps scoop up fish."
+  ],
+  "aquarium/whale_shark": [
+    "Whale shark · Fish",
+    "Watch the tail. How does the whale shark swim?",
+    "Side to side",
+    "Up and down",
+    "A whale shark swings its upright tail from side to side. A beluga moves its flat tail up and down. Despite its name, a whale shark is a fish!"
+  ],
+  "polar/penguin": [
+    "Antarctica · Emperor penguin",
+    "What do the wings look like?",
+    "Flat paddles",
+    "Round balls",
+    "Emperor penguins paddle with their wings and steer with their feet and tail."
+  ],
+  "polar/bear": [
+    "Arctic · Polar bear",
+    "Look at the front feet in the snow. What shape are they?",
+    "Narrow hooves",
+    "Wide paws",
+    "Wide paws spread the bear’s weight so it sinks less into the snow."
+  ],
+  "polar/seal": [
+    "North Pacific · Spotted seal",
+    "Look along the back to the tail. What marks do you see?",
+    "Dark spots",
+    "Long stripes",
+    "Dark spots dot the pale coat. That’s how the spotted seal got its name."
+  ],
+  "beluga/beluga": [
+    "Arctic waters · Beluga",
+    "Which way does a beluga move its tail?",
+    "Side to side",
+    "Up and down",
+    "Belugas are mammals. Their flat tails move up and down. Compare that with a whale shark!"
+  ]
+}

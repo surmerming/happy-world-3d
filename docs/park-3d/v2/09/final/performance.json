@@ -1,0 +1,188 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "ready": 1546,
+        "overview": {
+          "count": 90,
+          "p95": 16.7
+        },
+        "train": {
+          "count": 147,
+          "p95": 16.8
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.7
+        }
+      },
+      {
+        "ready": 1265,
+        "overview": {
+          "count": 90,
+          "p95": 16.8
+        },
+        "train": {
+          "count": 148,
+          "p95": 16.8
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.8
+        }
+      },
+      {
+        "ready": 1284,
+        "overview": {
+          "count": 90,
+          "p95": 16.8
+        },
+        "train": {
+          "count": 147,
+          "p95": 49.9
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.8
+        }
+      }
+    ],
+    "median": {
+      "ready": 1284,
+      "overview": 16.8,
+      "train": 16.8,
+      "fountain": 16.8
+    }
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "ready": 1396,
+        "overview": {
+          "count": 90,
+          "p95": 16.8
+        },
+        "train": {
+          "count": 148,
+          "p95": 16.8
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.7
+        }
+      },
+      {
+        "ready": 1336,
+        "overview": {
+          "count": 90,
+          "p95": 16.7
+        },
+        "train": {
+          "count": 148,
+          "p95": 16.7
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.8
+        }
+      },
+      {
+        "ready": 1289,
+        "overview": {
+          "count": 90,
+          "p95": 16.8
+        },
+        "train": {
+          "count": 148,
+          "p95": 16.7
+        },
+        "stops": [
+          "cinema_5d",
+          "family_zone",
+          "petting_zoo",
+          "jungle_coaster",
+          "polar_world",
+          "dolphin_theater",
+          "river_rafting",
+          "gate",
+          "cinema_5d"
+        ],
+        "fountain": {
+          "count": 90,
+          "p95": 16.7
+        }
+      }
+    ],
+    "median": {
+      "ready": 1336,
+      "overview": 16.8,
+      "train": 16.7,
+      "fountain": 16.7
+    }
+  }
+]

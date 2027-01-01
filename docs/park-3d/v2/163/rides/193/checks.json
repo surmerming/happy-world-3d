@@ -1,0 +1,170 @@
+[
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7122810
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 7816426
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 8237472
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 7370708
+  },
+  {
+    "quality": "high",
+    "reduced": false,
+    "result": {
+      "bottom": 15.15457282385086,
+      "gap": 0.11993837356567383,
+      "top": 18.01693551698471,
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 5977214
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 6844044
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 7271824
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 6420348
+  },
+  {
+    "quality": "medium",
+    "reduced": false,
+    "result": {
+      "bottom": 15.15457282385086,
+      "gap": 0.11993837356567383,
+      "top": 18.01693551698471,
+      "horses": 10,
+      "cups": 6,
+      "changed": 17
+    }
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "carousel",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1183381
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "cups",
+    "eye": [
+      76,
+      8,
+      34
+    ],
+    "triangles": 1897697
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "tea",
+    "eye": [
+      76,
+      4,
+      37
+    ],
+    "triangles": 2122968
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "name": "night",
+    "eye": [
+      48,
+      15,
+      -16
+    ],
+    "triangles": 1218687
+  },
+  {
+    "quality": "low",
+    "reduced": true,
+    "result": {
+      "bottom": 15.45051152229309,
+      "gap": 0.11993837356567383,
+      "top": 17.72099681854248,
+      "horses": 10,
+      "cups": 6,
+      "changed": 0
+    }
+  }
+]

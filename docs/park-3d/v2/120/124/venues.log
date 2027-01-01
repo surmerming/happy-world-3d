@@ -1,0 +1,19 @@
+initial [ [ 'gl', '', '' ] ]
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+aquarium passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+ocean_wonder passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+beluga_theater passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+dolphin_theater passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+sea_lion_theater passed
+selected [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+exited [ [ 'gl', '', '' ], [ 'livePreview', '', 'detail open' ] ]
+polar_world passed

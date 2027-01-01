@@ -1,0 +1,122 @@
+[
+  {
+    "quality": "high",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 6132344
+  },
+  {
+    "quality": "high",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 6819310
+  },
+  {
+    "quality": "high",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 6858916
+  },
+  {
+    "quality": "high",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 7010074
+  },
+  {
+    "quality": "medium",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 5360886
+  },
+  {
+    "quality": "medium",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 5890012
+  },
+  {
+    "quality": "medium",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 5769422
+  },
+  {
+    "quality": "medium",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 5941336
+  },
+  {
+    "quality": "low",
+    "name": "map",
+    "eye": [
+      -86,
+      133,
+      -88
+    ],
+    "triangles": 1910804
+  },
+  {
+    "quality": "low",
+    "name": "foot",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 1701079
+  },
+  {
+    "quality": "low",
+    "name": "pine",
+    "eye": [
+      -124,
+      14,
+      -58
+    ],
+    "triangles": 1566238
+  },
+  {
+    "quality": "low",
+    "name": "night",
+    "eye": [
+      -109,
+      26,
+      -30
+    ],
+    "triangles": 1728040
+  }
+]

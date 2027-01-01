@@ -1,0 +1,550 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "lang": "zh",
+  "production": true,
+  "browser": "159.0.8154.113",
+  "errors": [],
+  "visits": [
+    {
+      "id": "tide_eye",
+      "cycles": [
+        {
+          "action": "boardTide",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardTide",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "gate",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "center_lake",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "polar_world",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "ocean_wonder",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "beluga_theater",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "dolphin_theater",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "aquarium",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "sea_lion_theater",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "wetlands",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "river_rafting",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "underwater_restaurant",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "forest",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "savanna",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "petting_zoo",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "jungle_coaster",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "drop_tower",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "carousel",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "polar_teacups",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "cinema_5d",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "splash_pad",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "cheer_playland",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "kids_driving_school",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "fossil_dig",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "family_service",
+      "cycles": [
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        },
+        {
+          "action": "enterInterior",
+          "exit": "[data-interior-exit]"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "treehouse",
+      "cycles": [
+        {
+          "action": "treeExplore",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "treeExplore",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "kitty",
+      "cycles": [
+        {
+          "action": "petKitty",
+          "exit": ".detail-close"
+        },
+        {
+          "action": "petKitty",
+          "exit": ".detail-close"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "flower_wheel",
+      "cycles": [
+        {
+          "action": "boardWheel",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardWheel",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "lighthouse",
+      "cycles": [
+        {
+          "action": "boardLighthouse",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardLighthouse",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "balloon",
+      "cycles": [
+        {
+          "action": "boardBalloon",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardBalloon",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "cable_west",
+      "cycles": [
+        {
+          "action": "boardCable",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardCable",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "cable_east",
+      "cycles": [
+        {
+          "action": "boardCable",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardCable",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "ridge_bridge",
+      "cycles": [
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "ridge_garden",
+      "cycles": [
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "ridge_view",
+      "cycles": [
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "startRidge",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "zipline",
+      "cycles": [
+        {
+          "action": "boardDescent",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardDescent",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "alpine_slide",
+      "cycles": [
+        {
+          "action": "boardDescent",
+          "exit": ".wheel-exit"
+        },
+        {
+          "action": "boardDescent",
+          "exit": ".wheel-exit"
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "routes": {
+    "atlas.html": "mounted",
+    "?v=1": 24,
+    "prototype/park-3d.html": 37,
+    "/": 37
+  },
+  "labels": [
+    "tide_eye",
+    "gate",
+    "center_lake",
+    "polar_world",
+    "river_rafting",
+    "savanna",
+    "jungle_coaster",
+    "cheer_playland",
+    "flower_wheel",
+    "lighthouse",
+    "cable_west",
+    "cable_east"
+  ]
+}

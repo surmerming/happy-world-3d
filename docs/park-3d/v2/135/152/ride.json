@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "quality": "high",
+    "frames": 111,
+    "hits": 0,
+    "lit": 105,
+    "near": 110,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "quality": "low",
+    "frames": 107,
+    "hits": 0,
+    "lit": 0,
+    "near": 106,
+    "errors": []
+  }
+]
